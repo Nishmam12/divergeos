@@ -49,13 +49,18 @@ export function createSession({ participants = [], ...input }: NewSessionInput):
 
 const later = (a: SnapshotStage, b: SnapshotStage): SnapshotStage => (stageIndex(a) >= stageIndex(b) ? a : b);
 
-/** Adds the idea at the stage the session has reached, whatever `introducedAt` says. */
-export const addIdea = (session: ThinkingSession, idea: Idea): ThinkingSession =>
-  session.ideas.some((i) => i.id === idea.id)
-    ? session
-    : { ...session, ideas: [...session.ideas, { ...idea, introducedAt: session.snapshotStage }] };
+/** Adds the idea as active from the stage the session has reached, whatever its timeline fields say. */
+export function addIdea(session: ThinkingSession, idea: Idea): ThinkingSession {
+  if (session.ideas.some((i) => i.id === idea.id)) return session;
+  const added: Idea = { ...idea, introducedAt: session.snapshotStage };
+  delete added.retiredAt;
+  return { ...session, ideas: [...session.ideas, added] };
+}
 
-export const updateIdea = (session: ThinkingSession, ideaId: string, patch: Partial<Omit<Idea, 'id'>>): ThinkingSession => ({
+/** Timeline fields change only through the evolution helpers. */
+export type IdeaPatch = Partial<Omit<Idea, 'id' | 'introducedAt' | 'retiredAt'>>;
+
+export const updateIdea = (session: ThinkingSession, ideaId: string, patch: IdeaPatch): ThinkingSession => ({
   ...session,
   ideas: session.ideas.map((idea) => (idea.id === ideaId ? { ...idea, ...patch } : idea)),
 });
@@ -162,7 +167,8 @@ function derive(
     problem: first.problem,
     mechanism: first.mechanism,
     originParticipantId: null,
-    originType: 'human',
+    // AI involvement is never lost: an AI rewrite, or any AI-touched source, stays marked.
+    originType: source === 'ai_rewrite' || sources.some((s) => s.originType !== 'human') ? 'ai_assisted' : 'human',
     status: changeType === 'merge' ? 'merged' : 'modified',
     preserved: false,
     tags: [...new Set(sources.flatMap((s) => s.tags))],

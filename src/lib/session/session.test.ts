@@ -4,7 +4,7 @@ import { analyze, availableStages, isActive } from '@/lib/metrics';
 import {
   addCluster, addIdea, applyEvolution, applyGuardChoice, assignCluster, completeIntervention, createSession, dropIdea,
   mergeIdeas, parkDirection, previewGuardChoice, refineIdea, setInterventionStatus, setParticipationStatus, setSessionStage,
-  snapshotForStage,
+  snapshotForStage, updateIdea,
 } from '.';
 
 const change = (n: string) => ({ evolutionId: `e-${n}`, timestamp: '2026-01-12T12:00:00Z', note: n });
@@ -121,7 +121,10 @@ describe('changes made in the app', () => {
     const explored = setSessionStage(fresh(), 'exploration');
     expect(explored.snapshotStage).toBe('explored');
     expect(setSessionStage(demo, 'exploration').snapshotStage).toBe('final');
-    expect(addIdea(explored, { ...demo.ideas[0], id: 'late' }).ideas.at(-1)?.introducedAt).toBe('explored');
+    // The portal is retired in the demo; a copy added now must still be active.
+    const added = addIdea(explored, { ...demo.ideas[0], id: 'late' }).ideas.at(-1)!;
+    expect(added.introducedAt).toBe('explored');
+    expect(isActive(added, 'explored')).toBe(true);
   });
 
   it('keeps the final record when an intervention has no prepared result', () => {
@@ -129,6 +132,22 @@ describe('changes made in the app', () => {
     const added = addIdea(done, { ...demo.ideas[0], id: 'offline', retiredAt: undefined });
     expect(analyze(added, 'final').activeCount).toBe(5);
     expect(analyze(added, 'post_intervention').activeCount).toBe(6);
+  });
+
+  it('keeps AI involvement visible through refines and merges', () => {
+    const originOf = (s: typeof demo, id: string) => s.ideas.find((i) => i.id === id)?.originType;
+    const ai = refineIdea(demo, 'i-microprojects', { ...derived('ai'), source: 'ai_rewrite' });
+    const human = refineIdea(demo, 'i-microprojects', { ...derived('hand'), source: 'human_edit' });
+    const merged = mergeIdeas(demo, ['i-collab-platform', 'i-booking'], derived('both'));
+    expect(originOf(ai, 'i-ai')).toBe('ai_assisted');
+    expect(originOf(merged, 'i-both')).toBe('ai_assisted');
+    expect(originOf(human, 'i-hand')).toBe('human');
+  });
+
+  it('does not let an edit move an idea on the timeline', () => {
+    // Type-level guard: typecheck fails if the patch type is loosened.
+    // @ts-expect-error retiredAt is not editable
+    updateIdea(demo, 'i-booking', { retiredAt: 'baseline' });
   });
 
   it('records who has submitted', () => {
