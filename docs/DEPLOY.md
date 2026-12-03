@@ -35,5 +35,5 @@ Leave Web Analytics and other dashboard add-ons off. The app tells users nothing
 The first design is tag `design-v1` (published 2026-12-03 as Worker version `9e9d4ba4-4bd8-4341-88f1-5450a32a2aad`).
 
 - **Live site, fastest:** from the publishing folder outside the repository, `npx wrangler@4.170.0 rollback 9e9d4ba4-4bd8-4341-88f1-5450a32a2aad --name divergeos`. Cloudflare only keeps recent versions; if it refuses, rebuild instead.
-- **Rebuild it:** `git worktree add ../divergeos-v1 design-v1`, then `npm ci` and `npm run build` there, and publish that `out/` folder with the steps above. This gives the first design **and** the first design's features: later fixes are not in it.
+- **Rebuild it:** `git worktree add ../divergeos-v1 design-v1`, then `npm ci` and `npm run build` there, and publish that `out/` folder with the steps above. This gives the first design **and** the first design's features: later fixes are not in it. That folder is a checkout of the repository, so never run `wrangler` inside it either: point a copy of the publishing folder's config at `../divergeos-v1/out`.
 - **Keep later fixes, drop only the new look:** revert the redesign's merge commits (`git revert -m 1 <merge sha>`), newest first.
