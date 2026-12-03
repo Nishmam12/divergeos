@@ -22,10 +22,10 @@ You are working with Afnan, Member 3 of a 3-person team, on **DivergeOS**. Build
 
 ## Your tasks, in order
 1. **DV-07 Interventions** (`/app/session/[id]/interventions`). Each card: why it was chosen, related ideas and clusters, what to explore, activity. Accept, start, complete, dismiss, through the store. Complete an intervention only through `completeIntervention`; `setInterventionStatus(…, 'completed')` skips the result and the stage change. Completing the hero intervention (revisit shadowing) adds "Cross-department shadowing weeks" and directions represented go from 2/4 to 3/4. Offer "start another exploration round". Also show an "informed convergence" choice: park a direction with a reason.
-2. **DV-08 Report** (`/app/session/[id]/report`). Summary, original vs final landscape, diversity comparison, evolution timeline, preserved originals, underexplored ideas, AI contribution overview, interventions, final concepts. Export with `window.print()` and print CSS. Informed convergence: read `session.parkedDirections` (set on the analysis tab) and show only directions with no current ideas.
+2. **DV-08 Report** (`/app/session/[id]/report`). Summary, original vs final landscape, diversity comparison, evolution timeline, preserved originals, underexplored ideas, AI contribution overview, interventions, final concepts. Export with `window.print()` and print CSS. Informed convergence: read `session.parkedDirections` (set on the analysis tab) and show only directions with no current ideas. Also show participation balance: original ideas per person from `participation(session)`, with no ranking or score.
 3. **DV-09 Tests** (specs in `tests/e2e/`; `scripts/`, `playwright.config.ts`). Playwright (`npm run test:e2e`; press "reset demo" first): every route plus the judge path (landing, demo, map, lost ideas, accept intervention, report) at 390 and 1366 px, failing on console errors. In `playwright.config.ts` set `testDir: 'tests/e2e'` (otherwise it picks up the Vitest files) and a `webServer` running `npm run build && npm start`. A rule-gate script (skip `scripts/fix-export.mjs`) that fails on `route.ts`, `"use server"`, external `fetch`, or Supabase/AI/embedding packages.
 
-Later: **DV-11** 90-second demo video of the judge path.
+Later: **DV-11** 90-second demo video of the judge path. For the map, scroll until the stage buttons are at the top of the screen, so the office-hours line into the AI zone is in frame on a 768 px high display.
 
 ## Check before you push (paste the output in the PR)
 ```

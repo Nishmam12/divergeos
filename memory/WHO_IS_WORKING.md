@@ -15,12 +15,12 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** ACTIVE
-- **Task ID:** DV-03
-- **Branch:** nishmam/DV-03-analysis
-- **Claimed areas (paths):** src/components/analysis, src/app/app/session/[id]/analysis, src/lib/metrics, src/lib/session, src/components/ui, src/app/globals.css
-- **Started / last update (UTC):** 2026-12-03 05:46
-- **Notes / blockers:**
+- **Status:** DONE
+- **Task ID:** DV-03 (merged 377ff46); next DV-12 (reviews and merges)
+- **Branch:**
+- **Claimed areas (paths):**
+- **Started / last update (UTC):** 2026-12-03 06:01
+- **Notes / blockers:** Daniel and Afnan can start
 
 ### Daniel (Member 2)
 - **Status:** IDLE

@@ -2,7 +2,7 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
-- 2026-12-03 · lead · DV-03 on `nishmam/DV-03-analysis`: analysis dashboard, `directionChanges` and `unparkDirection` helpers; test 51/51, typecheck, lint, build exit 0; browser pass in Playwright Chromium, no console errors.
+- 2026-12-03 · lead · DV-03 on `nishmam/DV-03-analysis`: analysis dashboard, `directionChanges` and `unparkDirection` helpers; test 51/51, typecheck, lint, build exit 0; browser pass in Playwright Chromium, no console errors. Merged 377ff46 after Opus review (added "brought back" count and a map render test; test 53/53).
 - 2026-12-03 · lead · DV-02 on `nishmam/DV-02-shell`: design system, store, static routes; test 39/39, typecheck, lint, build exit 0; browser pass with no console errors. Merged 747038f after Opus review (F1-F6 fixed; test 43/43).
 - 2026-12-03 · lead · DV-01 contract on `nishmam/DV-01-contract`: types, demo fixture, metrics, state transitions; test 25/25, typecheck, lint, build exit 0. Merged b25d0df after Opus review (F1-F7 fixed; test 34/34).
 - 2026-12-03 · lead · private repo `Nishmam12/divergeos` created and `main` pushed (9a2a60a); presence hook hardened and LF endings enforced.
