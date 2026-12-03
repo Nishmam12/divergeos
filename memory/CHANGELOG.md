@@ -2,6 +2,8 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-03 · lead · DV-13 on `nishmam/DV-13-docs-site` (PR #4): README, architecture note, icon, 404; test 53/53. Not reviewed yet (advisor overloaded).
+- 2026-12-03 · lead · Afnan's brief, onboarding and roster updated on `main`; fresh-clone setup rehearsed (npm ci, typecheck, lint, test 53/53, build); manual rule-gate check clean.
 - 2026-12-03 · lead · DV-03 on `nishmam/DV-03-analysis`: analysis dashboard, `directionChanges` and `unparkDirection` helpers; test 51/51, typecheck, lint, build exit 0; browser pass in Playwright Chromium, no console errors. Merged 377ff46 after Opus review (added "brought back" count and a map render test; test 53/53).
 - 2026-12-03 · lead · DV-02 on `nishmam/DV-02-shell`: design system, store, static routes; test 39/39, typecheck, lint, build exit 0; browser pass with no console errors. Merged 747038f after Opus review (F1-F6 fixed; test 43/43).
 - 2026-12-03 · lead · DV-01 contract on `nishmam/DV-01-contract`: types, demo fixture, metrics, state transitions; test 25/25, typecheck, lint, build exit 0. Merged b25d0df after Opus review (F1-F7 fixed; test 34/34).

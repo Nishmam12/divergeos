@@ -15,11 +15,11 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** ACTIVE
-- **Task ID:** DV-13
+- **Status:** REVIEW
+- **Task ID:** DV-13 (PR #4, waiting for the Opus review); then DV-12
 - **Branch:** nishmam/DV-13-docs-site
-- **Claimed areas (paths):** README.md, docs/ARCHITECTURE.md, ONBOARDING.md, docs/handover, src/app/{layout.tsx,icon.svg,not-found.tsx,favicon.ico,globals.css}, src/components/analysis
-- **Started / last update (UTC):** 2026-12-03 06:11
+- **Claimed areas (paths):** README.md, docs/ARCHITECTURE.md, src/app/{icon.svg,not-found.tsx,favicon.ico,globals.css}, src/components/analysis
+- **Started / last update (UTC):** 2026-12-03 06:13
 - **Notes / blockers:** Afnan can start DV-07; no overlap
 
 ### Daniel (Member 2)

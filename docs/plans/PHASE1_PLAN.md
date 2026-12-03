@@ -85,6 +85,6 @@ None.
 
 ## 9. Owner actions (lead)
 - [x] Create `Nishmam12/divergeos` (private) and push (2026-12-03).
-- [ ] Invite members.
+- [x] Invite members (2026-12-03: Afnan has access; check that Daniel accepted).
 - [ ] Register; confirm deadline, build-phase time and what Round 1 permits.
 - [ ] Deploy to Vercel; submit.
