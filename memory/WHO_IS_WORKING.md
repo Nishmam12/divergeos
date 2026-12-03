@@ -15,12 +15,12 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** IDLE
-- **Task ID:**
-- **Branch:**
-- **Claimed areas (paths):**
-- **Started / last update (UTC):**
-- **Notes / blockers:**
+- **Status:** ACTIVE
+- **Task ID:** DV-01
+- **Branch:** nishmam/DV-01-contract
+- **Claimed areas (paths):** src/types/**, src/data/demo/**, src/lib/metrics/**, vitest.config.ts
+- **Started / last update (UTC):** 2026-12-03 04:05
+- **Notes / blockers:** members wait for DV-01 and DV-02 on main
 
 ### Daniel (Member 2)
 - **Status:** IDLE
