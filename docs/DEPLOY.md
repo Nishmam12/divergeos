@@ -30,6 +30,13 @@ Hosted for the time being on Cloudflare Workers as **static files only** (no ser
 
 Leave Web Analytics and other dashboard add-ons off. The app tells users nothing is sent anywhere.
 
+## Versions
+
+| Published (UTC) | Commit | Worker version |
+|---|---|---|
+| 2026-12-03 18:44 | dd2c39e (design v2) | `0a16a48c-46cb-4575-b76c-1021e8ce8824` |
+| 2026-12-03 | tag `design-v1` (first design) | `9e9d4ba4-4bd8-4341-88f1-5450a32a2aad` |
+
 ## Go back to the first design
 
 The first design is tag `design-v1` (published 2026-12-03 as Worker version `9e9d4ba4-4bd8-4341-88f1-5450a32a2aad`).

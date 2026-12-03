@@ -15,12 +15,12 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** ACTIVE
-- **Task ID:** DV-17 design overhaul (plan first)
-- **Branch:** nishmam/DV-17-design (plan)
-- **Claimed areas (paths):** src/app/, src/components/, src/lib/session/ (bring back), tests/e2e/ (new spec files only), docs/
-- **Started / last update (UTC):** 2026-12-03 12:53
-- **Notes / blockers:** every screen will change. Hold the video (DV-11) and deck screenshots until it is published.
+- **Status:** DONE
+- **Task ID:** DV-17 merged (dd2c39e, PR #24) and published; next DV-12
+- **Branch:**
+- **Claimed areas (paths):**
+- **Started / last update (UTC):** 2026-12-03 18:50
+- **Notes / blockers:** claim released. Every screen has changed and is live: **the hold on the video (DV-11) and deck screenshots is lifted.** Pull before editing.
 
 ### Daniel (Member 2)
 - **Status:** DONE

@@ -1,6 +1,6 @@
 # Design v2: threads and a desk (DV-17)
 
-**Status:** PROPOSED, waiting for the lead's approval. Written on Sonnet; Opus review through the advisor.
+**Status:** APPROVED by the lead and published 2026-12-03. Written on Sonnet; Opus review through the advisor.
 **Restore point:** tag `design-v1` (how to go back: `docs/DEPLOY.md`).
 
 ## Why

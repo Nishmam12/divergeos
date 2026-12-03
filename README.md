@@ -14,7 +14,7 @@ This is the **Round 1 static prototype**. It has no backend, database, accounts 
 |---|---|---|
 | Landing | `/` | Working |
 | Sessions and new session | `/app/`, `/app/new/` | Working; sessions are saved in this browser and can be deleted |
-| Session workspace | `/app/session/demo-research-access/` | Working; ideas can be kept or set aside |
+| Session workspace | `/app/session/demo-research-access/` | Working; ideas can be moved, merged, kept, set aside and brought back |
 | Analysis | `/app/session/demo-research-access/analysis/` | Working |
 | Interventions | `/app/session/demo-research-access/interventions/` | Working on the demo session |
 | Final report | `/app/session/demo-research-access/report/` | Working; print or save as PDF |
