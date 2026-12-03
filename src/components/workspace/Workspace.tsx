@@ -2,16 +2,46 @@
 
 import { useState } from "react";
 import { useCurrentSession } from "@/components/shell/SessionFrame";
-import { Button, EmptyState, OriginTag, StageBar, Tag } from "@/components/ui";
+import { Button, EmptyState, StageBar, inputClass } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
 import { isActive } from "@/lib/metrics";
-import { addIdea, refineIdea, setParticipationStatus, setSessionStage, updateIdea, visibleIdeas } from "@/lib/session";
+import {
+  addCluster,
+  addIdea,
+  assignCluster,
+  mergeIdeas,
+  refineIdea,
+  setIdeaStatus,
+  setParticipationStatus,
+  setSessionStage,
+  updateIdea,
+  visibleIdeas,
+} from "@/lib/session";
 import { newId, now } from "@/store";
-import type { Idea, SessionStage } from "@/types";
+import type { Idea, IdeaStatus, OriginType, SessionStage } from "@/types";
+import { IdeaCard } from "./IdeaCard";
+import { IdeaDetail } from "./IdeaDetail";
 import { IdeaForm } from "./IdeaForm";
-import { EMPTY_IDEA, pendingSubmitters, rawFromIdea, stageMove, type IdeaFields } from "./rules";
+import { STATUS_LABEL } from "./labels";
+import { ThemeForm } from "./ThemeForm";
+import {
+  EMPTY_IDEA,
+  NO_FILTER,
+  filterIdeas,
+  groupByTheme,
+  impliedStatus,
+  isFiltering,
+  pendingSubmitters,
+  rawFromIdea,
+  stageMove,
+  withoutBlanks,
+  type IdeaFields,
+  type IdeaFilter,
+} from "./rules";
 
-type Editing = { mode: "add" } | { mode: "edit"; idea: Idea } | null;
+type Editing = { mode: "add" } | { mode: "edit"; idea: Idea } | { mode: "merge" } | null;
+
+const selectClass = "mt-1 block min-h-10 rounded-md border border-line bg-surface px-3 text-base sm:text-sm";
 
 export function Workspace() {
   const { session, viewerId, setViewer, update } = useCurrentSession();
@@ -19,6 +49,10 @@ export function Workspace() {
   const [formError, setFormError] = useState<string>();
   const [notice, setNotice] = useState("");
   const [confirmingEnd, setConfirmingEnd] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [filter, setFilter] = useState<IdeaFilter>(NO_FILTER);
+  const [mergeIds, setMergeIds] = useState<string[]>([]);
+  const [themeOpen, setThemeOpen] = useState(false);
 
   const independent = session.currentStage === "independent";
   const viewer = session.participants.find((p) => p.id === viewerId);
@@ -27,7 +61,12 @@ export function Workspace() {
   const nameOf = (id: string | null) => session.participants.find((p) => p.id === id)?.name;
 
   // Everything below starts from what this viewer may see.
-  const ideas = visibleIdeas(session, viewerId).filter((idea) => isActive(idea, session.snapshotStage));
+  const visible = visibleIdeas(session, viewerId);
+  const ideas = visible.filter((idea) => isActive(idea, session.snapshotStage));
+  const shown = filterIdeas(ideas, filter);
+  const groups = !independent && session.clusters.length > 0 ? groupByTheme(session, shown) : [{ name: "", ideas: shown }];
+  const selection = mergeIds.filter((id) => ideas.some((i) => i.id === id));
+  const close = () => { setFormError(undefined); setEditing(null); };
 
   function moveTo(stage: SessionStage) {
     const move = stageMove(session, stage);
@@ -68,10 +107,24 @@ export function Workspace() {
         if (next === session) return setFormError("This idea can no longer be changed.");
         update(() => next);
       }
+    } else if (editing?.mode === "merge") {
+      const titles = selection.map((id) => `"${ideas.find((i) => i.id === id)?.title}"`).join(" and ");
+      const next = mergeIdeas(session, selection, {
+        id: newId("i"),
+        evolutionId: newId("e"),
+        timestamp: now(),
+        note: `Merged ${titles} by hand.`,
+        fields: withoutBlanks(fields),
+      });
+      if (next === session) return setFormError("These ideas can't be merged. Pick two or more that are still active.");
+      update(() => next);
+      setMergeIds([]);
     }
-    setFormError(undefined);
-    setEditing(null);
+    close();
   }
+
+  const setMark = (idea: Idea, mark: IdeaStatus | "") =>
+    update((s) => setIdeaStatus(s, idea.id, mark || impliedStatus(s, s.ideas.find((i) => i.id === idea.id) ?? idea)));
 
   return (
     <div className="space-y-6">
@@ -83,11 +136,7 @@ export function Workspace() {
         </div>
         <label className="text-sm font-medium">
           Viewing as
-          <select
-            value={viewerId}
-            onChange={(event) => setViewer(event.target.value)}
-            className="mt-1 block min-h-10 rounded-md border border-line bg-surface px-3 text-base sm:text-sm"
-          >
+          <select value={viewerId} onChange={(event) => setViewer(event.target.value)} className={selectClass}>
             {session.participants.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </label>
@@ -120,61 +169,140 @@ export function Workspace() {
           <h2 className="text-lg font-semibold">
             {independent ? `Ideas by ${viewer?.name ?? "you"}` : "Ideas"} ({ideas.length})
           </h2>
-          <Button variant="primary" disabled={locked} onClick={() => { setFormError(undefined); setEditing({ mode: "add" }); }}>
-            Add an idea
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            {!independent && (
+              <>
+                <Button onClick={() => setThemeOpen(true)}>New theme</Button>
+                <Button disabled={selection.length < 2} onClick={() => { setFormError(undefined); setEditing({ mode: "merge" }); }}>
+                  Merge selected ({selection.length})
+                </Button>
+              </>
+            )}
+            <Button variant="primary" disabled={locked} onClick={() => { setFormError(undefined); setEditing({ mode: "add" }); }}>
+              Add an idea
+            </Button>
+          </div>
         </div>
+
+        {ideas.length > 0 && (
+          <div role="search" aria-label="Search and filter ideas" className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <label className="text-sm font-medium sm:col-span-2 lg:col-span-1">
+              Search ideas
+              <input
+                type="search"
+                value={filter.query}
+                onChange={(event) => setFilter({ ...filter, query: event.target.value })}
+                className={`${inputClass} mt-1`}
+              />
+            </label>
+            <label className="text-sm font-medium">
+              Status
+              <select value={filter.status} onChange={(event) => setFilter({ ...filter, status: event.target.value as IdeaFilter["status"] })} className={`${selectClass} w-full`}>
+                <option value="all">All</option>
+                {(Object.keys(STATUS_LABEL) as IdeaStatus[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
+              </select>
+            </label>
+            <label className="text-sm font-medium">
+              Written by
+              <select value={filter.origin} onChange={(event) => setFilter({ ...filter, origin: event.target.value as OriginType | "all" })} className={`${selectClass} w-full`}>
+                <option value="all">Anyone</option>
+                <option value="human">Human</option>
+                <option value="ai_assisted">AI-assisted</option>
+                <option value="ai_generated">AI-generated</option>
+              </select>
+            </label>
+            {!independent && (
+              <label className="text-sm font-medium">
+                Theme
+                <select value={filter.theme} onChange={(event) => setFilter({ ...filter, theme: event.target.value })} className={`${selectClass} w-full`}>
+                  <option value="all">All themes</option>
+                  <option value="none">Not grouped</option>
+                  {session.clusters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
+        {isFiltering(filter) && (
+          <p className="mb-3 flex flex-wrap items-center gap-3 text-sm text-muted">
+            <span aria-live="polite">Showing {shown.length} of {ideas.length}</span>
+            <Button variant="quiet" className="min-h-8 px-2" onClick={() => setFilter(NO_FILTER)}>Clear filters</Button>
+          </p>
+        )}
+
         {ideas.length === 0 ? (
           <EmptyState title={independent ? "No ideas yet" : "No ideas in this session"}>
             {independent ? "Add your first idea. Only you can see it until this step ends." : "Add an idea to get started."}
           </EmptyState>
+        ) : shown.length === 0 ? (
+          <EmptyState title="No ideas match">Try a different search, or clear the filters.</EmptyState>
         ) : (
-          <ul className="grid gap-3 md:grid-cols-2">
-            {ideas.map((idea) => (
-              <li key={idea.id} className="rounded-lg border border-line bg-surface p-4">
-                <h3 className="break-words text-base font-semibold">{idea.title}</h3>
-                <p className="mt-1 flex flex-wrap items-center gap-1.5">
-                  <OriginTag origin={idea.originType} />
-                  <Tag>{idea.status}</Tag>
-                  {nameOf(idea.originParticipantId) && !independent && <span className="text-sm text-muted">{nameOf(idea.originParticipantId)}</span>}
-                </p>
-                <p className="mt-2 break-words text-sm text-muted">{idea.description}</p>
-                {!locked && (!independent || idea.originParticipantId === viewerId) && (
-                  <Button
-                    variant="quiet"
-                    className="mt-2 px-0"
-                    aria-label={`Edit ${idea.title}`}
-                    onClick={() => { setFormError(undefined); setEditing({ mode: "edit", idea }); }}
-                  >
-                    Edit
-                  </Button>
-                )}
-              </li>
+          <div className="space-y-6">
+            {groups.map((group) => (
+              <div key={group.name || "all"}>
+                {group.name && <h3 className="mb-2 text-base font-semibold">{group.name} ({group.ideas.length})</h3>}
+                <ul className="grid gap-3 md:grid-cols-2">
+                  {group.ideas.map((idea) => (
+                    <IdeaCard
+                      key={idea.id}
+                      idea={idea}
+                      session={session}
+                      authorName={nameOf(idea.originParticipantId)}
+                      shared={!independent}
+                      canEdit={!locked && (!independent || idea.originParticipantId === viewerId)}
+                      selected={selection.includes(idea.id)}
+                      onSelect={(on) => setMergeIds(on ? [...selection, idea.id] : selection.filter((id) => id !== idea.id))}
+                      onDetails={() => setSelectedId(idea.id)}
+                      onEdit={() => { setFormError(undefined); setEditing({ mode: "edit", idea }); }}
+                      onTheme={(clusterId) => update((s) => assignCluster(s, idea.id, clusterId))}
+                      onMark={(mark) => setMark(idea, mark)}
+                    />
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         )}
       </section>
+
+      <IdeaDetail session={session} visible={visible} ideaId={selectedId} onSelect={setSelectedId} onClose={() => setSelectedId(null)} />
 
       <Modal
         open={editing !== null}
         onClose={() => setEditing(null)}
-        title={editing?.mode === "edit" ? "Edit idea" : "Add an idea"}
+        title={editing?.mode === "edit" ? "Edit idea" : editing?.mode === "merge" ? "Merge ideas" : "Add an idea"}
       >
         {editing && (
           <>
             {editing.mode === "edit" && !independent && (
+              <p className="mb-3 text-sm text-muted">Saving creates a new version. The earlier one stays in the idea&apos;s history.</p>
+            )}
+            {editing.mode === "merge" && (
               <p className="mb-3 text-sm text-muted">
-                Saving creates a new version. The earlier one stays in the idea&apos;s history.
+                Merging {selection.length} ideas creates one new idea. The originals stay in its history. Fields you leave
+                blank keep what the originals had.
               </p>
             )}
             <IdeaForm
               initial={editing.mode === "edit" ? rawFromIdea(editing.idea) : EMPTY_IDEA}
-              submitLabel={editing.mode === "edit" ? "Save" : "Add idea"}
+              submitLabel={editing.mode === "edit" ? "Save" : editing.mode === "merge" ? "Merge ideas" : "Add idea"}
               serverError={formError}
               onSubmit={save}
-              onCancel={() => setEditing(null)}
+              onCancel={close}
             />
           </>
+        )}
+      </Modal>
+
+      <Modal open={themeOpen} onClose={() => setThemeOpen(false)} title="New theme">
+        {themeOpen && (
+          <ThemeForm
+            onCancel={() => setThemeOpen(false)}
+            onSubmit={(name, description) => {
+              update((s) => addCluster(s, { id: newId("c"), name, description }));
+              setThemeOpen(false);
+            }}
+          />
         )}
       </Modal>
 

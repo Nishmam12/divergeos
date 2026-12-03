@@ -1,7 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { demoSession } from "@/data/demo";
 import { createSession, setParticipationStatus, simulatedParticipants } from "@/lib/session";
-import { EMPTY_IDEA, IDEA_LIMITS, impliedStatus, parseIdea, pendingSubmitters, stageMove } from "./rules";
+import {
+  EMPTY_IDEA,
+  IDEA_LIMITS,
+  NO_FILTER,
+  THEME_LIMITS,
+  filterIdeas,
+  groupByTheme,
+  impliedStatus,
+  isFiltering,
+  parseIdea,
+  parseTheme,
+  pendingSubmitters,
+  stageMove,
+} from "./rules";
 
 const fresh = () =>
   createSession({
@@ -62,6 +75,57 @@ describe("pendingSubmitters", () => {
     expect(pendingSubmitters(session)).toHaveLength(3);
     const one = setParticipationStatus(session, "p-you", "submitted");
     expect(pendingSubmitters(one).map((p) => p.id)).toEqual(["p-2", "p-3"]);
+  });
+});
+
+describe("filterIdeas", () => {
+  const ideas = demoSession.ideas.filter((i) => i.introducedAt === "baseline");
+
+  it("matches every word, in any field, ignoring case", () => {
+    const found = filterIdeas(ideas, { ...NO_FILTER, query: "SHADOWING programme" });
+    expect(found.map((i) => i.id)).toEqual(["i-shadowing"]);
+  });
+
+  it("returns everything for an empty query and filters by theme", () => {
+    expect(filterIdeas(ideas, NO_FILTER)).toHaveLength(ideas.length);
+    const discovery = filterIdeas(ideas, { ...NO_FILTER, theme: "c-discovery" });
+    expect(discovery.length).toBeGreaterThan(0);
+    expect(discovery.every((i) => i.clusterId === "c-discovery")).toBe(true);
+  });
+
+  it("filters ideas with no theme, by origin and by status", () => {
+    const loose = [{ ...ideas[0], clusterId: undefined }, ...ideas.slice(1)];
+    expect(filterIdeas(loose, { ...NO_FILTER, theme: "none" })).toHaveLength(1);
+    expect(filterIdeas(ideas, { ...NO_FILTER, origin: "ai_generated" })).toEqual([]);
+    const original = ideas.filter((i) => i.status === "original");
+    expect(original.length).toBeGreaterThan(0);
+    expect(original.length).toBeLessThan(ideas.length);
+    expect(filterIdeas(ideas, { ...NO_FILTER, status: "original" }).map((i) => i.id)).toEqual(original.map((i) => i.id));
+  });
+
+  it("knows when a filter is active", () => {
+    expect(isFiltering(NO_FILTER)).toBe(false);
+    expect(isFiltering({ ...NO_FILTER, query: "  " })).toBe(false);
+    expect(isFiltering({ ...NO_FILTER, status: "parked" })).toBe(true);
+  });
+});
+
+describe("groupByTheme", () => {
+  it("groups by theme in session order and puts ungrouped ideas last", () => {
+    const loose = { ...demoSession.ideas[0], id: "x", clusterId: undefined };
+    const groups = groupByTheme(demoSession, [...demoSession.ideas.slice(0, 8), loose]);
+    expect(groups.at(-1)).toMatchObject({ name: "Not grouped" });
+    expect(groups.flatMap((g) => g.ideas)).toHaveLength(9);
+    expect(groups.every((g) => g.ideas.length > 0)).toBe(true);
+  });
+});
+
+describe("parseTheme", () => {
+  it("requires a name and caps lengths", () => {
+    expect(parseTheme("  ", "")).toMatchObject({ ok: false });
+    const ok = parseTheme(` ${"n".repeat(200)} `, "d".repeat(500));
+    expect(ok.ok && ok.name).toHaveLength(THEME_LIMITS.name);
+    expect(ok.ok && ok.description).toHaveLength(THEME_LIMITS.description);
   });
 });
 
