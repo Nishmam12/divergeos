@@ -1,6 +1,6 @@
 # Next Actions
 
-1. **[Lead]** Opus review and merge of PR #4 (DV-13), then deploy to Vercel (needs the lead's OK).
+1. **[Lead]** Get the Vercel block lifted, or choose another static host; then deploy and check the live site.
 2. **[Daniel · Sonnet]** `docs/handover/DANIEL_ROUND1.md` (DV-04 first).
 3. **[Afnan · Sonnet]** `docs/handover/AFNAN_ROUND1.md` (DV-07 first).
 4. **[Lead · Opus]** DV-12: review and merge their pull requests.

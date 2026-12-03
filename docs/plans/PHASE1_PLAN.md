@@ -87,4 +87,5 @@ None.
 - [x] Create `Nishmam12/divergeos` (private) and push (2026-12-03).
 - [x] Invite members (2026-12-03: Afnan has access; check that Daniel accepted).
 - [ ] Register; confirm deadline, build-phase time and what Round 1 permits.
-- [ ] Deploy to Vercel; submit.
+- [ ] Deploy (Vercel blocked on 2026-12-03; the build is plain static files, so any static host works unless the rulebook says otherwise).
+- [ ] Submit.

@@ -2,6 +2,8 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-03 · lead · Vercel project creation refused (402, fair use block). Not deployed.
+- 2026-12-03 · lead · PR #4 merged b4abc79 after Opus review. It broke `npm ci` (lockfile rewritten by `npm install --package-lock-only`); repaired in 3b7e0cc (PR #5); fresh clone installs and builds.
 - 2026-12-03 · lead · DV-13 on `nishmam/DV-13-docs-site` (PR #4): README, architecture note, icon, 404; test 53/53. Not reviewed yet (advisor overloaded).
 - 2026-12-03 · lead · Afnan's brief, onboarding and roster updated on `main`; fresh-clone setup rehearsed (npm ci, typecheck, lint, test 53/53, build); manual rule-gate check clean.
 - 2026-12-03 · lead · DV-03 on `nishmam/DV-03-analysis`: analysis dashboard, `directionChanges` and `unparkDirection` helpers; test 51/51, typecheck, lint, build exit 0; browser pass in Playwright Chromium, no console errors. Merged 377ff46 after Opus review (added "brought back" count and a map render test; test 53/53).
