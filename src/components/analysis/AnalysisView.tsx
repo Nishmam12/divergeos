@@ -9,6 +9,7 @@ import {
 import { Drawer } from "@/components/ui/dialog";
 import { analyze, availableStages } from "@/lib/metrics";
 import { sessionHref } from "@/lib/routes";
+import { Threads } from "@/components/threads/Threads";
 import type { SnapshotStage } from "@/types";
 import { WhatChanged, WhatDisappeared } from "./Changes";
 import { Directions } from "./Directions";
@@ -66,7 +67,7 @@ export function AnalysisView() {
       <DemoDataBanner isDemo={session.isDemo} />
 
       <div className="space-y-3">
-        <h2 aria-live="polite" className="max-w-3xl text-xl font-semibold sm:text-2xl">
+        <h2 aria-live="polite" className="max-w-3xl text-[1.625rem] font-extrabold leading-tight sm:text-[2.5rem]">
           {headline(session, snapshot)}
         </h2>
         <div className="no-print flex flex-wrap items-center gap-2">
@@ -98,6 +99,10 @@ export function AnalysisView() {
           </Button>
         </div>
       </div>
+
+      <Panel title="Where each starting idea went">
+        <Threads session={session} stage={stage} onSelect={setSelectedId} />
+      </Panel>
 
       <div className="grid items-start gap-4 lg:grid-cols-12">
         <Panel title="Idea map" className="lg:col-span-7">
