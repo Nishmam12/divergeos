@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** See `docs/handover/DANIEL_REVIEW.md`. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** ACTIVE
-- **Task ID:** DV-15
+- **Status:** REVIEW
+- **Task ID:** DV-15 (PR open); next DV-11
 - **Branch:** `afnan/DV-15-followups`
 - **Claimed areas (paths):** `tests/e2e/**`, `src/components/report/**`, `src/components/interventions/**`
-- **Started / last update (UTC):** 2026-12-03 09:00
-- **Notes / blockers:** See `docs/handover/AFNAN_REVIEW.md`
+- **Started / last update (UTC):** 2026-12-03 09:01
+- **Notes / blockers:** DV-11 video: record after DV-14 merges
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
