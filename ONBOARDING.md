@@ -10,7 +10,7 @@ You need: Git (with Git Bash on Windows), the GitHub CLI `gh` (logged in), and N
 git clone https://github.com/Nishmam12/divergeos
 cd divergeos
 git config user.name "<your GitHub name>"     # the presence board and the skill identify you by this
-npm install
+npm ci                                        # installs exactly what the lockfile says
 npx playwright install chromium
 ```
 
@@ -39,10 +39,11 @@ Round 1 needs no `.env`, keys or database.
 ## 3. What is already built
 | Area | Where | Notes |
 |---|---|---|
-| Next.js app, static export | `src/app/` | Screens are stubs |
+| Next.js app, static export | `src/app/` | Landing, sessions, workspace, interventions and report are still placeholders |
 | Team workflow and plan | `memory/`, `docs/` | |
 | Contract: types, demo data, metrics, state changes | `src/types`, `src/data/demo`, `src/lib` | Lead-owned |
 | Shell: store, UI pieces, routes | `src/store`, `src/components/{ui,shell}` | Read `docs/FRONTEND.md` |
+| Analysis screen | `src/components/analysis`, `/app/session/[id]/analysis` | Done. Lead-owned; you may import from it |
 
 ## 4. Starting tasks
 See `docs/plans/PHASE1_PLAN.md` for your tasks, the timeline and the cut order.
