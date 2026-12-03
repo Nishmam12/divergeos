@@ -4,8 +4,8 @@ Short, verified snapshot. Detail lives in linked notes. Last updated: 2026-12-03
 
 - **Phase / milestone:** Round 1 (static prototype). Setup done; product code not started.
 - **Deadline:** TBD (check the rulebook) · **Freeze:** 2026-12-10 18:00 UTC (proposed)
-- **On `main`:** scaffold, workflow, plan, and the DV-01 contract (merged b25d0df).
+- **On `main`:** DV-01 contract and DV-02 shell (merged 747038f). Static export; screens are stubs.
 - **In review:** none
-- **Blockers:** Members are not yet invited to the repo; DV-04 onward waits for DV-02.
-- **Known defects / untested paths:** no screens yet; the store (DV-02) does not exist.
-- **Test status:** `npm test` 34/34; typecheck, lint, build exit 0 (2026-12-03).
+- **Blockers:** Daniel and Afnan are not yet collaborators on the repo. Lead machine C: drive is nearly full.
+- **Known defects / untested paths:** not checked on Vercel or in Playwright's Chromium (Edge used).
+- **Test status:** `npm test` 43/43; typecheck, lint, build exit 0 (2026-12-03).

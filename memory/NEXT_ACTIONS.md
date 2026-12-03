@@ -1,10 +1,9 @@
 # Next Actions
 
-1. **[Lead]** Invite Daniel and Afnan to `Nishmam12/divergeos` (confirm their GitHub usernames) and send them `ONBOARDING.md`.
-2. **[Lead · Sonnet]** DV-02: design system, store, app shell, route stubs (decide static export). Acceptance in `TASK_BOARD.md`.
-3. **[Lead]** After DV-02 merges, tell members to start.
-4. **[Daniel · Sonnet]** Follow `docs/handover/DANIEL_ROUND1.md` after DV-02 is on `main`.
-5. **[Afnan · Sonnet]** Follow `docs/handover/AFNAN_ROUND1.md` after DV-02 is on `main`.
+1. **[Lead]** Add Daniel and Afnan as collaborators; send them `ONBOARDING.md`.
+2. **[Lead · Sonnet]** DV-03: analysis dashboard.
+3. **[Daniel · Sonnet]** `docs/handover/DANIEL_ROUND1.md` (DV-04 first).
+4. **[Afnan · Sonnet]** `docs/handover/AFNAN_ROUND1.md` (DV-07 first).
 
 ## Owner actions (lead, no branch carries these)
 - [ ] Register the team and confirm from the rulebook: Round 1 deadline, build-phase time and timezone.

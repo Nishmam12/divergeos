@@ -9,11 +9,11 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 | DV-01 | Types, demo fixture, metrics | DONE | Nishmam | Merged b25d0df (PR #1). Opus reviewed; F1-F7 fixed; test 34/34, typecheck, lint, build exit 0 |
 | DV-02 | Design system, store, app shell, demo banner | DONE | Nishmam | Merged 747038f (PR #2). Opus reviewed; F1-F6 fixed; test 43/43, typecheck, lint, build exit 0; browser pass at 1366 and 390 px |
 | DV-03 | Analysis dashboard | READY | Nishmam | Map with AI zone and stage switch, comparison, attribution, gaps; numbers come from `src/lib/metrics` |
-| DV-04 | Landing page | BLOCKED (DV-02) | Daniel | `/` has problem, workflow, features, analysis preview, use cases, demo link; 390 and 1366 px |
-| DV-05 | Dashboard and session creation | BLOCKED (DV-02) | Daniel | `/app`, `/app/new`; a created session appears and opens with empty states |
-| DV-06 | Session workspace | BLOCKED (DV-02) | Daniel | Stages, hidden submissions, add/edit/merge, search/filter, detail, lineage, status, Diversity Guard preview |
-| DV-07 | Interventions | BLOCKED (DV-02) | Afnan | Accept, start, complete, dismiss; accepting the hero intervention adds the shadowing idea and updates metrics |
-| DV-08 | Final report | BLOCKED (DV-02) | Afnan | All report sections from the spec; print layout fits A4 |
+| DV-04 | Landing page | READY | Daniel | `/` has problem, workflow, features, analysis preview, use cases, demo link; 390 and 1366 px |
+| DV-05 | Dashboard and session creation | READY | Daniel | `/app`, `/app/new`; a created session appears and opens with empty states |
+| DV-06 | Session workspace | READY | Daniel | Stages, hidden submissions, add/edit/merge, search/filter, detail, lineage, status, Diversity Guard preview |
+| DV-07 | Interventions | READY | Afnan | Accept, start, complete, dismiss; accepting the hero intervention adds the shadowing idea and updates metrics |
+| DV-08 | Final report | READY | Afnan | All report sections from the spec; print layout fits A4 |
 | DV-09 | Smoke tests and rule-gate script | BLOCKED (DV-03..08) | Afnan | Playwright judge path at 390 and 1366 px, no console errors; rule script exits 0 |
 | DV-10 | Pitch deck and `docs/claims.md` | BACKLOG | Daniel | Every claim has a source read directly, or is labelled illustrative |
 | DV-11 | 90-second demo video | BACKLOG | Afnan | Shows the judge path end to end |

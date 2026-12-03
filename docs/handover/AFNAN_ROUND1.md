@@ -1,6 +1,6 @@
 # Round 1: interventions, report and tests (Afnan)
 
-**For Afnan.** Wait until the lead says DV-02 is merged. `git pull` on `main`, then paste everything below the line into Claude Code (repository root). Finish ONBOARDING.md section 1 first.
+**For Afnan.** DV-02 is merged. `git pull` on `main`, then paste everything below the line into Claude Code (repository root). Finish ONBOARDING.md section 1 first.
 
 ---
 

@@ -39,8 +39,10 @@ Round 1 needs no `.env`, keys or database.
 ## 3. What is already built
 | Area | Where | Notes |
 |---|---|---|
-| Next.js scaffold | `src/app/` | Default pages only |
-| Team workflow and plan | `memory/`, `docs/` | Contract (DV-01, DV-02) is not built yet |
+| Next.js app, static export | `src/app/` | Screens are stubs |
+| Team workflow and plan | `memory/`, `docs/` | |
+| Contract: types, demo data, metrics, state changes | `src/types`, `src/data/demo`, `src/lib` | Lead-owned |
+| Shell: store, UI pieces, routes | `src/store`, `src/components/{ui,shell}` | Read `docs/FRONTEND.md` |
 
 ## 4. Starting tasks
 See `docs/plans/PHASE1_PLAN.md` for your tasks, the timeline and the cut order.
