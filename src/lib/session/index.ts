@@ -236,6 +236,43 @@ export function dropIdea(session: ThinkingSession, ideaId: string, input: Change
   });
 }
 
+/** Ideas that were set aside and have nothing descended from them: the ones that can be brought back. */
+export const setAsideIdeas = (session: ThinkingSession): Idea[] =>
+  session.ideas.filter((idea) => {
+    const records = session.evolutions.filter((e) => e.sourceIdeaIds.includes(idea.id));
+    return records.some((e) => e.changeType === 'drop') && records.every((e) => e.resultingIdeaId === null);
+  });
+
+/**
+ * Brings a set-aside idea back as a new copy. History is only added to: the drop record stays.
+ * The copy counts as a revival, so it is "new" and carries no hand marks.
+ */
+export function bringBack(
+  session: ThinkingSession,
+  ideaId: string,
+  input: { id: string; evolutionId: string; timestamp: string },
+): ThinkingSession {
+  const source = setAsideIdeas(session).find((i) => i.id === ideaId);
+  if (!source || session.ideas.some((i) => i.id === input.id)) return session;
+  const stage = changeStage(session);
+  const copy: Idea = { ...source, id: input.id, status: 'new', preserved: false, introducedAt: stage };
+  delete copy.retiredAt;
+  return applyEvolution(
+    session,
+    {
+      id: input.evolutionId,
+      sourceIdeaIds: [source.id],
+      resultingIdeaId: copy.id,
+      changeType: 'revive',
+      source: 'discussion',
+      description: 'Brought back by the team.',
+      stage,
+      timestamp: input.timestamp,
+    },
+    copy,
+  );
+}
+
 export const setInterventionStatus = (
   session: ThinkingSession,
   interventionId: string,

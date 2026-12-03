@@ -11,7 +11,7 @@ import {
 import { activeIdeas, analyze, participation } from "@/lib/metrics";
 import { sessionHref } from "@/lib/routes";
 import type { AnalysisSnapshot, EvolutionSource, InterventionStatus, ThinkingSession } from "@/types";
-import { informedConvergence, originCounts, preservedOriginals, reportStages, timeline } from "./model";
+import { eventTitle, informedConvergence, originCounts, preservedOriginals, reportStages, timeline } from "./model";
 
 const SOURCE_LABEL: Record<EvolutionSource, string> = {
   human_edit: "Human edit",
@@ -32,7 +32,6 @@ const STATUS_LABEL: Record<InterventionStatus, string> = {
 // Each section stays whole on a printed page where it fits.
 const SECTION = "print:break-inside-avoid";
 
-const title = (session: ThinkingSession, id: string) => session.ideas.find((i) => i.id === id)?.title ?? "Unknown idea";
 const clusterName = (session: ThinkingSession, id?: string) =>
   session.clusters.find((c) => c.id === id)?.name ?? "Not grouped";
 
@@ -162,10 +161,7 @@ export function ReportView() {
           <ol className="space-y-2.5 text-sm">
             {events.map((e) => (
               <li key={e.id} className="border-l-2 border-line pl-3">
-                <p className="font-medium">
-                  {e.sourceIdeaIds.map((id) => title(session, id)).join(" + ")}
-                  {e.resultingIdeaId ? ` → ${title(session, e.resultingIdeaId)}` : " dropped"}
-                </p>
+                <p className="font-medium">{eventTitle(session, e)}</p>
                 <p className="text-muted">
                   {SNAPSHOT_LABEL[e.stage]} · {SOURCE_LABEL[e.source]} · {e.description}
                 </p>

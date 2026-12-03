@@ -54,7 +54,9 @@ export function WhatChanged({ session, stage }: { session: ThinkingSession; stag
                 <li key={`${change.evolutionId}-${change.ideaId}`}>
                   <p className="font-medium">
                     {title(session, change.ideaId)}
-                    {change.toIdeaId && <> became {title(session, change.toIdeaId)}</>}
+                    {change.toIdeaId && title(session, change.toIdeaId) !== title(session, change.ideaId) && (
+                      <> became {title(session, change.toIdeaId)}</>
+                    )}
                   </p>
                   <p className="text-muted">
                     {change.kind === "moved" &&
