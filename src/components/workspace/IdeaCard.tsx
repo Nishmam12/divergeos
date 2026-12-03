@@ -7,7 +7,7 @@ import { MARKABLE } from "./rules";
 
 const selectClass = "mt-1 block min-h-9 w-full rounded-md border border-line bg-surface px-2 text-base sm:text-sm";
 
-export function IdeaCard({ idea, session, authorName, canEdit, shared, selected, onSelect, onDetails, onEdit, onTheme, onMark }: {
+export function IdeaCard({ idea, session, authorName, canEdit, shared, selected, onSelect, onDetails, onEdit, onTheme, onMark, onGuard }: {
   idea: Idea;
   session: ThinkingSession;
   authorName?: string;
@@ -21,6 +21,8 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
   onTheme: (clusterId: string | undefined) => void;
   /** An empty mark clears it. */
   onMark: (mark: IdeaStatus | "") => void;
+  /** Present only when a Diversity Guard preview exists for this idea. */
+  onGuard?: () => void;
 }) {
   const theme = session.clusters.find((c) => c.id === idea.clusterId);
   const marked = MARKABLE.includes(idea.status) ? idea.status : "";
@@ -86,6 +88,11 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
       <div className="mt-2 flex gap-4">
         <Button variant="quiet" className="px-0" aria-label={`Details of ${idea.title}`} onClick={onDetails}>Details</Button>
         {canEdit && <Button variant="quiet" className="px-0" aria-label={`Edit ${idea.title}`} onClick={onEdit}>Edit</Button>}
+        {onGuard && (
+          <Button variant="quiet" className="px-0" aria-label={`Preview an AI rewrite of ${idea.title}`} onClick={onGuard}>
+            Preview an AI rewrite
+          </Button>
+        )}
       </div>
     </li>
   );

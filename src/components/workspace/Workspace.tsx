@@ -8,8 +8,10 @@ import { isActive } from "@/lib/metrics";
 import {
   addCluster,
   addIdea,
+  applyGuardChoice,
   assignCluster,
   mergeIdeas,
+  previewGuardChoice,
   refineIdea,
   setIdeaStatus,
   setParticipationStatus,
@@ -19,6 +21,7 @@ import {
 } from "@/lib/session";
 import { newId, now } from "@/store";
 import type { Idea, IdeaStatus, OriginType, SessionStage } from "@/types";
+import { GuardModal } from "./GuardModal";
 import { IdeaCard } from "./IdeaCard";
 import { IdeaDetail } from "./IdeaDetail";
 import { IdeaForm } from "./IdeaForm";
@@ -53,6 +56,8 @@ export function Workspace() {
   const [filter, setFilter] = useState<IdeaFilter>(NO_FILTER);
   const [mergeIds, setMergeIds] = useState<string[]>([]);
   const [themeOpen, setThemeOpen] = useState(false);
+  const [guardId, setGuardId] = useState<string | null>(null);
+  const [guardError, setGuardError] = useState<string>();
 
   const independent = session.currentStage === "independent";
   const viewer = session.participants.find((p) => p.id === viewerId);
@@ -123,6 +128,18 @@ export function Workspace() {
     close();
   }
 
+  // A Guard preview is offered only where the helpers can actually apply it.
+  const guardFor = (idea: Idea) =>
+    session.guardPreviews.find((p) => p.ideaId === idea.id && previewGuardChoice(session, p.id, "rewrite") !== null);
+
+  function acceptGuard(previewId: string, choice: "rewrite" | "divergent") {
+    const next = applyGuardChoice(session, previewId, choice);
+    if (next === session) return setGuardError("That suggestion can't be applied any more.");
+    update(() => next);
+    setGuardError(undefined);
+    setGuardId(null);
+  }
+
   const setMark = (idea: Idea, mark: IdeaStatus | "") =>
     update((s) => setIdeaStatus(s, idea.id, mark || impliedStatus(s, s.ideas.find((i) => i.id === idea.id) ?? idea)));
 
@@ -183,6 +200,13 @@ export function Workspace() {
             </Button>
           </div>
         </div>
+
+        {!independent && (
+          <p className="mb-3 text-sm text-muted">
+            Diversity Guard previews an AI rewrite before you accept it. This prototype has one pre-written sample, on an idea
+            in the demo session; live Guard arrives in the build phase.
+          </p>
+        )}
 
         {ideas.length > 0 && (
           <div role="search" aria-label="Search and filter ideas" className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -256,6 +280,7 @@ export function Workspace() {
                       onEdit={() => { setFormError(undefined); setEditing({ mode: "edit", idea }); }}
                       onTheme={(clusterId) => update((s) => assignCluster(s, idea.id, clusterId))}
                       onMark={(mark) => setMark(idea, mark)}
+                      onGuard={!independent && guardFor(idea) ? () => { setGuardError(undefined); setGuardId(guardFor(idea)!.id); } : undefined}
                     />
                   ))}
                 </ul>
@@ -266,6 +291,7 @@ export function Workspace() {
       </section>
 
       <IdeaDetail session={session} visible={visible} ideaId={selectedId} onSelect={setSelectedId} onClose={() => setSelectedId(null)} />
+      <GuardModal session={session} previewId={guardId} error={guardError} onAccept={acceptGuard} onClose={() => setGuardId(null)} />
 
       <Modal
         open={editing !== null}
