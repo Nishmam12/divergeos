@@ -31,11 +31,11 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:**
 
 ### Afnan (Member 3)
-- **Status:** IDLE
-- **Task ID:**
-- **Branch:**
-- **Claimed areas (paths):**
-- **Started / last update (UTC):**
+- **Status:** ACTIVE
+- **Task ID:** DV-07
+- **Branch:** afnan/DV-07-interventions
+- **Claimed areas (paths):** src/app/app/session/[id]/interventions, src/components/interventions
+- **Started / last update (UTC):** 2026-12-03 06:30
 - **Notes / blockers:**
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
