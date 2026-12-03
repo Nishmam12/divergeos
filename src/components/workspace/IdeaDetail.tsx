@@ -73,7 +73,7 @@ export function IdeaDetail({ session, visible, ideaId, onSelect, onClose }: {
             )}
             {cameFrom.map((e) => (
               <div key={e.id} className="mt-3 rounded-md border border-line p-3 text-sm">
-                <p className="font-medium">Came from</p>
+                <p className="font-medium">{e.changeType === "revive" ? "Brought back from" : "Came from"}</p>
                 <ul className="mt-1 list-disc pl-5">
                   {e.sourceIdeaIds.map((id) => <li key={id}>{link(id)}</li>)}
                 </ul>
@@ -84,7 +84,7 @@ export function IdeaDetail({ session, visible, ideaId, onSelect, onClose }: {
             ))}
             {became.map((e) => (
               <div key={e.id} className="mt-3 rounded-md border border-line p-3 text-sm">
-                <p className="font-medium">{e.resultingIdeaId === null ? "Set aside" : "Became"}</p>
+                <p className="font-medium">{e.resultingIdeaId === null ? "Set aside" : e.changeType === "revive" ? "Brought back as" : "Became"}</p>
                 {e.resultingIdeaId !== null && <p className="mt-1">{link(e.resultingIdeaId)}</p>}
                 <p className="mt-2 text-muted">
                   {SOURCE_LABEL[e.source]} · {SNAPSHOT_LABEL[e.stage]}. {e.description}

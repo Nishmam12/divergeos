@@ -4,7 +4,7 @@ import { analyze, availableStages, isActive } from '@/lib/metrics';
 import {
   addCluster, addIdea, applyEvolution, applyGuardChoice, assignCluster, completeIntervention, createSession, dropIdea,
   mergeIdeas, parkDirection, previewGuardChoice, unparkDirection, refineIdea, setInterventionStatus, setParticipationStatus, setSessionStage,
-  setIdeaStatus, setPreserved, snapshotForStage, updateIdea,
+  setIdeaStatus, setPreserved, snapshotForStage, updateIdea, bringBack, setAsideIdeas,
 } from '.';
 
 const change = (n: string) => ({ evolutionId: `e-${n}`, timestamp: '2026-01-12T12:00:00Z', note: n });
@@ -202,5 +202,55 @@ describe('marks the team set by hand', () => {
     expect(ideaOf(refined, 'i-v2')).toMatchObject({ status: 'modified', preserved: false });
     const merged = mergeIdeas(setIdeaStatus(fresh(), 'a', 'parked'), ['a', 'b'], derived('m'));
     expect(ideaOf(merged, 'i-m').status).toBe('merged');
+  });
+});
+
+describe('bring back', () => {
+  const ids = { id: 'i-back', evolutionId: 'e-back', timestamp: '2026-01-12T12:00:00Z' };
+
+  it('lists the demo ideas that were set aside', () => {
+    expect(setAsideIdeas(demo).map((i) => i.id)).toEqual(['i-shadowing', 'i-datasets']);
+  });
+
+  it('closes the gap and raises retention through lineage', () => {
+    const after = analyze(bringBack(demo, 'i-shadowing', ids), 'final');
+    expect(after.gapIdeaIds).toEqual(['i-datasets']);
+    expect(after.retention?.retained).toBe(7);
+    expect(after.directions?.represented).toBe(3);
+  });
+
+  it('adds a new copy and keeps the history', () => {
+    const next = bringBack(demo, 'i-shadowing', ids);
+    const old = demo.ideas.find((i) => i.id === 'i-shadowing')!;
+    const copy = next.ideas.find((i) => i.id === 'i-back')!;
+    expect(copy).toMatchObject({
+      title: old.title, description: old.description, clusterId: 'c-peer', position: old.position,
+      originType: old.originType, originParticipantId: old.originParticipantId,
+      status: 'new', preserved: false, introducedAt: 'final',
+    });
+    expect(copy.retiredAt).toBeUndefined();
+    expect(next.evolutions.at(-1)).toMatchObject({
+      changeType: 'revive', source: 'discussion', sourceIdeaIds: ['i-shadowing'], resultingIdeaId: 'i-back', stage: 'final',
+    });
+    expect(next.evolutions.filter((e) => e.changeType === 'drop')).toHaveLength(2);
+  });
+
+  it('refuses a second time, a merged idea, an active idea, an unknown id and a taken id', () => {
+    const once = bringBack(demo, 'i-shadowing', ids);
+    expect(bringBack(once, 'i-shadowing', { ...ids, id: 'i-two', evolutionId: 'e-two' })).toBe(once);
+    for (const id of ['i-portal', 'i-collab-platform', 'nope']) expect(bringBack(demo, id, ids)).toBe(demo);
+    expect(bringBack(demo, 'i-datasets', { ...ids, id: 'i-portal' })).toBe(demo);
+  });
+
+  it('can be set aside again, and then the copy is the one offered', () => {
+    const again = dropIdea(bringBack(demo, 'i-shadowing', ids), 'i-back', change('again'));
+    expect(setAsideIdeas(again).map((i) => i.id)).toEqual(['i-datasets', 'i-back']);
+  });
+
+  it('works either side of the intervention', () => {
+    const after = completeIntervention(demo, HERO_INTERVENTION_ID);
+    expect(setAsideIdeas(after).map((i) => i.id)).toEqual(['i-datasets']);
+    const both = completeIntervention(bringBack(demo, 'i-shadowing', ids), HERO_INTERVENTION_ID);
+    expect(both.ideas.map((i) => i.id)).toEqual(expect.arrayContaining(['i-back', 'i-shadowweeks']));
   });
 });

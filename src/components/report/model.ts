@@ -15,6 +15,15 @@ export const timeline = (session: ThinkingSession): IdeaEvolution[] =>
     (a, b) => stageIndex(a.stage) - stageIndex(b.stage) || a.timestamp.localeCompare(b.timestamp),
   );
 
+/** One line for a recorded change. An idea brought back unchanged is not named twice. */
+export function eventTitle(session: ThinkingSession, event: IdeaEvolution): string {
+  const name = (id: string) => session.ideas.find((i) => i.id === id)?.title ?? 'Unknown idea';
+  const from = event.sourceIdeaIds.map(name).join(' + ');
+  if (event.resultingIdeaId === null) return `${from} dropped`;
+  const to = name(event.resultingIdeaId);
+  return event.changeType === 'revive' && to === from ? `${from} brought back` : `${from} → ${to}`;
+}
+
 /** Starting ideas still represented at `stage`: unchanged, or living on in the listed ideas. */
 export function preservedOriginals(session: ThinkingSession, stage: SnapshotStage) {
   const active = activeIdeas(session, stage);
