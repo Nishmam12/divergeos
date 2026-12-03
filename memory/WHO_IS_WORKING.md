@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:**
 
 ### Afnan (Member 3)
-- **Status:** ACTIVE
-- **Task ID:** DV-08 (DV-07 in review: PR #6)
-- **Branch:** afnan/DV-08-report
-- **Claimed areas (paths):** src/app/app/session/[id]/report, src/components/report
-- **Started / last update (UTC):** 2026-12-03 06:32
-- **Notes / blockers:** DV-07 PR #6 waits for the lead's review
+- **Status:** REVIEW
+- **Task ID:** DV-07 (PR #6), DV-08 (PR #7)
+- **Branch:** afnan/DV-07-interventions, afnan/DV-08-report
+- **Claimed areas (paths):** src/app/app/session/[id]/{interventions,report}, src/components/{interventions,report}
+- **Started / last update (UTC):** 2026-12-03 06:36
+- **Notes / blockers:** Both PRs wait for the lead's review. DV-09 next (blocked on DV-04..06 for the full judge path)
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
