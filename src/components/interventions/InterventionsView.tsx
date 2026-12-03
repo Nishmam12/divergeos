@@ -7,6 +7,7 @@ import { activeIdeas, analyze } from "@/lib/metrics";
 import { sessionHref } from "@/lib/routes";
 import { completeIntervention, setInterventionStatus, setSessionStage } from "@/lib/session";
 import type { Intervention, InterventionKind, InterventionStatus, ThinkingSession } from "@/types";
+import { revivalOf } from "./model";
 
 const KIND_LABEL: Record<InterventionKind, string> = {
   reverse_assumption: "Reverse an assumption",
@@ -59,12 +60,13 @@ function Card({ session, intervention, update }: {
     (p) => intervention.relatedClusterIds.includes(p.clusterId) && !active.some((i) => i.clusterId === p.clusterId),
   );
   const result = status === "completed" ? intervention.outcome?.idea : undefined;
+  // The reason is written in advance, so say when the team has since brought one of these ideas back itself.
+  const returned = related.filter((i) => revivalOf(session, i.id)?.source === "discussion");
 
   return (
     <Panel
       title={intervention.title}
       action={<Tag tone={status === "completed" ? "accent" : status === "dismissed" ? "neutral" : "coral"}>{STATUS_LABEL[status]}</Tag>}
-      className={status === "dismissed" ? "opacity-70" : undefined}
     >
       <p className="text-sm font-semibold text-muted">{KIND_LABEL[intervention.kind]}</p>
       <div className="mt-2 grid gap-x-10 gap-y-2 text-sm lg:grid-cols-2">
@@ -72,6 +74,9 @@ function Card({ session, intervention, update }: {
         <div>
           <dt className="font-semibold">Why it was chosen</dt>
           <dd className="text-muted">{intervention.reason}</dd>
+          {returned.map((i) => (
+            <dd key={i.id} className="mt-1 font-semibold">Since this was suggested, the team brought &ldquo;{i.title}&rdquo; back.</dd>
+          ))}
         </div>
         <div>
           <dt className="font-semibold">What to explore</dt>
@@ -98,7 +103,11 @@ function Card({ session, intervention, update }: {
                   <li key={idea.id} className="flex flex-wrap items-center gap-2">
                     <span>{idea.title}</span>
                     <OriginTag origin={idea.originType} />
-                    {!active.some((i) => i.id === idea.id) && <Tag>No longer active</Tag>}
+                    {revivalOf(session, idea.id) ? (
+                      <Tag>Brought back</Tag>
+                    ) : (
+                      !active.some((i) => i.id === idea.id) && <Tag>No longer active</Tag>
+                    )}
                   </li>
                 ))}
               </ul>
