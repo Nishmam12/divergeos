@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { demoSession } from "@/data/demo";
-import { activeIdeas, analyze } from "@/lib/metrics";
+import { activeIdeas, analyze, isActive } from "@/lib/metrics";
 import {
   addIdea,
   createSession,
@@ -16,9 +16,9 @@ import {
   NO_FILTER,
   REASON_LIMIT,
   THEME_LIMITS,
+  deskColumns,
   editIdea,
   filterIdeas,
-  groupByTheme,
   impliedStatus,
   isFiltering,
   parseIdea,
@@ -120,16 +120,6 @@ describe("filterIdeas", () => {
     expect(isFiltering(NO_FILTER)).toBe(false);
     expect(isFiltering({ ...NO_FILTER, query: "  " })).toBe(false);
     expect(isFiltering({ ...NO_FILTER, status: "parked" })).toBe(true);
-  });
-});
-
-describe("groupByTheme", () => {
-  it("groups by theme in session order and puts ungrouped ideas last", () => {
-    const loose = { ...demoSession.ideas[0], id: "x", clusterId: undefined };
-    const groups = groupByTheme(demoSession, [...demoSession.ideas.slice(0, 8), loose]);
-    expect(groups.at(-1)).toMatchObject({ name: "Not grouped" });
-    expect(groups.flatMap((g) => g.ideas)).toHaveLength(9);
-    expect(groups.every((g) => g.ideas.length > 0)).toBe(true);
   });
 });
 
@@ -283,5 +273,37 @@ describe("setAside (F1)", () => {
   it("refuses an idea that is not active any more", () => {
     const old = demoSession.ideas.find((i) => i.id === "i-platform")!;
     expect(setAside(demoSession, old, "", ids).kind).toBe("refused");
+  });
+});
+
+describe("desk columns", () => {
+  const demo = demoSession;
+  const active = demo.ideas.filter((i) => isActive(i, demo.snapshotStage));
+
+  it("keeps a column for every theme, including emptied ones", () => {
+    const columns = deskColumns(demo, active);
+    expect(columns.map((c) => c.name)).toEqual(["Discovery and matching", "Peer pathways", "New project formats", "Faculty access"]);
+    expect(columns.map((c) => c.total)).toEqual([4, 0, 1, 0]);
+    expect(columns.map((c) => c.startedWith)).toEqual([3, 2, 2, 1]);
+  });
+
+  it("still knows a column has ideas when a search hides them all", () => {
+    const columns = deskColumns(demo, []);
+    expect(columns.map((c) => c.total)).toEqual([4, 0, 1, 0]);
+    expect(columns.every((c) => c.ideas.length === 0)).toBe(true);
+  });
+
+  it("puts ideas without a theme in a last column", () => {
+    const loose = { ...demo.ideas[0], id: "x", clusterId: undefined, retiredAt: undefined };
+    const columns = deskColumns({ ...demo, ideas: [...demo.ideas, loose] }, [loose]);
+    expect(columns).toHaveLength(5);
+    expect(columns.at(-1)).toMatchObject({ name: "Not grouped", total: 1, ideas: [loose] });
+  });
+
+  it("gives a session without themes one Not grouped column", () => {
+    const loose = { ...demo, clusters: [] };
+    const columns = deskColumns(loose, active);
+    expect(columns).toHaveLength(1);
+    expect(columns[0]).toMatchObject({ name: "Not grouped", total: 5, clusterId: undefined });
   });
 });

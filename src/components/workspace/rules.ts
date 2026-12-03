@@ -1,5 +1,5 @@
 // Pure rules for the workspace. Idea text is untrusted: trim it, cap it, and require what an idea needs.
-import { parentIds } from "@/lib/metrics";
+import { isActive, parentIds } from "@/lib/metrics";
 import { dropIdea, refineIdea, updateIdea } from "@/lib/session";
 import type { Idea, IdeaStatus, Participant, SessionStage, ThinkingSession } from "@/types";
 
@@ -146,23 +146,30 @@ export function filterIdeas(ideas: Idea[], filter: IdeaFilter): Idea[] {
   });
 }
 
-export interface IdeaGroup {
-  /** Undefined for ideas that are not grouped yet. */
+export interface DeskColumn {
+  /** Undefined for the "Not grouped" column. */
   clusterId?: string;
   name: string;
+  /** The ideas to show, after any search. */
   ideas: Idea[];
+  /** Active ideas in this column, whatever the search says. */
+  total: number;
+  startedWith: number;
 }
 
-/** One group per theme that has ideas, in the session's theme order, then "Not grouped". */
-export function groupByTheme(session: ThinkingSession, ideas: Idea[]): IdeaGroup[] {
-  const groups: IdeaGroup[] = session.clusters.map((c) => ({
-    clusterId: c.id,
-    name: c.name,
-    ideas: ideas.filter((i) => i.clusterId === c.id),
-  }));
-  const loose = ideas.filter((i) => !session.clusters.some((c) => c.id === i.clusterId));
-  if (loose.length > 0) groups.push({ name: "Not grouped", ideas: loose });
-  return groups.filter((g) => g.ideas.length > 0);
+/** One column per theme, even an emptied one, then "Not grouped" if it has active ideas. */
+export function deskColumns(session: ThinkingSession, shown: Idea[]): DeskColumn[] {
+  const known = new Set(session.clusters.map((c) => c.id));
+  const column = (name: string, clusterId: string | undefined, belongs: (i: Idea) => boolean): DeskColumn => ({
+    clusterId,
+    name,
+    ideas: shown.filter(belongs),
+    total: session.ideas.filter((i) => belongs(i) && isActive(i, session.snapshotStage)).length,
+    startedWith: session.ideas.filter((i) => belongs(i) && i.introducedAt === "baseline").length,
+  });
+  const columns = session.clusters.map((c) => column(c.name, c.id, (i) => i.clusterId === c.id));
+  const loose = column("Not grouped", undefined, (i) => !i.clusterId || !known.has(i.clusterId));
+  return loose.total > 0 ? [...columns, loose] : columns;
 }
 
 /** `parked` and `underexplored` are set by hand; every other status comes from lineage. */

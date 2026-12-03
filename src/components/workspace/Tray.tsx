@@ -1,0 +1,44 @@
+"use client";
+
+// Ideas that were set aside, kept in sight so they can come back.
+import { clusterColor } from "@/components/ui";
+import type { Idea, ThinkingSession } from "@/types";
+
+export function Tray({ session, ideas, onBringBack }: {
+  session: ThinkingSession;
+  ideas: Idea[];
+  onBringBack: (idea: Idea) => void;
+}) {
+  const reason = (idea: Idea) =>
+    session.evolutions.findLast((e) => e.changeType === "drop" && e.sourceIdeaIds.includes(idea.id))?.description;
+
+  return (
+    <section aria-label="Set aside" data-tray className="on-desk mt-2 rounded-md bg-tray p-3 text-desk-ink sm:p-4 print:bg-white print:text-ink">
+      <h2 className="text-base">Set aside ({ideas.length})</h2>
+      <p className="mt-0.5 text-sm">
+        {ideas.length === 0 ? "Nothing has been set aside." : "Out of the active ideas, still in the history. Not rejected."}
+      </p>
+      {ideas.length > 0 && (
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {ideas.map((idea) => (
+            <li key={idea.id} className="on-card min-w-0 overflow-hidden rounded-md border-2 border-ink bg-surface text-ink">
+              <div aria-hidden className="h-2" style={{ background: clusterColor(session.clusters, idea.clusterId) }} />
+              <div className="p-3">
+                <h3 className="text-sm">{idea.title}</h3>
+                {reason(idea) && <p className="mt-1 text-sm text-muted">{reason(idea)}</p>}
+                <button
+                  type="button"
+                  aria-label={`Bring back ${idea.title}`}
+                  onClick={() => onBringBack(idea)}
+                  className="mt-2 min-h-9 rounded-md border-2 border-ink px-3 text-sm font-semibold hover:bg-wash"
+                >
+                  Bring back
+                </button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}

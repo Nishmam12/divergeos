@@ -1,13 +1,25 @@
 "use client";
 
-import { Button, OriginTag, Tag, clusterColor } from "@/components/ui";
+import { useId, type ButtonHTMLAttributes } from "react";
+import { OriginTag, Tag, clusterColor } from "@/components/ui";
 import type { Idea, IdeaStatus, ThinkingSession } from "@/types";
 import { STATUS_LABEL } from "./labels";
 import { MARKABLE } from "./rules";
 
-const selectClass = "mt-1 block min-h-9 w-full rounded-md border border-line bg-surface px-2 text-base sm:text-sm";
+const selectClass = "mt-1 block min-h-9 w-full rounded-md border-2 border-line bg-surface px-2 text-base sm:text-sm";
 
-export function IdeaCard({ idea, session, authorName, canEdit, shared, selected, onSelect, onDetails, onEdit, onTheme, onMark, onKeep, onSetAside, onGuard }: {
+/** A small text action on a card. A pressed one is filled, so the state is not colour alone. */
+function Action(props: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      type="button"
+      className="min-h-9 rounded-sm px-1.5 text-sm font-semibold underline underline-offset-4 aria-pressed:bg-ink aria-pressed:text-white aria-pressed:no-underline aria-expanded:bg-wash disabled:cursor-not-allowed disabled:opacity-50"
+      {...props}
+    />
+  );
+}
+
+export function IdeaCard({ idea, session, authorName, canEdit, shared, selected, moving, onMoving, onSelect, onDetails, onEdit, onTheme, onMark, onKeep, onSetAside, onGuard }: {
   idea: Idea;
   session: ThinkingSession;
   authorName?: string;
@@ -15,6 +27,9 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
   /** False during independent thinking: no themes, marks or merging yet. */
   shared: boolean;
   selected: boolean;
+  /** Whether "Move or mark" is open. Held above, so it survives the card changing column. */
+  moving: boolean;
+  onMoving: (open: boolean) => void;
   onSelect: (selected: boolean) => void;
   onDetails: () => void;
   onEdit: () => void;
@@ -28,102 +43,82 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
   /** Present only when a Diversity Guard preview exists for this idea. */
   onGuard?: () => void;
 }) {
-  const theme = session.clusters.find((c) => c.id === idea.clusterId);
+  const movePanel = useId();
   const marked = MARKABLE.includes(idea.status) ? idea.status : "";
 
   return (
-    <li className="rounded-lg border border-line bg-surface p-4">
-      <div className="flex items-start gap-3">
-        {shared && (
-          <input
-            type="checkbox"
-            checked={selected}
-            onChange={(event) => onSelect(event.target.checked)}
-            aria-label={`Select ${idea.title} to merge`}
-            className="mt-1 size-5 shrink-0 accent-accent"
-          />
-        )}
-        <div className="min-w-0 flex-1">
-          <h3 className="break-words text-base font-semibold">{idea.title}</h3>
-          <p className="mt-1 flex flex-wrap items-center gap-1.5">
-            <OriginTag origin={idea.originType} />
-            <Tag>{STATUS_LABEL[idea.status]}</Tag>
-            {idea.preserved && <Tag tone="accent">Kept on purpose</Tag>}
-            {authorName && shared && <span className="text-sm text-muted">{authorName}</span>}
-          </p>
-          {theme && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-sm text-muted">
-              <span aria-hidden className="size-2.5 rounded-full" style={{ background: clusterColor(session.clusters, theme.id) }} />
-              Theme: {theme.name}
-            </p>
+    <li data-card={idea.id} className="on-card min-w-0 overflow-hidden rounded-md border-2 border-ink bg-surface text-ink">
+      {/* No text on the strip: white fails contrast on two of the cluster colours. */}
+      <div aria-hidden data-grip className="flex h-6 items-center justify-center" style={{ background: clusterColor(session.clusters, idea.clusterId) }}>
+        <span className="h-1 w-8 bg-surface" />
+      </div>
+      <div className="p-3">
+        <div className="flex items-start gap-2">
+          {shared && (
+            <input
+              type="checkbox"
+              checked={selected}
+              onChange={(event) => onSelect(event.target.checked)}
+              aria-label={`Select ${idea.title} to merge`}
+              className="mt-0.5 size-5 shrink-0 accent-ink"
+            />
           )}
-          <p className="mt-2 break-words text-sm text-muted">{idea.description}</p>
+          <h3 className="min-w-0 flex-1 text-base leading-snug">{idea.title}</h3>
         </div>
-      </div>
+        <p className="mt-2 flex flex-wrap items-center gap-1.5">
+          <OriginTag origin={idea.originType} />
+          <Tag>{STATUS_LABEL[idea.status]}</Tag>
+          {idea.preserved && <Tag tone="accent">Kept on purpose</Tag>}
+        </p>
+        {authorName && shared && <p className="mt-1 text-sm text-muted">{authorName}</p>}
+        <p className="mt-2 line-clamp-2 text-sm text-muted">{idea.description}</p>
 
-      {shared && (
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <label className="text-sm font-medium">
-            Theme
-            <select
-              value={idea.clusterId ?? ""}
-              onChange={(event) => onTheme(event.target.value || undefined)}
-              aria-label={`Theme for ${idea.title}`}
-              className={selectClass}
-            >
-              <option value="">Not grouped</option>
-              {session.clusters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
-          </label>
-          <label className="text-sm font-medium">
-            Mark
-            <select
-              value={marked}
-              onChange={(event) => onMark(event.target.value as IdeaStatus | "")}
-              aria-label={`Mark ${idea.title}`}
-              className={selectClass}
-            >
-              <option value="">No mark</option>
-              {MARKABLE.map((status) => <option key={status} value={status}>{STATUS_LABEL[status]}</option>)}
-            </select>
-          </label>
+        <div className="mt-2 flex flex-wrap gap-x-1">
+          <Action aria-label={`Details of ${idea.title}`} onClick={onDetails}>Details</Action>
+          {canEdit && <Action aria-label={`Edit ${idea.title}`} onClick={onEdit}>Edit</Action>}
+          {shared && (
+            <>
+              <Action aria-pressed={idea.preserved} aria-label={`Keep ${idea.title}`} onClick={onKeep}>Keep</Action>
+              <Action disabled={idea.preserved} aria-label={`Set aside ${idea.title}`} onClick={onSetAside}>Set aside</Action>
+              <Action aria-expanded={moving} aria-controls={movePanel} aria-label={`Move or mark ${idea.title}`} onClick={() => onMoving(!moving)}>
+                Move or mark
+              </Action>
+            </>
+          )}
+          {onGuard && <Action aria-label={`Preview an AI rewrite of ${idea.title}`} onClick={onGuard}>Preview an AI rewrite</Action>}
         </div>
-      )}
+        {shared && idea.preserved && <p className="text-sm text-muted">Stop keeping this idea before you set it aside.</p>}
 
-      <div className="mt-2 flex flex-wrap gap-x-4">
-        <Button variant="quiet" className="px-0" aria-label={`Details of ${idea.title}`} onClick={onDetails}>Details</Button>
-        {canEdit && <Button variant="quiet" className="px-0" aria-label={`Edit ${idea.title}`} onClick={onEdit}>Edit</Button>}
-        {shared && (
-          <>
-            <Button
-              variant="quiet"
-              className="px-0"
-              aria-pressed={idea.preserved}
-              aria-label={`Keep ${idea.title}`}
-              onClick={onKeep}
-            >
-              Keep
-            </Button>
-            <Button
-              variant="quiet"
-              className="px-0"
-              disabled={idea.preserved}
-              aria-label={`Set aside ${idea.title}`}
-              onClick={onSetAside}
-            >
-              Set aside
-            </Button>
-          </>
-        )}
-        {onGuard && (
-          <Button variant="quiet" className="px-0" aria-label={`Preview an AI rewrite of ${idea.title}`} onClick={onGuard}>
-            Preview an AI rewrite
-          </Button>
+        {shared && moving && (
+          <div id={movePanel} className="mt-2 grid gap-2">
+            <label className="text-sm font-semibold">
+              Theme
+              <select
+                data-theme-select
+                value={idea.clusterId ?? ""}
+                onChange={(event) => onTheme(event.target.value || undefined)}
+                aria-label={`Theme for ${idea.title}`}
+                className={selectClass}
+              >
+                <option value="">Not grouped</option>
+                {session.clusters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </label>
+            <label className="text-sm font-semibold">
+              Mark
+              <select
+                value={marked}
+                onChange={(event) => onMark(event.target.value as IdeaStatus | "")}
+                aria-label={`Mark ${idea.title}`}
+                className={selectClass}
+              >
+                <option value="">No mark</option>
+                {MARKABLE.map((status) => <option key={status} value={status}>{STATUS_LABEL[status]}</option>)}
+              </select>
+            </label>
+          </div>
         )}
       </div>
-      {shared && idea.preserved && (
-        <p className="text-sm text-muted">Stop keeping this idea before you set it aside.</p>
-      )}
     </li>
   );
 }
