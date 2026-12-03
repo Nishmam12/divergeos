@@ -1,8 +1,12 @@
+import { demoSession } from '../../src/data/demo';
 import { DEMO, expect, test } from './fixtures';
 
-// The 90-second judge path. Landing → demo needs DV-04; the rest runs now.
-test.fixme('landing links to the demo session', async () => {
-  // Enable once DV-04 ships the landing page's demo link.
+// The 90-second judge path.
+test('landing links to the demo session', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Explore the demo', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(DEMO));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(demoSession.title);
 });
 
 test('lost direction is found, revisited and shows up in the report', async ({ page }) => {

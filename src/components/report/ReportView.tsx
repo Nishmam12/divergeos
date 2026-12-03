@@ -117,7 +117,7 @@ export function ReportView() {
             <dd className="text-muted">{start.activeCount}, submitted independently</dd>
           </div>
           <div>
-            <dt className="font-medium">Ideas at the end ({SNAPSHOT_LABEL[latest]})</dt>
+            <dt className="font-medium">Ideas now ({SNAPSHOT_LABEL[latest]})</dt>
             <dd className="text-muted">{end.activeCount}</dd>
           </div>
         </dl>
@@ -131,7 +131,7 @@ export function ReportView() {
 
       <Panel title="Original and final landscape" className={SECTION}>
         {hasMap ? (
-          <div className="grid gap-4 md:grid-cols-2 print:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2 print:grid-cols-2 print:[&_svg]:max-w-[6cm]">
             <div>
               <h3 className="mb-1 font-semibold">{SNAPSHOT_LABEL.baseline}</h3>
               <IdeaMap session={session} stage="baseline" />
@@ -205,7 +205,7 @@ export function ReportView() {
       <div className="grid items-start gap-4 lg:grid-cols-2 print:grid-cols-1">
         <Panel title="AI contribution" className={SECTION}>
           <p className="text-sm">
-            Of the {finalIdeas.length} ideas at the end: {origins.human} {ORIGIN_LABEL.human.toLowerCase()},{" "}
+            Of the {finalIdeas.length} {finalIdeas.length === 1 ? "idea" : "ideas"} now: {origins.human} {ORIGIN_LABEL.human.toLowerCase()},{" "}
             {origins.ai_assisted} {ORIGIN_LABEL.ai_assisted}, {origins.ai_generated} {ORIGIN_LABEL.ai_generated}.
           </p>
         </Panel>
@@ -270,9 +270,8 @@ export function ReportView() {
                 <p className="flex flex-wrap items-center gap-2 font-medium">
                   {idea.title} <OriginTag origin={idea.originType} />
                 </p>
-                <p className="text-muted">
-                  {idea.description} Direction: {clusterName(session, idea.clusterId)}.
-                </p>
+                <p className="text-muted">{idea.description}</p>
+                <p className="text-muted">Direction: {clusterName(session, idea.clusterId)}.</p>
               </li>
             ))}
           </ul>
