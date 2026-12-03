@@ -1,20 +1,19 @@
-import { AnalysisPreview } from "@/components/landing/AnalysisPreview";
-import { ClosingCta, Features, Hero, LandingHeader, Problem, UseCases, Workflow } from "@/components/landing/Sections";
+import { ClosingCta, Features, LandingHeader, Problem, UseCases, Workflow } from "@/components/landing/Sections";
+import { ThreadsHero } from "@/components/landing/ThreadsHero";
 
 export default function Home() {
   return (
     <>
       <LandingHeader />
       <main className="flex-1">
-        <Hero />
-        <AnalysisPreview />
+        <ThreadsHero />
         <Problem />
         <Workflow />
         <Features />
         <UseCases />
         <ClosingCta />
       </main>
-      <footer className="border-t border-line px-4 py-6 text-center text-sm text-muted">
+      <footer className="border-t-2 border-ink px-4 py-6 text-center text-sm text-muted">
         DivergeOS · Round 1 prototype · all data on this site is illustrative
       </footer>
     </>

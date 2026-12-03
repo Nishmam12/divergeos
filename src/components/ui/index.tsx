@@ -91,7 +91,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
           aria-pressed={option.value === value}
           onClick={() => onChange(option.value)}
           className={cx(
-            "min-h-9 rounded-sm px-3 text-sm font-semibold",
+            "min-h-9 rounded-sm px-2 text-sm font-semibold sm:px-3",
             option.value === value ? "bg-ink text-white" : "text-ink hover:bg-wash",
           )}
         >
