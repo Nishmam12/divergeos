@@ -12,9 +12,9 @@ import { activeIdeaCount, canDeleteSession } from "./sessions";
 function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete: () => void }) {
   const submitted = session.participants.filter((p) => p.participationStatus === "submitted").length;
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-line bg-surface p-4">
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-4">
       <div className="min-w-0 flex-1">
-        <h3 className="break-words text-lg font-semibold">
+        <h3 className="break-words text-xl">
           <Link href={sessionHref(session)} className="hover:underline">{session.title}</Link>
         </h3>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
@@ -40,9 +40,9 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
 function Group({ title, sessions, onDelete }: { title: string; sessions: ThinkingSession[]; onDelete: (session: ThinkingSession) => void }) {
   if (sessions.length === 0) return null;
   return (
-    <section aria-label={title} className="space-y-3">
+    <section aria-label={title} className="border-t-2 border-ink pt-3">
       <h2 className="text-lg font-semibold">{title}</h2>
-      <ul className="space-y-3">
+      <ul>
         {sessions.map((session) => <SessionCard key={session.id} session={session} onDelete={() => onDelete(session)} />)}
       </ul>
     </section>

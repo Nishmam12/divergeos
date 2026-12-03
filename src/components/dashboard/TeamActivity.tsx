@@ -45,7 +45,7 @@ export function TeamActivity() {
           {rows.map(({ session, evolution }) => (
             <li key={`${session.id}-${evolution.id}`} className="py-2.5 first:pt-0 last:pb-0">
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                <Tag tone={evolution.source === "ai_rewrite" ? "coral" : "neutral"}>{SOURCE_LABEL[evolution.source]}</Tag>
+                <Tag tone={evolution.source === "ai_rewrite" ? "ai" : "neutral"}>{SOURCE_LABEL[evolution.source]}</Tag>
                 {session.isDemo && <Tag tone="coral">Demo data</Tag>}
                 <Link href={sessionHref(session)} className="font-medium hover:underline">{session.title}</Link>
                 <span className="text-muted">{evolution.timestamp.slice(0, 10)}</span>

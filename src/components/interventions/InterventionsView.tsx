@@ -66,18 +66,19 @@ function Card({ session, intervention, update }: {
       action={<Tag tone={status === "completed" ? "accent" : status === "dismissed" ? "neutral" : "coral"}>{STATUS_LABEL[status]}</Tag>}
       className={status === "dismissed" ? "opacity-70" : undefined}
     >
-      <p className="text-xs font-medium text-muted">{KIND_LABEL[intervention.kind]}</p>
-      <dl className="mt-2 space-y-2 text-sm">
+      <p className="text-sm font-semibold text-muted">{KIND_LABEL[intervention.kind]}</p>
+      <div className="mt-2 grid gap-x-10 gap-y-2 text-sm lg:grid-cols-2">
+      <dl className="space-y-2">
         <div>
-          <dt className="font-medium">Why it was chosen</dt>
+          <dt className="font-semibold">Why it was chosen</dt>
           <dd className="text-muted">{intervention.reason}</dd>
         </div>
         <div>
-          <dt className="font-medium">What to explore</dt>
+          <dt className="font-semibold">What to explore</dt>
           <dd className="text-muted">{intervention.explore}</dd>
         </div>
         <div>
-          <dt className="font-medium">Steps</dt>
+          <dt className="font-semibold">Steps</dt>
           <dd>
             <ol className="list-decimal space-y-0.5 pl-5 text-muted">
               {intervention.instructions.map((step) => (
@@ -86,9 +87,11 @@ function Card({ session, intervention, update }: {
             </ol>
           </dd>
         </div>
+      </dl>
+      <dl className="space-y-2">
         {related.length > 0 && (
           <div>
-            <dt className="font-medium">Related ideas</dt>
+            <dt className="font-semibold">Related ideas</dt>
             <dd>
               <ul className="space-y-0.5">
                 {related.map((idea) => (
@@ -104,7 +107,7 @@ function Card({ session, intervention, update }: {
         )}
         {clusters.length > 0 && (
           <div>
-            <dt className="font-medium">Related directions</dt>
+            <dt className="font-semibold">Related directions</dt>
             <dd className="flex flex-wrap gap-3">
               {clusters.map((c) => (
                 <span key={c.id} className="inline-flex items-center gap-1.5">
@@ -116,8 +119,8 @@ function Card({ session, intervention, update }: {
           </div>
         )}
         {parked.map((p) => (
-          <div key={p.clusterId} className="rounded-md border border-line bg-wash px-3 py-2">
-            <dt className="font-medium">
+          <div key={p.clusterId} className="border-l-4 border-line bg-wash px-3 py-2">
+            <dt className="font-semibold">
               {session.clusters.find((c) => c.id === p.clusterId)?.name ?? "This direction"} was set aside on purpose
             </dt>
             <dd className="text-muted">
@@ -129,7 +132,7 @@ function Card({ session, intervention, update }: {
           </div>
         ))}
         <div>
-          <dt className="font-medium">Activity</dt>
+          <dt className="font-semibold">Activity</dt>
           <dd>
             <ul className="space-y-0.5 text-muted">
               {activity(session, intervention).map((line) => (
@@ -139,7 +142,7 @@ function Card({ session, intervention, update }: {
           </dd>
         </div>
         {result && (
-          <div className="rounded-md border border-accent bg-accent-soft px-3 py-2">
+          <div className="border-l-4 border-ink bg-wash px-3 py-2">
             <dt className="flex flex-wrap items-center gap-2 font-medium">
               Added: {result.title} <OriginTag origin={result.originType} />
             </dt>
@@ -147,6 +150,7 @@ function Card({ session, intervention, update }: {
           </div>
         )}
       </dl>
+      </div>
 
       <div className="no-print mt-4 flex flex-wrap gap-2">
         {status === "suggested" && <Button variant="primary" onClick={() => setStatus("accepted")}>Accept</Button>}
@@ -194,7 +198,7 @@ export function InterventionsView() {
         </Link>
       </div>
 
-      <div className="grid items-start gap-4 lg:grid-cols-2">
+      <div className="space-y-6">
         {session.interventions.map((intervention) => (
           <Card key={intervention.id} session={session} intervention={intervention} update={update} />
         ))}

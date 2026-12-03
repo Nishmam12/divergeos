@@ -14,7 +14,7 @@ export default function Page() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold sm:text-3xl">Sessions</h1>
+          <h1 className="text-3xl sm:text-[2.5rem]">Sessions</h1>
           <p className="mt-1 text-muted">Sessions are saved only in this browser.</p>
         </div>
         <div className="flex flex-wrap gap-3">

@@ -65,6 +65,11 @@ h3 {
   overflow-wrap: anywhere;
 }
 
+/* Tabular figures in this face also widen the full stop ("1 ."), so markers use the normal ones. */
+::marker {
+  font-variant-numeric: normal;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
