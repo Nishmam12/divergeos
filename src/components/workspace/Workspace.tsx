@@ -23,6 +23,8 @@ import {
 import { newId, now } from "@/store";
 import type { Idea, IdeaStatus, OriginType, SessionStage } from "@/types";
 import { Desk, SoloDesk } from "./Desk";
+import { dropAction, type DropTarget } from "./drag";
+import { DropBar } from "./DropBar";
 import { GuardModal } from "./GuardModal";
 import { IdeaCard } from "./IdeaCard";
 import { IdeaDetail } from "./IdeaDetail";
@@ -30,6 +32,7 @@ import { IdeaForm } from "./IdeaForm";
 import { STATUS_LABEL } from "./labels";
 import { ThemeForm } from "./ThemeForm";
 import { Tray } from "./Tray";
+import { useCardDrag } from "./useCardDrag";
 import {
   EMPTY_IDEA,
   NO_FILTER,
@@ -165,6 +168,30 @@ export function Workspace() {
     setNotice(`Brought back "${idea.title}".`);
   }
 
+  // Dragging only repeats what the buttons and selects already do.
+  function dropCard(ideaId: string, target: DropTarget) {
+    const action = dropAction(session, ideaId, target);
+    if (action.kind === "move") update((s) => assignCluster(s, ideaId, action.clusterId));
+    else if (action.kind === "merge") {
+      setMergeIds(action.ids);
+      setFormError(undefined);
+      setEditing({ mode: "merge" });
+    } else if (action.kind === "set_aside") {
+      setAsideError(undefined);
+      setAsideIdea(session.ideas.find((i) => i.id === ideaId) ?? null);
+    } else if (action.kind === "refused") setNotice(action.reason);
+  }
+  const { held, start } = useCardDrag(dropCard);
+  const aim = held?.target ? dropAction(session, held.id, held.target) : null;
+
+  function dropHint(): string {
+    if (aim?.kind === "refused") return held?.target?.kind === "tray" ? aim.reason : "";
+    if (aim?.kind === "set_aside") return "Let go to set it aside.";
+    if (aim?.kind === "merge") return `Let go to merge with “${ideas.find((i) => i.id === aim.ids[0])?.title}”.`;
+    if (aim?.kind === "move") return `Let go to move it to ${session.clusters.find((c) => c.id === aim.clusterId)?.name ?? "Not grouped"}.`;
+    return "";
+  }
+
   const setMark = (idea: Idea, mark: IdeaStatus | "") =>
     update((s) => setIdeaStatus(s, idea.id, mark || impliedStatus(s, s.ideas.find((i) => i.id === idea.id) ?? idea)));
 
@@ -179,6 +206,9 @@ export function Workspace() {
       selected={selection.includes(idea.id)}
       moving={movingIds.includes(idea.id)}
       onMoving={(open) => setMovingIds(open ? [...movingIds, idea.id] : movingIds.filter((id) => id !== idea.id))}
+      carried={held?.id === idea.id ? held : undefined}
+      aimedAt={aim?.kind === "merge" && aim.ids[0] === idea.id}
+      onGrab={independent ? undefined : (event) => start(event, idea.id)}
       onSelect={(on) => setMergeIds(on ? [...selection, idea.id] : selection.filter((id) => id !== idea.id))}
       onDetails={() => setSelectedId(idea.id)}
       onEdit={() => { setFormError(undefined); setEditing({ mode: "edit", idea }); }}
@@ -319,11 +349,18 @@ export function Workspace() {
         ) : independent ? (
           <SoloDesk ideas={shown} renderCard={card} />
         ) : (
-          <Desk session={session} columns={deskColumns(session, shown)} renderCard={card} />
+          <Desk
+            session={session}
+            columns={deskColumns(session, shown)}
+            aimedColumn={aim?.kind === "move" ? (aim.clusterId ?? null) : undefined}
+            renderCard={card}
+          />
         )}
       </section>
 
       {!independent && <Tray session={session} ideas={aside} onBringBack={returnIdea} />}
+
+      {held && <DropBar over={held.target?.kind === "tray"} hint={dropHint()} />}
 
       <IdeaDetail session={session} visible={visible} ideaId={selectedId} onSelect={setSelectedId} onClose={() => setSelectedId(null)} />
       <GuardModal session={session} previewId={guardId} error={guardError} onAccept={acceptGuard} onClose={() => setGuardId(null)} />
