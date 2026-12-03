@@ -35,7 +35,7 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
             type="button"
             aria-pressed={idea.id === selectedId}
             onClick={() => onSelect(idea.id)}
-            className={`flex-1 rounded px-1 py-1 text-left text-sm ${idea.id === selectedId ? "bg-accent-soft" : "hover:bg-paper"}`}
+            className={`flex-1 rounded px-1 py-1 text-left text-sm ${idea.id === selectedId ? "bg-accent-soft" : "hover:bg-wash"}`}
           >
             <span className="mr-1.5 font-semibold">{ideaNumber(session, idea.id)}</span>
             {idea.title}
@@ -66,7 +66,7 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
             <li key={cluster.id}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <h3 className="font-semibold">{cluster.name}</h3>
-                <p className={`text-sm ${lost ? "font-medium text-coral" : "text-muted"}`}>
+                <p className={`text-sm ${lost ? "font-semibold text-ink" : "text-muted"}`}>
                   {count > 0
                     ? `${count} ${count === 1 ? "idea" : "ideas"}, ${percent(row?.share ?? 0)}`
                     : lost
@@ -74,7 +74,7 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
                       : "No ideas at this stage"}
                 </p>
               </div>
-              <div aria-hidden className="mt-1 h-2 rounded-sm bg-paper">
+              <div aria-hidden className="mt-1 h-2 rounded-sm bg-wash">
                 <div
                   className="h-2 rounded-sm"
                   style={{ width: percent(row?.share ?? 0), background: clusterColor(session.clusters, cluster.id) }}

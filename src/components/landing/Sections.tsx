@@ -9,9 +9,9 @@ const container = "mx-auto max-w-6xl px-4";
 
 export function LandingHeader() {
   return (
-    <header className="border-b border-line bg-surface">
+    <header className="border-b-[3px] border-ink bg-surface">
       <nav aria-label="Main" className={`${container} flex items-center gap-2 py-2`}>
-        <Link href="/" className="mr-auto font-serif text-lg font-semibold">DivergeOS</Link>
+        <Link href="/" className="mr-auto text-xl font-extrabold">DivergeOS</Link>
         <Link href="/app/" className={buttonClass("quiet")}>Sessions</Link>
         <Link href={sessionHref(demoSession)} className={buttonClass("secondary")}>Demo</Link>
       </nav>

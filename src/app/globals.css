@@ -1,30 +1,43 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #f7f5f0;
   --color-surface: #ffffff;
-  --color-ink: #16181a;
-  --color-muted: #5f646b;
-  --color-line: #dfdbd0;
-  --color-accent: #4f7a3a;
-  --color-accent-soft: #e8efe2;
-  --color-coral: #b4532f;
-  --color-coral-soft: #f8e7df;
+  --color-paper: #ffffff;
+  --color-ink: #101114;
+  --color-muted: #4c5058;
+  --color-wash: #f3f4f6;
+  --color-rule: #c9ccd2;
+  --color-line: #c9ccd2;
+  --color-accent: #101114;
+  --color-accent-soft: #f3f4f6;
+  /* Errors only. */
+  --color-coral: #a32d1f;
+  --color-coral-soft: #f3f4f6;
 
-  /* Cluster colors, validated for color-vision deficiency. Two are under 3:1 on
-     paper, so a cluster is always named in text as well. */
+  /* The workspace desk. */
+  --color-desk: #2d4740;
+  --color-tray: #21352f;
+  --color-desk-line: #8fb0a5;
+  --color-desk-ink: #f3f6f2;
+
+  /* Cluster colors, validated for color-vision deficiency. Never put text on them,
+     and always name the cluster in text as well. */
   --color-cluster-1: #2a78d6;
   --color-cluster-2: #eb6834;
   --color-cluster-3: #1baf7a;
   --color-cluster-4: #4a3aa7;
   --color-cluster-other: #6b6f76;
 
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+
+  /* Corners stay small. */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
@@ -32,13 +45,27 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
+  font-weight: 700;
   text-wrap: balance;
 }
 
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
+}
+
+/* On the desk the ring is white; white cards on it keep the ink ring. */
+.on-desk :focus-visible {
+  outline-color: var(--color-surface);
+}
+
+.on-desk .on-card :focus-visible {
+  outline-color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
