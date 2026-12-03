@@ -23,12 +23,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** `git pull` and `npm ci` before new work
 
 ### Daniel (Member 2)
-- **Status:** ACTIVE
-- **Task ID:** DV-14 (keep, set aside, delete session, notes and unchanged-save fixes, dashboard copy); then DV-10
+- **Status:** REVIEW
+- **Task ID:** DV-14 (PR #14); next DV-10
 - **Branch:** daniel/DV-14-workspace-followups
 - **Claimed areas (paths):** src/components/workspace/, src/components/dashboard/
-- **Started / last update (UTC):** 2026-12-03 09:45
-- **Notes / blockers:** See `docs/handover/DANIEL_REVIEW.md`. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
+- **Started / last update (UTC):** 2026-12-03 09:58
+- **Notes / blockers:** PR #14 and Afnan's #13 merge cleanly in source; the four memory files conflict, so resolve them at the second merge (trial merge: e2e 34 passed, 0 skipped). DV-10 starts in a fresh session. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
 - **Status:** REVIEW
