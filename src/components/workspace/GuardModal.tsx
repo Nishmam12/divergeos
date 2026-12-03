@@ -3,7 +3,7 @@
 // Diversity Guard: see what an AI rewrite would do before accepting it. The rewrite and the alternative are
 // pre-written samples from the fixture; the before/after figures are computed from them.
 import { percent } from "@/components/analysis/model";
-import { Button, OriginTag, Tag } from "@/components/ui";
+import { Button, DemoDataBanner, OriginTag, Tag } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
 import { previewGuardChoice } from "@/lib/session";
 import type { AnalysisSnapshot, ThinkingSession } from "@/types";
@@ -39,8 +39,10 @@ export function GuardModal({ session, previewId, error, onAccept, onClose }: {
     <Modal open={preview !== undefined && current !== undefined} onClose={onClose} title="Diversity Guard">
       {preview && current && (
         <div className="space-y-4">
-          <p className="rounded-md border border-line bg-coral-soft px-3 py-2 text-sm">
-            <strong>Pre-written sample.</strong> No AI runs in this prototype. Live suggestions arrive in the build phase.
+          <DemoDataBanner isDemo={session.isDemo} />
+          <p className="text-sm text-muted">
+            <strong className="text-ink">Pre-written sample.</strong> The rewrite and the alternative are written in advance;
+            no AI runs in this prototype.
           </p>
           <section aria-label="Current idea">
             <h3 className="text-sm text-muted">Your idea now</h3>

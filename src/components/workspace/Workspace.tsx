@@ -173,7 +173,7 @@ export function Workspace() {
               disabled={locked || ideas.length === 0}
               onClick={() => update((s) => setParticipationStatus(s, viewerId, "submitted"))}
             >
-              {locked ? "Submitted" : `Submit ${viewer?.name === "You" ? "my" : `${viewer?.name ?? "their"}`} ideas`}
+              {locked ? "Submitted" : viewer?.name === "You" ? "Submit my ideas" : `Submit ideas for ${viewer?.name ?? "this person"}`}
             </Button>
             <Button onClick={() => moveTo("exploration")}>End independent thinking</Button>
           </div>
@@ -201,6 +201,12 @@ export function Workspace() {
           </div>
         </div>
 
+        {session.currentStage === "refinement" && (
+          <p className="mb-3 text-sm text-muted">
+            AI-assisted refinement arrives in the build phase. For now, refine ideas by hand with Edit; each save is recorded
+            as a human edit.
+          </p>
+        )}
         {!independent && (
           <p className="mb-3 text-sm text-muted">
             Diversity Guard previews an AI rewrite before you accept it. This prototype has one pre-written sample, on an idea
