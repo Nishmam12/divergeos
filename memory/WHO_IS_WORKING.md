@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** ACTIVE
-- **Task ID:** DV-11 (90-second demo video)
+- **Status:** REVIEW
+- **Task ID:** DV-11 (PR #26)
 - **Branch:** afnan/DV-11-demo-video
-- **Claimed areas (paths):** docs/video/**, scripts/video/**, tests/e2e/video*
-- **Started / last update (UTC):** 2026-12-03 19:20
-- **Notes / blockers:** recording from the live site (dd2c39e)
+- **Claimed areas (paths):** docs/video/**, scripts/video/**
+- **Started / last update (UTC):** 2026-12-03 19:35
+- **Notes / blockers:** silent 75 s take recorded; voiceover still to record. `src/store/remove.test.ts` fails under Node v26 on main too (see PR).
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
