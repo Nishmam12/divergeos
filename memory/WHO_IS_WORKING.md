@@ -15,12 +15,12 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** DONE
-- **Task ID:** DV-16 merged (d75a6f3) and published; next DV-12 (review DV-10, submission)
+- **Status:** ACTIVE
+- **Task ID:** DV-17 design overhaul (plan first)
 - **Branch:**
-- **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-03 12:21
-- **Notes / blockers:** `git pull` and `npm ci` before new work
+- **Claimed areas (paths):** src/app/, src/components/
+- **Started / last update (UTC):** 2026-12-03 12:40
+- **Notes / blockers:** every screen will change. Hold the video (DV-11) and deck screenshots until it is published.
 
 ### Daniel (Member 2)
 - **Status:** DONE

@@ -2,7 +2,7 @@
 
 Short, verified snapshot. Detail lives in linked notes. Last updated: 2026-12-03 by Nishmam.
 
-- **Phase / milestone:** Round 1 (static prototype). DV-01 to DV-09 and DV-13 to DV-16 merged; open: DV-10, DV-11, DV-12.
+- **Phase / milestone:** Round 1 (static prototype). DV-01 to DV-09 and DV-13 to DV-16 merged; open: DV-10, DV-11 (waits for DV-17), DV-12, DV-17 (design overhaul; first design saved as tag `design-v1`).
 - **Deadline:** TBD (check the rulebook) · **Freeze:** 2026-12-10 18:00 UTC (proposed)
 - **On `main`:** every Round 1 route: landing, sessions, new session, workspace, analysis, interventions, report.
 - **In review:** none

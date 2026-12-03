@@ -16,9 +16,10 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 | DV-08 | Final report | DONE | Afnan | Merged c83a0f3 (PR #7). Opus reviewed; A4 PDF generated and read, 6 pages |
 | DV-09 | Smoke tests and rule-gate script | DONE | Afnan | Merged d505ae9 (PR #8). Opus reviewed; e2e 24 passed, 2 skipped (landing step, DV-15); rule gate OK |
 | DV-10 | Pitch deck and `docs/claims.md` | BACKLOG | Daniel | Every claim has a source read directly, or is labelled illustrative |
-| DV-11 | 90-second demo video | BACKLOG | Afnan | Shows the judge path end to end |
+| DV-11 | 90-second demo video | BLOCKED | Afnan | Shows the judge path end to end. Waits for DV-17 to be published |
 | DV-12 | Reviews, merges, compliance pass, submission | IN_PROGRESS | Nishmam | PRs #1 to #15 merged; d75a6f3 published 2026-12-03; submission open |
 | DV-13 | README, architecture note, site icon, 404, print safety | DONE | Nishmam | Merged b4abc79 (PR #4, Opus reviewed); lockfile repaired in 3b7e0cc (PR #5); `npm ci` and build pass on a fresh clone; test 53/53 |
 | DV-14 | Keep, set-aside and delete controls; notes and unchanged-save fixes; dashboard copy | DONE | Daniel | Merged 817184f (PR #14). Lead reviewed; combined tree: npm ci; test 97/97; typecheck, lint, build, rule gate OK; e2e 34 passed, 0 skipped |
 | DV-15 | Landing e2e step; report and interventions nits | DONE | Afnan | Merged e9499c5 (PR #13). Lead reviewed; A4 report PDF read, 5 pages, summary and maps on page 1 |
 | DV-16 | Keep marks across new versions; follow-ups from PR #14 | DONE | Nishmam | Merged d75a6f3 (PR #15). Written on Sonnet, Opus review via advisor. AI rewrite and merge keep "Kept on purpose" and say so; a new version keeps Parked and Underexplored; deleting a session forgets its viewer. Deleting one draft idea: out of Round 1. npm ci; test 108/108; typecheck, lint, build, rule gate OK; e2e 34 passed, 0 skipped |
+| DV-17 | Design overhaul: Threads story with hand-moved idea cards | IN_PROGRESS | Nishmam | Direction chosen by the lead 2026-12-03. First design kept as tag `design-v1`. Plan to be approved before code |

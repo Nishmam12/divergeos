@@ -29,3 +29,11 @@ Hosted for the time being on Cloudflare Workers as **static files only** (no ser
 **Never run `wrangler` from inside the repository.** On 2026-12-03, `wrangler pages project create` (4.170.0) run there detected Next.js and converted the project to a server build: it installed packages, rewrote `package.json`, and created a storage bucket. A server build breaks the Round 1 rule.
 
 Leave Web Analytics and other dashboard add-ons off. The app tells users nothing is sent anywhere.
+
+## Go back to the first design
+
+The first design is tag `design-v1` (published 2026-12-03 as Worker version `9e9d4ba4-4bd8-4341-88f1-5450a32a2aad`).
+
+- **Live site, fastest:** from the publishing folder outside the repository, `npx wrangler@4.170.0 rollback 9e9d4ba4-4bd8-4341-88f1-5450a32a2aad --name divergeos`. Cloudflare only keeps recent versions; if it refuses, rebuild instead.
+- **Rebuild it:** `git worktree add ../divergeos-v1 design-v1`, then `npm ci` and `npm run build` there, and publish that `out/` folder with the steps above. This gives the first design **and** the first design's features: later fixes are not in it.
+- **Keep later fixes, drop only the new look:** revert the redesign's merge commits (`git revert -m 1 <merge sha>`), newest first.

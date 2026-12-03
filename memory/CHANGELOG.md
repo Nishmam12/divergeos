@@ -2,6 +2,7 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-03 · lead · Saved the first design as tag `design-v1` before the redesign (DV-17); DV-11 on hold.
 - 2026-12-03 · lead · Published d75a6f3 (DV-14 to DV-16) to https://divergeos.nabilishmam3.workers.dev. Live: judge path 0 failures; kept-idea check 20/20 in two full runs after one earlier timeout (not repeated in 40 reloads).
 - 2026-12-03 · lead · DV-16 merged d75a6f3 (PR #15): kept, Parked and Underexplored marks survive new versions. npm ci; test 108/108; typecheck, lint, build, rule gate OK; e2e 34 passed, 0 skipped.
 - 2026-12-03 · lead · PRs #13 (e9499c5) and #14 (817184f) merged after review. Combined tree: npm ci; test 97/97; typecheck, lint, build, rule gate OK; e2e 34 passed, 0 skipped; browser probe at 390 and 1366 px: no console errors or overflow; found that an AI rewrite drops the kept mark (DV-16).
