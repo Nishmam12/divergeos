@@ -28,7 +28,7 @@ Always use `sessionHref(session, view)` from `@/lib/routes`. Sessions created in
 - Colors: `paper`, `surface`, `ink`, `muted`, `line`, `accent`, `coral`, `cluster-1..4`.
 
 ## Gotchas
-- `/` is outside the app layout: no store and no header there. Use `demoSession` from `@/data/demo` for the landing preview.
+- `/` is outside the app layout: no store and no header there. Use `demoSession` from `@/data/demo` for the landing page (it draws `Threads` from `@/components/threads/Threads`).
 - Interactive pieces (`Button` with `onClick`, `Segmented`, `StageBar`, `Modal`, `Drawer`) only work in `"use client"` files.
 - Analysis, Interventions and Report are closed by the frame while the stage is `independent`; do not repeat that check.
 - New sessions get simulated teammates from `teamSize` (1-12); "You" is first.
