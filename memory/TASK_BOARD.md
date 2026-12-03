@@ -9,13 +9,15 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 | DV-01 | Types, demo fixture, metrics | DONE | Nishmam | Merged b25d0df (PR #1). Opus reviewed; F1-F7 fixed; test 34/34, typecheck, lint, build exit 0 |
 | DV-02 | Design system, store, app shell, demo banner | DONE | Nishmam | Merged 747038f (PR #2). Opus reviewed; F1-F6 fixed; test 43/43, typecheck, lint, build exit 0; browser pass at 1366 and 390 px |
 | DV-03 | Analysis dashboard | DONE | Nishmam | Merged 377ff46 (PR #3). Opus reviewed; revived ideas now shown; test 53/53, typecheck, lint, build exit 0; browser pass at 1366 and 390 px, no console errors |
-| DV-04 | Landing page | REVIEW | Daniel | Branch `daniel/DV-04-landing`. `/` has problem, workflow, features, analysis preview, use cases, demo link. typecheck, lint, build exit 0; test 53/53; browser pass at 390 and 1366 px, no overflow, no console errors, demo link opens the workspace. Not yet reviewed by lead/Opus |
-| DV-05 | Dashboard and session creation | READY | Daniel | `/app`, `/app/new`; a created session appears and opens with empty states |
-| DV-06 | Session workspace | READY | Daniel | Stages, hidden submissions, add/edit/merge, search/filter, detail, lineage, status, Diversity Guard preview |
-| DV-07 | Interventions | READY | Afnan | Accept, start, complete, dismiss; accepting the hero intervention adds the shadowing idea and updates metrics |
-| DV-08 | Final report | READY | Afnan | All report sections from the spec; print layout fits A4; participation balance (original ideas per person, no ranking or score) |
-| DV-09 | Smoke tests and rule-gate script | BLOCKED (DV-03..08) | Afnan | Playwright judge path at 390 and 1366 px, no console errors; rule script exits 0 |
+| DV-04 | Landing page | DONE | Daniel | Merged e5ca289 (PR #9). Opus reviewed; browser pass at 1366 and 390 px |
+| DV-05 | Dashboard and session creation | DONE | Daniel | Merged 1795772 (PR #10). Opus reviewed; follow-ups in DV-14 |
+| DV-06 | Session workspace | DONE | Daniel | Merged dfb63a6 (PR #11). Opus reviewed; private ideas checked in a browser; keep, set-aside and delete controls are missing (DV-14) |
+| DV-07 | Interventions | DONE | Afnan | Merged a5c7696 (PR #6). Opus reviewed; judge path passes at both widths |
+| DV-08 | Final report | DONE | Afnan | Merged c83a0f3 (PR #7). Opus reviewed; A4 PDF generated and read, 6 pages |
+| DV-09 | Smoke tests and rule-gate script | DONE | Afnan | Merged d505ae9 (PR #8). Opus reviewed; e2e 24 passed, 2 skipped (landing step, DV-15); rule gate OK |
 | DV-10 | Pitch deck and `docs/claims.md` | BACKLOG | Daniel | Every claim has a source read directly, or is labelled illustrative |
 | DV-11 | 90-second demo video | BACKLOG | Afnan | Shows the judge path end to end |
-| DV-12 | Reviews, merges, compliance pass, submission | IN_PROGRESS | Nishmam | Each merge has a review gate |
+| DV-12 | Reviews, merges, compliance pass, submission | IN_PROGRESS | Nishmam | PRs #1 to #11 merged; not deployed |
 | DV-13 | README, architecture note, site icon, 404, print safety | DONE | Nishmam | Merged b4abc79 (PR #4, Opus reviewed); lockfile repaired in 3b7e0cc (PR #5); `npm ci` and build pass on a fresh clone; test 53/53 |
+| DV-14 | Keep, set-aside and delete controls; notes and unchanged-save fixes; dashboard copy | READY | Daniel | `docs/handover/DANIEL_REVIEW.md` F1 to F5, each F1 to F4 with a test |
+| DV-15 | Landing e2e step; report and interventions nits | READY | Afnan | `docs/handover/AFNAN_REVIEW.md`; e2e reports 0 skipped |

@@ -16,27 +16,27 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 
 ### Nishmam (lead)
 - **Status:** DONE
-- **Task ID:** DV-13 (merged b4abc79, lockfile fix 3b7e0cc); next DV-12 (reviews and merges)
+- **Task ID:** DV-04..09 reviewed and merged; next DV-12 (deploy, follow-up reviews)
 - **Branch:**
 - **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-03 06:25
-- **Notes / blockers:** If you pulled between b4abc79 and 3b7e0cc, pull again before `npm ci`
+- **Started / last update (UTC):** 2026-12-03 08:13
+- **Notes / blockers:** `git pull` and `npm ci` before new work
 
 ### Daniel (Member 2)
-- **Status:** REVIEW
-- **Task ID:** DV-04 (PR #9), DV-05 (PR #10), DV-06 (PR #11, stacked on #10)
-- **Branch:** daniel/DV-04-landing, daniel/DV-05-dashboard, daniel/DV-06-workspace
-- **Claimed areas (paths):** src/app/page.tsx, src/components/{landing,dashboard,workspace}/, src/app/app/{page.tsx,new/}, src/app/app/session/[id]/page.tsx
-- **Started / last update (UTC):** 2026-12-03 07:32
-- **Notes / blockers:** Merge order #9, #10, #11; memory files will conflict between them (see PR bodies). Next for Daniel: DV-10 (deck and docs/claims.md) in a fresh session. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
+- **Status:** DONE
+- **Task ID:** DV-04, 05, 06 reviewed and merged (e5ca289, 1795772, dfb63a6); next DV-14, then DV-10
+- **Branch:**
+- **Claimed areas (paths):**
+- **Started / last update (UTC):** 2026-12-03 08:13
+- **Notes / blockers:** See `docs/handover/DANIEL_REVIEW.md`. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** REVIEW
-- **Task ID:** DV-07 (PR #6), DV-08 (PR #7), DV-09 partial (PR #8, stacked on #6 and #7)
-- **Branch:** afnan/DV-07-interventions, afnan/DV-08-report, afnan/DV-09-tests
-- **Claimed areas (paths):** tests/, scripts/ (except fix-export.mjs), playwright.config.ts, src/{app/app/session/[id],components}/{interventions,report}
-- **Started / last update (UTC):** 2026-12-03 06:44
-- **Notes / blockers:** DV-09 landing step waits for DV-04 (test.fixme). Lead: add an npm "rule-gate" script (see PR #8)
+- **Status:** DONE
+- **Task ID:** DV-07, 08, 09 reviewed and merged (a5c7696, c83a0f3, d505ae9); next DV-15, then DV-11
+- **Branch:**
+- **Claimed areas (paths):**
+- **Started / last update (UTC):** 2026-12-03 08:13
+- **Notes / blockers:** See `docs/handover/AFNAN_REVIEW.md`
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
