@@ -28,6 +28,7 @@ export function Tray({ session, ideas, onBringBack }: {
                 {reason(idea) && <p className="mt-1 text-sm text-muted">{reason(idea)}</p>}
                 <button
                   type="button"
+                  data-bring-back={idea.id}
                   aria-label={`Bring back ${idea.title}`}
                   onClick={() => onBringBack(idea)}
                   className="mt-2 min-h-9 rounded-md border-2 border-ink px-3 text-sm font-semibold hover:bg-wash"

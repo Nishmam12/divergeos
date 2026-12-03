@@ -143,3 +143,30 @@ test.describe('dragging a card by its strip', () => {
     await expect(column(page, 'New project formats')).toContainText(MICRO);
   });
 });
+
+test('setting aside and bringing back keep the keyboard next to the idea', async ({ page }) => {
+  await page.getByRole('button', { name: `Set aside ${MICRO}`, exact: true }).press('Enter');
+  await page.getByRole('dialog').getByRole('button', { name: 'Set aside', exact: true }).press('Enter');
+  const back = page.getByRole('button', { name: `Bring back ${MICRO}` });
+  await expect(back).toBeFocused();
+  await back.press('Enter');
+  await expect(page.getByRole('button', { name: `Details of ${MICRO}` })).toBeFocused();
+});
+
+test('interventions agree after an idea is brought back', async ({ page }) => {
+  await page.getByRole('button', { name: `Bring back ${SHADOWING}` }).click();
+  await page.getByRole('navigation', { name: 'Session' }).getByRole('link', { name: 'Interventions' }).click();
+  const card = page.locator('section', { has: page.getByRole('heading', { name: 'Revisit research shadowing' }) });
+  await expect(card).toContainText(`Since this was suggested, the team brought “${SHADOWING}” back.`);
+  await expect(card).toContainText('Brought back');
+  await expect(card).not.toContainText('No longer active');
+});
+
+test('a dismissed intervention stays fully readable', async ({ page }) => {
+  await page.getByRole('navigation', { name: 'Session' }).getByRole('link', { name: 'Interventions' }).click();
+  const card = page.locator('section', { has: page.getByRole('heading', { name: 'Design for faculty instead of students' }) });
+  await card.getByRole('button', { name: 'Dismiss' }).click();
+  await expect(card).toContainText('Dismissed');
+  // Fading the whole card took its muted text below 4.5:1; the tag already says it was dismissed.
+  await expect(card).toHaveCSS('opacity', '1');
+});

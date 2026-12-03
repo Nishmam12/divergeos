@@ -125,3 +125,22 @@ describe('row order', () => {
     expect(order).toHaveLength(8);
   });
 });
+
+describe('a later version that was set aside and brought back', () => {
+  const returned = (sourceId: string) =>
+    bringBack(dropIdea(demo, sourceId, { evolutionId: 'e-drop', timestamp: at, note: 'x' }), sourceId, ids);
+
+  it('still says the starting ideas were merged, not that they themselves came back', () => {
+    const after = returned('i-collab-platform');
+    for (const root of ['i-portal', 'i-matching']) {
+      expect(thread(after, root).sentence).toContain(
+        'was merged into "Interdisciplinary research collaboration platform", which was set aside and brought back at Final.',
+      );
+    }
+  });
+
+  it('says what a rewritten idea became before saying that version came back', () => {
+    const sentence = thread(returned('i-labdirectory'), 'i-labmap').sentence;
+    expect(sentence).toContain('became "Lab availability map inside the platform", which was set aside and brought back at Final.');
+  });
+});

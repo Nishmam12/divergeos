@@ -113,15 +113,16 @@ export function threadsModel(session: ThinkingSession): ThreadsModel {
 
     // A revival belongs to the line that shows its result, or to the first line if none does.
     const family = new Set(descendantIds(session, root.id));
-    const returnedAt = session.evolutions
+    const revivals = session.evolutions
       .filter((e) => e.changeType === "revive" && e.resultingIdeaId !== null && family.has(e.resultingIdeaId))
       .filter((e) => stageIndex(e.stage) < stages.length)
       .filter((e) => {
         const holder = lines.find((l) => l.root === root && l.ideas.some((i) => i?.id === e.resultingIdeaId));
         return holder ? holder === line : index === 0;
-      })
-      .map((e) => e.stage)
-      .at(-1);
+      });
+    const returnedAt = revivals.at(-1)?.stage;
+    // Whether the starting idea itself was set aside and returned, or only a later version of it.
+    const itself = revivals.some((e) => e.sourceIdeaIds.includes(root.id));
 
     const number = ideaNumber(session, root.id);
     const label = index === 0 ? `${number}` : `${number}${String.fromCharCode(97 + index)}`;
@@ -132,6 +133,8 @@ export function threadsModel(session: ThinkingSession): ThreadsModel {
     if (!last) said = stoppedAt ? `was added and set aside at ${SNAPSHOT_LABEL[stoppedAt]}. ${NOT_REJECTED}` : "is not active.";
     else if (stoppedAt && returnedAt === stoppedAt) said = `was set aside, brought back and set aside again at ${SNAPSHOT_LABEL[stoppedAt]}. ${NOT_REJECTED}`;
     else if (stoppedAt) said = `stops at ${SNAPSHOT_LABEL[stoppedAt]}. ${NOT_REJECTED}`;
+    else if (returnedAt && !itself)
+      said = `${merged ? "was merged into" : "became"} "${last.title}", which was set aside and brought back at ${SNAPSHOT_LABEL[returnedAt]}.`;
     else if (returnedAt && last.title === root.title) said = `was set aside and brought back at ${SNAPSHOT_LABEL[returnedAt]}.`;
     else if (returnedAt) said = `was brought back as "${last.title}" at ${SNAPSHOT_LABEL[returnedAt]}.`;
     else if (last.id === root.id) said = "is still as it was written.";

@@ -71,13 +71,15 @@ export function Workspace() {
   const [asideReason, setAsideReason] = useState("");
   const [asideError, setAsideError] = useState<string>();
   const [movingIds, setMovingIds] = useState<string[]>([]);
-  const refocusId = useRef<string | null>(null);
+  /** A selector for the control to focus once the change has been drawn. */
+  const refocus = useRef<string | null>(null);
 
-  // A new theme puts the card in another column, which remounts it. Give its Theme select the focus back.
+  // Moving, setting aside and bringing back all remove the control that was used. Put the focus where the idea went.
+  // This runs after the dialog's own effect, so closing a dialog does not undo it.
   useEffect(() => {
-    if (!refocusId.current) return;
-    document.querySelector<HTMLElement>(`[data-card="${CSS.escape(refocusId.current)}"] [data-theme-select]`)?.focus();
-    refocusId.current = null;
+    if (!refocus.current) return;
+    document.querySelector<HTMLElement>(refocus.current)?.focus();
+    refocus.current = null;
   });
 
   const independent = session.currentStage === "independent";
@@ -153,6 +155,7 @@ export function Workspace() {
     if (!asideIdea) return;
     const result = setAside(session, asideIdea, asideReason, { evolutionId: newId("e"), timestamp: now() });
     if (result.kind === "refused") return setAsideError(result.reason);
+    refocus.current = `[data-bring-back="${CSS.escape(asideIdea.id)}"]`;
     update(() => result.session);
     closeAside();
   }
@@ -164,7 +167,9 @@ export function Workspace() {
   }
 
   function returnIdea(idea: Idea) {
-    update((s) => bringBack(s, idea.id, { id: newId("i"), evolutionId: newId("e"), timestamp: now() }));
+    const id = newId("i");
+    refocus.current = `[data-card="${CSS.escape(id)}"] button`;
+    update((s) => bringBack(s, idea.id, { id, evolutionId: newId("e"), timestamp: now() }));
     setNotice(`Brought back "${idea.title}".`);
   }
 
@@ -213,7 +218,7 @@ export function Workspace() {
       onDetails={() => setSelectedId(idea.id)}
       onEdit={() => { setFormError(undefined); setEditing({ mode: "edit", idea }); }}
       onTheme={(clusterId) => {
-        refocusId.current = idea.id;
+        refocus.current = `[data-card="${CSS.escape(idea.id)}"] [data-theme-select]`;
         update((s) => assignCluster(s, idea.id, clusterId));
       }}
       onMark={(mark) => setMark(idea, mark)}
