@@ -46,8 +46,10 @@ export const useAppStore = create<AppState>()(
         set((state) => {
           if (sessionId === DEMO_SESSION_ID) return state;
           const sessions = { ...state.sessions };
+          const viewers = { ...state.viewers };
           delete sessions[sessionId];
-          return { sessions };
+          delete viewers[sessionId];
+          return { sessions, viewers };
         }),
       resetDemo: () =>
         set((state) => {

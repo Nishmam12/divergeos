@@ -4,7 +4,7 @@ import { analyze, availableStages, isActive } from '@/lib/metrics';
 import {
   addCluster, addIdea, applyEvolution, applyGuardChoice, assignCluster, completeIntervention, createSession, dropIdea,
   mergeIdeas, parkDirection, previewGuardChoice, unparkDirection, refineIdea, setInterventionStatus, setParticipationStatus, setSessionStage,
-  snapshotForStage, updateIdea,
+  setIdeaStatus, setPreserved, snapshotForStage, updateIdea,
 } from '.';
 
 const change = (n: string) => ({ evolutionId: `e-${n}`, timestamp: '2026-01-12T12:00:00Z', note: n });
@@ -160,5 +160,47 @@ describe('informed convergence', () => {
     const parked = parkDirection(parkDirection(demo, 'c-peer', 'a', 't'), 'c-faculty', 'b', 't');
     expect(unparkDirection(parked, 'c-peer').parkedDirections.map((p) => p.clusterId)).toEqual(['c-faculty']);
     expect(unparkDirection(demo, 'c-peer').parkedDirections).toEqual([]);
+  });
+});
+
+describe('marks the team set by hand', () => {
+  const ideaOf = (s: ReturnType<typeof fresh>, id: string) => s.ideas.find((i) => i.id === id)!;
+
+  it.each(['human_edit', 'ai_rewrite'] as const)('keeps a kept idea kept through a %s', (source) => {
+    const next = refineIdea(setPreserved(fresh(), 'a', true), 'a', { ...derived('v2'), source });
+    expect(ideaOf(next, 'i-v2').preserved).toBe(true);
+  });
+
+  it('keeps a merged idea when one of its sources was kept, and not otherwise', () => {
+    const kept = mergeIdeas(setPreserved(fresh(), 'b', true), ['a', 'b'], derived('m'));
+    expect(ideaOf(kept, 'i-m').preserved).toBe(true);
+    expect(ideaOf(mergeIdeas(fresh(), ['a', 'b'], derived('m')), 'i-m').preserved).toBe(false);
+  });
+
+  it.each(['rewrite', 'divergent'] as const)('keeps a kept idea kept when the %s is accepted', (choice) => {
+    const kept = setPreserved(demo, 'i-microprojects', true);
+    expect(previewGuardChoice(kept, GUARD_PREVIEW_ID, choice)).not.toBeNull();
+    const next = applyGuardChoice(kept, GUARD_PREVIEW_ID, choice);
+    const added = next.ideas.find((i) => i.id === demo.guardPreviews[0][choice].idea.id)!;
+    expect(added.preserved).toBe(true);
+    expect(isActive(added, next.snapshotStage)).toBe(true);
+  });
+
+  it.each(['parked', 'underexplored'] as const)('keeps the %s mark on a new version', (mark) => {
+    const marked = setIdeaStatus(fresh(), 'a', mark);
+    const next = refineIdea(marked, 'a', { ...derived('v2'), source: 'human_edit' });
+    expect(ideaOf(next, 'i-v2').status).toBe(mark);
+  });
+
+  it.each(['parked', 'underexplored'] as const)('keeps the %s mark when an AI rewrite is accepted', (mark) => {
+    const next = applyGuardChoice(setIdeaStatus(demo, 'i-microprojects', mark), GUARD_PREVIEW_ID, 'rewrite');
+    expect(next.ideas.find((i) => i.id === 'i-microlistings')!.status).toBe(mark);
+  });
+
+  it('still takes the status from the lineage when nothing was marked', () => {
+    const refined = refineIdea(fresh(), 'a', { ...derived('v2'), source: 'human_edit' });
+    expect(ideaOf(refined, 'i-v2')).toMatchObject({ status: 'modified', preserved: false });
+    const merged = mergeIdeas(setIdeaStatus(fresh(), 'a', 'parked'), ['a', 'b'], derived('m'));
+    expect(ideaOf(merged, 'i-m').status).toBe('merged');
   });
 });

@@ -321,6 +321,7 @@ export function Workspace() {
               <p className="mb-3 text-sm text-muted">
                 Merging {selection.length} ideas creates one new idea. The originals stay in its history. Fields you leave
                 blank keep what the originals had.
+                {ideas.some((i) => selection.includes(i.id) && i.preserved) && " One of them is marked to keep, so the new idea is too."}
               </p>
             )}
             <IdeaForm
