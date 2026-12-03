@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:**
 
 ### Afnan (Member 3)
-- **Status:** ACTIVE
-- **Task ID:** DV-09 (unblocked parts); DV-07 PR #6 and DV-08 PR #7 in review
-- **Branch:** afnan/DV-09-tests (stacked on DV-07 and DV-08)
-- **Claimed areas (paths):** tests/, scripts/ (except fix-export.mjs), playwright.config.ts; review-held: src/{app/app/session/[id],components}/{interventions,report}
-- **Started / last update (UTC):** 2026-12-03 06:41
-- **Notes / blockers:** landing/dashboard/workspace steps of the judge path wait for DV-04..06
+- **Status:** REVIEW
+- **Task ID:** DV-07 (PR #6), DV-08 (PR #7), DV-09 partial (PR #8, stacked on #6 and #7)
+- **Branch:** afnan/DV-07-interventions, afnan/DV-08-report, afnan/DV-09-tests
+- **Claimed areas (paths):** tests/, scripts/ (except fix-export.mjs), playwright.config.ts, src/{app/app/session/[id],components}/{interventions,report}
+- **Started / last update (UTC):** 2026-12-03 06:44
+- **Notes / blockers:** DV-09 landing step waits for DV-04 (test.fixme). Lead: add an npm "rule-gate" script (see PR #8)
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
