@@ -1,11 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { demoSession } from "@/data/demo";
-import { createSession, setParticipationStatus, simulatedParticipants } from "@/lib/session";
+import { activeIdeas, analyze } from "@/lib/metrics";
+import {
+  addIdea,
+  createSession,
+  setParticipationStatus,
+  setPreserved,
+  setSessionStage,
+  simulatedParticipants,
+} from "@/lib/session";
+import type { Idea } from "@/types";
 import {
   EMPTY_IDEA,
   IDEA_LIMITS,
   NO_FILTER,
+  REASON_LIMIT,
   THEME_LIMITS,
+  editIdea,
   filterIdeas,
   groupByTheme,
   impliedStatus,
@@ -13,6 +24,8 @@ import {
   parseIdea,
   parseTheme,
   pendingSubmitters,
+  rawFromIdea,
+  setAside,
   stageMove,
 } from "./rules";
 
@@ -135,5 +148,140 @@ describe("impliedStatus", () => {
       if (idea.status === "parked" || idea.status === "underexplored") continue;
       expect(impliedStatus(demoSession, idea), idea.id).toBe(idea.status);
     }
+  });
+});
+
+const ids = { id: "i-new", evolutionId: "e-new", timestamp: "2026-12-03T10:00:00Z" };
+
+const draft = (extra: Partial<Idea> = {}): Idea => ({
+  id: "i-draft",
+  title: "Night service",
+  description: "Run the shuttle later.",
+  intendedUser: "Students",
+  problem: "Last bus is early",
+  mechanism: "Extra shuttle",
+  originParticipantId: "p-you",
+  originType: "human",
+  status: "original",
+  preserved: false,
+  tags: [],
+  introducedAt: "baseline",
+  ...extra,
+});
+
+/** A session in the given stage holding one idea written during independent thinking. */
+const withDraft = (extra: Partial<Idea> = {}, stage: "independent" | "exploration" = "independent") => {
+  const session = addIdea(fresh(), draft(extra));
+  return stage === "independent" ? session : setSessionStage(session, stage);
+};
+
+const fieldsOf = (idea: Idea) => {
+  const parsed = parseIdea(rawFromIdea(idea));
+  if (!parsed.ok) throw new Error("fixture idea should parse");
+  return parsed.fields;
+};
+
+describe("editIdea (F3, F4)", () => {
+  it("really removes notes that are cleared during independent thinking", () => {
+    const session = withDraft({ notes: "Check with the bus company" });
+    const idea = session.ideas[0];
+    const result = editIdea(session, idea, { ...fieldsOf(idea), notes: undefined, title: "Night service v2" }, ids);
+    expect(result.kind).toBe("changed");
+    if (result.kind === "changed") {
+      const saved = result.session.ideas[0];
+      expect(saved.title).toBe("Night service v2");
+      expect(saved.notes).toBeUndefined();
+      expect(result.session.evolutions).toHaveLength(0);
+    }
+  });
+
+  it("clearing only the notes is a change, not an unchanged save", () => {
+    const session = withDraft({ notes: "Check with the bus company" });
+    const idea = session.ideas[0];
+    const emptied = { ...fieldsOf(idea) };
+    delete emptied.notes;
+    const result = editIdea(session, idea, emptied, ids);
+    expect(result.kind).toBe("changed");
+    if (result.kind === "changed") expect(result.session.ideas[0].notes).toBeUndefined();
+  });
+
+  it("an unchanged save during independent thinking changes nothing", () => {
+    const session = withDraft();
+    expect(editIdea(session, session.ideas[0], fieldsOf(session.ideas[0]), ids)).toEqual({ kind: "unchanged" });
+  });
+
+  it("an unchanged save after independent thinking records no new version", () => {
+    const session = withDraft({}, "exploration");
+    const idea = session.ideas[0];
+    expect(editIdea(session, idea, fieldsOf(idea), ids)).toEqual({ kind: "unchanged" });
+    expect(session.evolutions).toHaveLength(0);
+  });
+
+  it("text that only needed trimming still counts as unchanged", () => {
+    const session = withDraft({ title: "  Night service  " }, "exploration");
+    const idea = session.ideas[0];
+    expect(editIdea(session, idea, fieldsOf(idea), ids).kind).toBe("unchanged");
+  });
+
+  it("a real edit after independent thinking adds one version and keeps the old one", () => {
+    const session = withDraft({}, "exploration");
+    const idea = session.ideas[0];
+    const result = editIdea(session, idea, { ...fieldsOf(idea), title: "Night shuttle" }, ids);
+    expect(result.kind).toBe("changed");
+    if (result.kind === "changed") {
+      expect(result.session.evolutions).toHaveLength(1);
+      expect(result.session.evolutions[0]).toMatchObject({ changeType: "refine", source: "human_edit", sourceIdeaIds: [idea.id] });
+      expect(result.session.ideas).toHaveLength(2);
+    }
+  });
+
+  it("a kept idea is still kept after an edit (F1)", () => {
+    const session = setPreserved(withDraft({}, "exploration"), "i-draft", true);
+    const idea = session.ideas[0];
+    const result = editIdea(session, idea, { ...fieldsOf(idea), title: "Night shuttle" }, ids);
+    expect(result.kind).toBe("changed");
+    if (result.kind === "changed") {
+      const added = result.session.ideas.find((i) => i.id === ids.id);
+      expect(added?.preserved).toBe(true);
+    }
+  });
+
+  it("refuses an idea that has already been replaced, instead of calling it unchanged", () => {
+    const old = demoSession.ideas.find((i) => i.id === "i-platform")!;
+    expect(activeIdeas(demoSession, demoSession.snapshotStage)).not.toContain(old);
+    expect(editIdea(demoSession, old, { ...fieldsOf(old), title: "Something else" }, ids)).toEqual({ kind: "refused" });
+  });
+});
+
+describe("setAside (F1)", () => {
+  it("adds a drop record and lists the original as a gap in the analysis", () => {
+    const session = withDraft({}, "exploration");
+    const result = setAside(session, session.ideas[0], "  Out of budget  ", ids);
+    expect(result.kind).toBe("changed");
+    if (result.kind === "changed") {
+      const next = result.session;
+      expect(next.evolutions).toHaveLength(1);
+      expect(next.evolutions[0]).toMatchObject({ changeType: "drop", resultingIdeaId: null, description: "Set aside: Out of budget" });
+      expect(analyze(next, next.snapshotStage).gapIdeaIds).toContain("i-draft");
+      expect(activeIdeas(next, next.snapshotStage)).toHaveLength(0);
+    }
+  });
+
+  it("uses a default note without a reason, and caps a long one", () => {
+    const session = withDraft({}, "exploration");
+    const plain = setAside(session, session.ideas[0], "   ", ids);
+    expect(plain.kind === "changed" && plain.session.evolutions[0].description).toBe("Set aside by the team.");
+    const long = setAside(session, session.ideas[0], "x".repeat(500), ids);
+    expect(long.kind === "changed" && long.session.evolutions[0].description).toHaveLength("Set aside: ".length + REASON_LIMIT);
+  });
+
+  it("will not set aside a kept idea", () => {
+    const session = setPreserved(withDraft({}, "exploration"), "i-draft", true);
+    expect(setAside(session, session.ideas[0], "", ids)).toMatchObject({ kind: "refused", reason: "Stop keeping this idea first." });
+  });
+
+  it("refuses an idea that is not active any more", () => {
+    const old = demoSession.ideas.find((i) => i.id === "i-platform")!;
+    expect(setAside(demoSession, old, "", ids).kind).toBe("refused");
   });
 });

@@ -7,7 +7,7 @@ import { MARKABLE } from "./rules";
 
 const selectClass = "mt-1 block min-h-9 w-full rounded-md border border-line bg-surface px-2 text-base sm:text-sm";
 
-export function IdeaCard({ idea, session, authorName, canEdit, shared, selected, onSelect, onDetails, onEdit, onTheme, onMark, onGuard }: {
+export function IdeaCard({ idea, session, authorName, canEdit, shared, selected, onSelect, onDetails, onEdit, onTheme, onMark, onKeep, onSetAside, onGuard }: {
   idea: Idea;
   session: ThinkingSession;
   authorName?: string;
@@ -21,6 +21,10 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
   onTheme: (clusterId: string | undefined) => void;
   /** An empty mark clears it. */
   onMark: (mark: IdeaStatus | "") => void;
+  /** Keep or stop keeping the idea. Only offered once ideas are shared. */
+  onKeep: () => void;
+  /** Opens the confirmation to take the idea out of the active set. */
+  onSetAside: () => void;
   /** Present only when a Diversity Guard preview exists for this idea. */
   onGuard?: () => void;
 }) {
@@ -44,6 +48,7 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
           <p className="mt-1 flex flex-wrap items-center gap-1.5">
             <OriginTag origin={idea.originType} />
             <Tag>{STATUS_LABEL[idea.status]}</Tag>
+            {idea.preserved && <Tag tone="accent">Kept on purpose</Tag>}
             {authorName && shared && <span className="text-sm text-muted">{authorName}</span>}
           </p>
           {theme && (
@@ -85,15 +90,40 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
         </div>
       )}
 
-      <div className="mt-2 flex gap-4">
+      <div className="mt-2 flex flex-wrap gap-x-4">
         <Button variant="quiet" className="px-0" aria-label={`Details of ${idea.title}`} onClick={onDetails}>Details</Button>
         {canEdit && <Button variant="quiet" className="px-0" aria-label={`Edit ${idea.title}`} onClick={onEdit}>Edit</Button>}
+        {shared && (
+          <>
+            <Button
+              variant="quiet"
+              className="px-0"
+              aria-pressed={idea.preserved}
+              aria-label={`Keep ${idea.title}`}
+              onClick={onKeep}
+            >
+              Keep
+            </Button>
+            <Button
+              variant="quiet"
+              className="px-0"
+              disabled={idea.preserved}
+              aria-label={`Set aside ${idea.title}`}
+              onClick={onSetAside}
+            >
+              Set aside
+            </Button>
+          </>
+        )}
         {onGuard && (
           <Button variant="quiet" className="px-0" aria-label={`Preview an AI rewrite of ${idea.title}`} onClick={onGuard}>
             Preview an AI rewrite
           </Button>
         )}
       </div>
+      {shared && idea.preserved && (
+        <p className="text-sm text-muted">Stop keeping this idea before you set it aside.</p>
+      )}
     </li>
   );
 }

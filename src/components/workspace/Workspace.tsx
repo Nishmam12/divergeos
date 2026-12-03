@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useCurrentSession } from "@/components/shell/SessionFrame";
-import { Button, EmptyState, StageBar, inputClass } from "@/components/ui";
+import { Button, EmptyState, Field, StageBar, inputClass } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
 import { isActive } from "@/lib/metrics";
 import {
@@ -12,11 +12,10 @@ import {
   assignCluster,
   mergeIdeas,
   previewGuardChoice,
-  refineIdea,
   setIdeaStatus,
   setParticipationStatus,
+  setPreserved,
   setSessionStage,
-  updateIdea,
   visibleIdeas,
 } from "@/lib/session";
 import { newId, now } from "@/store";
@@ -30,12 +29,15 @@ import { ThemeForm } from "./ThemeForm";
 import {
   EMPTY_IDEA,
   NO_FILTER,
+  REASON_LIMIT,
+  editIdea,
   filterIdeas,
   groupByTheme,
   impliedStatus,
   isFiltering,
   pendingSubmitters,
   rawFromIdea,
+  setAside,
   stageMove,
   withoutBlanks,
   type IdeaFields,
@@ -58,6 +60,9 @@ export function Workspace() {
   const [themeOpen, setThemeOpen] = useState(false);
   const [guardId, setGuardId] = useState<string | null>(null);
   const [guardError, setGuardError] = useState<string>();
+  const [asideIdea, setAsideIdea] = useState<Idea | null>(null);
+  const [asideReason, setAsideReason] = useState("");
+  const [asideError, setAsideError] = useState<string>();
 
   const independent = session.currentStage === "independent";
   const viewer = session.participants.find((p) => p.id === viewerId);
@@ -95,23 +100,10 @@ export function Workspace() {
       };
       update((s) => addIdea(s, idea));
     } else if (editing?.mode === "edit") {
-      const { idea } = editing;
-      if (independent) {
-        // Still the person's own first draft: change it in place.
-        update((s) => updateIdea(s, idea.id, fields));
-      } else {
-        // Later edits make a new version, so the earlier one stays in the lineage.
-        const next = refineIdea(session, idea.id, {
-          id: newId("i"),
-          evolutionId: newId("e"),
-          timestamp: now(),
-          note: "Edited by hand.",
-          source: "human_edit",
-          fields,
-        });
-        if (next === session) return setFormError("This idea can no longer be changed.");
-        update(() => next);
-      }
+      // `editIdea` decides between editing in place and making a new version, and does nothing for an unchanged save.
+      const result = editIdea(session, editing.idea, fields, { id: newId("i"), evolutionId: newId("e"), timestamp: now() });
+      if (result.kind === "refused") return setFormError("This idea can no longer be changed.");
+      if (result.kind === "changed") update(() => result.session);
     } else if (editing?.mode === "merge") {
       const titles = selection.map((id) => `"${ideas.find((i) => i.id === id)?.title}"`).join(" and ");
       const next = mergeIdeas(session, selection, {
@@ -138,6 +130,20 @@ export function Workspace() {
     update(() => next);
     setGuardError(undefined);
     setGuardId(null);
+  }
+
+  function confirmSetAside() {
+    if (!asideIdea) return;
+    const result = setAside(session, asideIdea, asideReason, { evolutionId: newId("e"), timestamp: now() });
+    if (result.kind === "refused") return setAsideError(result.reason);
+    update(() => result.session);
+    closeAside();
+  }
+
+  function closeAside() {
+    setAsideIdea(null);
+    setAsideReason("");
+    setAsideError(undefined);
   }
 
   const setMark = (idea: Idea, mark: IdeaStatus | "") =>
@@ -286,6 +292,8 @@ export function Workspace() {
                       onEdit={() => { setFormError(undefined); setEditing({ mode: "edit", idea }); }}
                       onTheme={(clusterId) => update((s) => assignCluster(s, idea.id, clusterId))}
                       onMark={(mark) => setMark(idea, mark)}
+                      onKeep={() => update((s) => setPreserved(s, idea.id, !idea.preserved))}
+                      onSetAside={() => { setAsideError(undefined); setAsideIdea(idea); }}
                       onGuard={!independent && guardFor(idea) ? () => { setGuardError(undefined); setGuardId(guardFor(idea)!.id); } : undefined}
                     />
                   ))}
@@ -323,6 +331,31 @@ export function Workspace() {
               onCancel={close}
             />
           </>
+        )}
+      </Modal>
+
+      <Modal open={asideIdea !== null} onClose={closeAside} title="Set this idea aside?">
+        {asideIdea && (
+          <div className="space-y-4">
+            <p className="text-sm">
+              &ldquo;{asideIdea.title}&rdquo; leaves the active ideas, and the analysis will list it as no longer represented.
+              It stays in the idea&apos;s history, and the team can see why it was set aside.
+            </p>
+            <Field label="Reason (optional)">
+              <input
+                type="text"
+                value={asideReason}
+                maxLength={REASON_LIMIT}
+                onChange={(event) => setAsideReason(event.target.value)}
+                className={inputClass}
+              />
+            </Field>
+            {asideError && <p role="alert" className="text-sm text-coral">{asideError}</p>}
+            <div className="flex flex-wrap gap-3">
+              <Button variant="primary" onClick={confirmSetAside}>Set aside</Button>
+              <Button variant="quiet" onClick={closeAside}>Keep it active</Button>
+            </div>
+          </div>
         )}
       </Modal>
 

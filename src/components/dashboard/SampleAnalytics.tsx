@@ -20,7 +20,7 @@ export function SampleAnalytics() {
         <DemoDataBanner isDemo={demoSession.isDemo} />
         <p className="text-sm text-muted">
           What the analysis shows for the demo session, comparing the {SNAPSHOT_LABEL.baseline.toLowerCase()} stage with the{" "}
-          {SNAPSHOT_LABEL.final.toLowerCase()} stage. Your own sessions get the same view once ideas are submitted.
+          {SNAPSHOT_LABEL.final.toLowerCase()} stage. In your own sessions, direction counts appear once ideas are grouped into themes. The map, AI default zone and interventions are demo-only in this prototype.
         </p>
         <div className="grid gap-3 sm:grid-cols-3">
           {end.directions && (

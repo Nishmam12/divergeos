@@ -1,5 +1,6 @@
 // Pure rules for the workspace. Idea text is untrusted: trim it, cap it, and require what an idea needs.
 import { parentIds } from "@/lib/metrics";
+import { dropIdea, refineIdea, updateIdea } from "@/lib/session";
 import type { Idea, IdeaStatus, Participant, SessionStage, ThinkingSession } from "@/types";
 
 export const IDEA_LIMITS = { title: 120, description: 800, short: 200, notes: 600 } as const;
@@ -26,6 +27,65 @@ export const rawFromIdea = (idea: Idea): RawIdea => ({
   mechanism: idea.mechanism,
   notes: idea.notes ?? "",
 });
+
+/** Ids and the clock come from the caller, so these rules stay pure and repeatable. */
+export interface ChangeIds {
+  id: string;
+  evolutionId: string;
+  timestamp: string;
+}
+
+/** `refused` means the session helpers declined the change; `unchanged` means there was nothing to save. */
+export type EditResult = { kind: "unchanged" } | { kind: "refused" } | { kind: "changed"; session: ThinkingSession };
+
+const sameFields = (a: IdeaFields, b: IdeaFields) =>
+  a.title === b.title &&
+  a.description === b.description &&
+  a.intendedUser === b.intendedUser &&
+  a.problem === b.problem &&
+  a.mechanism === b.mechanism &&
+  (a.notes ?? "") === (b.notes ?? "");
+
+/**
+ * Saves an edit. During independent thinking the idea is still a first draft, so it changes in place and
+ * emptied notes are really removed. Afterwards an edit makes a new version, so the old one stays in the lineage.
+ * Saving without a change does nothing: no new version, no history record.
+ */
+export function editIdea(session: ThinkingSession, idea: Idea, fields: IdeaFields, ids: ChangeIds): EditResult {
+  // Compare like with like: the idea's own text goes through the same trimming and capping as the form's.
+  const current = parseIdea(rawFromIdea(idea));
+  if (current.ok && sameFields(current.fields, fields)) return { kind: "unchanged" };
+
+  if (session.currentStage === "independent") {
+    return { kind: "changed", session: updateIdea(session, idea.id, { notes: undefined, ...fields }) };
+  }
+  const next = refineIdea(session, idea.id, {
+    id: ids.id,
+    evolutionId: ids.evolutionId,
+    timestamp: ids.timestamp,
+    note: "Edited by hand.",
+    source: "human_edit",
+    // A kept idea stays kept: the form has no such field, and a new version would otherwise reset it.
+    fields: { ...fields, preserved: idea.preserved },
+  });
+  return next === session ? { kind: "refused" } : { kind: "changed", session: next };
+}
+
+export const REASON_LIMIT = 200;
+
+export type SetAsideResult = { kind: "refused"; reason: string } | { kind: "changed"; session: ThinkingSession };
+
+/** Takes an idea out of the active set on purpose. Its record and lineage stay. */
+export function setAside(session: ThinkingSession, idea: Idea, reason: string, ids: Pick<ChangeIds, "evolutionId" | "timestamp">): SetAsideResult {
+  if (idea.preserved) return { kind: "refused", reason: "Stop keeping this idea first." };
+  const why = reason.trim().slice(0, REASON_LIMIT);
+  const next = dropIdea(session, idea.id, {
+    evolutionId: ids.evolutionId,
+    timestamp: ids.timestamp,
+    note: why ? `Set aside: ${why}` : "Set aside by the team.",
+  });
+  return next === session ? { kind: "refused", reason: "This idea can't be set aside any more." } : { kind: "changed", session: next };
+}
 
 /** For a merge: blank optional fields must not overwrite what the merged ideas already carry. */
 export function withoutBlanks(fields: IdeaFields): Pick<IdeaFields, "title" | "description"> & Partial<IdeaFields> {
