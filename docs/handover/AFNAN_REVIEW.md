@@ -14,7 +14,7 @@ What is right (keep it):
 
 Verified by the lead on the merged tree: `npm ci`, `npm test` 82/82, typecheck, lint, build, rule gate and its 2 tests, `npm run test:e2e` 24 passed and 2 skipped (the skip is F1).
 
-The lead added `npm run rule-gate`, and fixed the missing legend colours in the printed report (that bug was in the lead's `IdeaMap`, not in your report).
+The lead added `npm run rule-gate`, and fixed the missing legend colours in the printed report (the cause was a missing print rule in the lead's `globals.css`, not your report).
 
 ## F1 (should fix): turn the skipped landing test back on
 DV-04 is merged. Replace the `test.fixme` in `tests/e2e/judge-path.spec.ts` with a test that opens `/`, follows `getByRole('link', { name: 'Explore the demo', exact: true })` and expects the demo session heading.

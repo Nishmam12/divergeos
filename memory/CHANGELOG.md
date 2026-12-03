@@ -2,6 +2,7 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-03 · lead · PR #12 merged 1c6ddca: print keeps colours, `npm run rule-gate`, README and onboarding updated; build exit 0, test 82/82, e2e 24 passed and 2 skipped.
 - 2026-12-03 · lead · PRs #9, #10, #11, #6, #7, #8 merged after Opus review. Combined tree: npm ci, test 82/82, typecheck, lint, build, rule gate OK, e2e 24 passed and 2 skipped. Follow-ups: DV-14, DV-15.
 - 2026-12-03 · afnan · DV-07 interventions, DV-08 report, DV-09 Playwright suite and rule gate (PRs #6 to #8).
 - 2026-12-03 · daniel · DV-04 on `daniel/DV-04-landing`: landing page (`src/app/page.tsx`, `src/components/landing/`) with hero, analysis preview, problem, workflow, features, use cases. Preview figures computed by `analyze()`; demo banner shown. typecheck, lint, build exit 0; test 53/53 (run from PowerShell); browser pass at 390 and 1366 px: no overflow, no console errors, demo link lands on `/app/session/demo-research-access/`.
