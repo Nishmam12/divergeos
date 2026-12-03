@@ -81,7 +81,7 @@ const STEPS = [
   },
   {
     title: "Collaborative",
-    body: "The team explores, merges and refines, with or without AI. Every change is recorded with who or what made it.",
+    body: "The team explores, merges and refines, with or without AI. Every change is recorded, along with whether a person or an AI made it.",
   },
   {
     title: "Analysis",
