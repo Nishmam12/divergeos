@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** DONE
-- **Task ID:** DV-15 reviewed and merged (e9499c5); next DV-11
-- **Branch:**
-- **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-03 12:09
-- **Notes / blockers:** Record the video from the live site after the lead publishes again
+- **Status:** ACTIVE
+- **Task ID:** DV-11 (90-second demo video)
+- **Branch:** afnan/DV-11-demo-video
+- **Claimed areas (paths):** docs/video/**, scripts/video/**, tests/e2e/video*
+- **Started / last update (UTC):** 2026-12-03 19:20
+- **Notes / blockers:** recording from the live site (dd2c39e)
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
