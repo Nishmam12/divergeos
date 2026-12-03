@@ -15,12 +15,12 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** DONE
-- **Task ID:** DV-14, DV-15 reviewed and merged; next publish again, then DV-16
-- **Branch:**
-- **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-03 12:09
-- **Notes / blockers:** `git pull` and `npm ci` before new work
+- **Status:** ACTIVE
+- **Task ID:** DV-16
+- **Branch:** nishmam/DV-16-kept-marks
+- **Claimed areas (paths):** src/lib/session/, src/store/, src/components/workspace/
+- **Started / last update (UTC):** 2026-12-03 12:13
+- **Notes / blockers:** protected path (src/lib/session)
 
 ### Daniel (Member 2)
 - **Status:** DONE
