@@ -130,7 +130,7 @@ export function WhatDisappeared({ session, snapshot }: { session: ThinkingSessio
             </div>
           )}
           <p className="text-muted">Not represented is not the same as rejected or weak. It is a prompt to check the choice.</p>
-          <Link href={sessionHref(session, "interventions")} className={buttonClass("primary")}>
+          <Link href={sessionHref(session, "interventions")} className={buttonClass("primary", "no-print")}>
             See ways to revisit these
           </Link>
         </div>

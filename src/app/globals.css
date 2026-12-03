@@ -51,6 +51,9 @@ h3 {
 }
 
 @media print {
+  .drift-in {
+    animation: none !important;
+  }
   .no-print {
     display: none !important;
   }
