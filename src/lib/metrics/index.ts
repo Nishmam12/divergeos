@@ -111,7 +111,11 @@ export const absorbedIdeaIds = (session: ThinkingSession, stage: SnapshotStage):
   originalIdeas(session)
     .filter((idea) => {
       const alive = survivors(session, idea, stage);
-      return idea.clusterId !== undefined && alive.length > 0 && alive.every((s) => s.clusterId !== idea.clusterId);
+      return (
+        idea.clusterId !== undefined &&
+        alive.length > 0 &&
+        alive.every((s) => s.clusterId !== undefined && s.clusterId !== idea.clusterId)
+      );
     })
     .map((idea) => idea.id);
 

@@ -40,6 +40,9 @@ The shape is `src/types`, the fixture, the metric function signatures, `src/comp
 **As built in DV-01:**
 - Lineage lives only in `session.evolutions`; ideas have no `parentIdeaIds` or `evolutionHistory`. Use `parentIds` and `ideaHistory` from `@/lib/metrics`.
 - Metrics: `analyze(session, stage)`, `attribution`, `participation`, `availableStages`. State changes: pure functions in `@/lib/session`; they take ids and timestamps from the caller.
+- Helpers members use: `addIdea`, `updateIdea`, `mergeIdeas`, `refineIdea`, `dropIdea`, `addCluster`, `assignCluster`, `setIdeaStatus`, `setPreserved`, `addComment`, `setParticipationStatus`, `setSessionStage`, `snapshotForStage`, `setInterventionStatus`, `completeIntervention`, `previewGuardChoice`, `applyGuardChoice`, `parkDirection`.
+- The timeline only moves forward. "Another exploration round" sets the step back to `exploration`; changes keep landing at the latest point reached.
+- DV-02 also needs: a visible "reset demo" control; no server/client mismatch from persisted state (`skipHydration` or gated render); a `test:e2e` script; a current-viewer participant in the store.
 - `illustrativeSpread` is hand-written; label it illustrative wherever it is shown.
 - The DV-02 store persists only user-created sessions, or keys the demo by `DEMO_VERSION`, so a stale demo cannot contradict an updated fixture.
 

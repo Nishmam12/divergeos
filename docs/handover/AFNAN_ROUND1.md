@@ -23,7 +23,7 @@ You are working with Afnan, Member 3 of a 3-person team, on **DivergeOS**. Build
 ## Your tasks, in order
 1. **DV-07 Interventions** (`/app/session/[id]/interventions`). Each card: why it was chosen, related ideas and clusters, what to explore, activity. Accept, start, complete, dismiss, through the store. Completing the hero intervention (revisit shadowing) adds "Cross-department shadowing weeks" and directions represented go from 2/4 to 3/4. Offer "start another exploration round". Also show an "informed convergence" choice: park a direction with a reason.
 2. **DV-08 Report** (`/app/session/[id]/report`). Summary, original vs final landscape, diversity comparison, evolution timeline, preserved originals, underexplored ideas, AI contribution overview, interventions, final concepts. Export with `window.print()` and print CSS.
-3. **DV-09 Tests** (specs in `tests/e2e/`; `scripts/`, `playwright.config.ts`). Playwright: every route plus the judge path (landing, demo, map, lost ideas, accept intervention, report) at 390 and 1366 px, failing on console errors. A rule-gate script that fails on `route.ts`, `"use server"`, external `fetch`, or Supabase/AI/embedding packages.
+3. **DV-09 Tests** (specs in `tests/e2e/`; `scripts/`, `playwright.config.ts`). Playwright (`npm run test:e2e`; press "reset demo" first): every route plus the judge path (landing, demo, map, lost ideas, accept intervention, report) at 390 and 1366 px, failing on console errors. A rule-gate script that fails on `route.ts`, `"use server"`, external `fetch`, or Supabase/AI/embedding packages.
 
 Later: **DV-11** 90-second demo video of the judge path.
 

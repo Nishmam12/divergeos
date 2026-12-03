@@ -2,9 +2,27 @@ import { describe, expect, it } from 'vitest';
 import { demoSession as demo, GUARD_PREVIEW_ID, HERO_INTERVENTION_ID } from '@/data/demo';
 import { analyze, availableStages, isActive } from '@/lib/metrics';
 import {
-  addIdea, applyEvolution, applyGuardChoice, completeIntervention, parkDirection, previewGuardChoice,
-  setInterventionStatus,
+  addCluster, addIdea, applyEvolution, applyGuardChoice, assignCluster, completeIntervention, createSession, dropIdea,
+  mergeIdeas, parkDirection, previewGuardChoice, refineIdea, setInterventionStatus, setParticipationStatus, setSessionStage,
+  snapshotForStage,
 } from '.';
+
+const change = (n: string) => ({ evolutionId: `e-${n}`, timestamp: '2026-01-12T12:00:00Z', note: n });
+const derived = (n: string) => ({ ...change(n), id: `i-${n}`, fields: { title: n, description: n } });
+
+/** A new session holding two original ideas in two clusters. */
+const fresh = () => {
+  let s = createSession({
+    id: 's', createdAt: '2026-01-01T00:00:00Z', title: 't', problemStatement: 'p', objective: 'o', duration: '1h',
+    constraints: [], teamSize: 2,
+    participants: [{ id: 'p', name: 'P', avatar: 'P', role: 'r', participationStatus: 'drafting' }],
+  });
+  s = addCluster(addCluster(s, { id: 'c1', name: 'One', description: '' }), { id: 'c2', name: 'Two', description: '' });
+  for (const n of ['a', 'b']) {
+    s = addIdea(s, { ...demo.ideas[0], id: n, retiredAt: undefined, clusterId: undefined, position: undefined });
+  }
+  return assignCluster(assignCluster(s, 'a', 'c1'), 'b', 'c2');
+};
 
 describe('interventions', () => {
   it('adds the shadowing idea once and opens the post-intervention stage', () => {
@@ -64,5 +82,56 @@ describe('editing', () => {
   it('keeps one parked reason per direction', () => {
     const parked = parkDirection(parkDirection(demo, 'c-faculty', 'a', 't'), 'c-faculty', 'b', 't');
     expect(parked.parkedDirections).toEqual([{ clusterId: 'c-faculty', reason: 'b', timestamp: 't' }]);
+  });
+});
+
+describe('changes made in the app', () => {
+  it('keeps cluster-based claims true after a merge', () => {
+    const merged = mergeIdeas(demo, ['i-collab-platform', 'i-booking'], derived('both'));
+    const idea = merged.ideas.find((i) => i.id === 'i-both')!;
+    expect(idea.clusterId).toBe('c-discovery');
+    expect(idea.position).toEqual({ x: 27.5, y: 42 });
+    expect(analyze(merged, 'final').absorbedIdeaIds).toEqual(['i-mentoring', 'i-officehours']);
+    expect(analyze(merged, 'final').directions).toEqual({ represented: 2, total: 4 });
+  });
+
+  it('does not call an ungrouped survivor another direction', () => {
+    const refined = refineIdea(demo, 'i-collab-platform', {
+      ...derived('loose'), source: 'human_edit', fields: { title: 't', description: 'd', clusterId: undefined },
+    });
+    expect(analyze(refined, 'final').absorbedIdeaIds).toEqual(['i-mentoring', 'i-officehours']);
+  });
+
+  it('never rewrites the baseline', () => {
+    const start = fresh();
+    for (const next of [mergeIdeas(start, ['a', 'b'], derived('m')), dropIdea(start, 'a', change('d'))]) {
+      expect(analyze(next, 'baseline').activeCount).toBe(2);
+      expect(next.snapshotStage).toBe('explored');
+    }
+  });
+
+  it('refuses to change an idea that is no longer active', () => {
+    expect(refineIdea(demo, 'i-portal', { ...derived('x'), source: 'ai_rewrite' })).toBe(demo);
+    expect(mergeIdeas(demo, ['i-booking', 'i-booking'], derived('x'))).toBe(demo);
+    expect(dropIdea(demo, 'i-datasets', change('x'))).toBe(demo);
+  });
+
+  it('maps workflow steps to the timeline and only moves it forward', () => {
+    expect(snapshotForStage('intervention')).toBe('final');
+    const explored = setSessionStage(fresh(), 'exploration');
+    expect(explored.snapshotStage).toBe('explored');
+    expect(setSessionStage(demo, 'exploration').snapshotStage).toBe('final');
+    expect(addIdea(explored, { ...demo.ideas[0], id: 'late' }).ideas.at(-1)?.introducedAt).toBe('explored');
+  });
+
+  it('keeps the final record when an intervention has no prepared result', () => {
+    const done = completeIntervention(demo, 'int-no-platform');
+    const added = addIdea(done, { ...demo.ideas[0], id: 'offline', retiredAt: undefined });
+    expect(analyze(added, 'final').activeCount).toBe(5);
+    expect(analyze(added, 'post_intervention').activeCount).toBe(6);
+  });
+
+  it('records who has submitted', () => {
+    expect(setParticipationStatus(fresh(), 'p', 'submitted').participants[0].participationStatus).toBe('submitted');
   });
 });

@@ -86,6 +86,7 @@ Problem: "How might universities make research opportunities more accessible to 
 | Cluster sizes | 3/2/2/1 | 4/1 |
 | Normalized entropy | 0.953 | 0.722 |
 | Top-cluster concentration | 37.5% | 80% |
+| AI-default overlap | 25% | 80% |
 
 - **Retention:** 6/8 = 75% (lineage paths exist).
 - **Representation gaps:** open dataset challenges, and shadowing.
