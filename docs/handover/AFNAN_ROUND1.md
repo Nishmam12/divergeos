@@ -9,13 +9,13 @@ You are working with Afnan, Member 3 of a 3-person team, on **DivergeOS**. Build
 ## Read first, in this order
 1. `AGENTS.md` and `CLAUDE.md`
 2. `docs/plans/CONCEPT.md`, then `docs/plans/PHASE1_PLAN.md`
-3. `src/types`, `src/data/demo`, `src/components/ui`, `src/store` (read, do not edit)
+3. `docs/FRONTEND.md`, then `src/types`, `src/data/demo`, `src/components/ui`, `src/store` (read, do not edit)
 4. `memory/WHO_IS_WORKING.md`
 
 ## Rules that are not negotiable
 - Claim first: edit only your board section, commit `claim: afnan <task-id>`, push to `main`.
 - One branch per task: `afnan/<task-id>-<slug>`. PR with check output pasted. The lead merges.
-- Hands off: `src/types`, `src/data/demo`, `src/lib/{metrics,session}`, `src/components/{ui,analysis}`, `src/store`, `layout.tsx`, `globals.css`, `package.json` (ask the lead for new packages or scripts).
+- Hands off: `src/types`, `src/data/demo`, `src/lib/{metrics,session}`, `src/components/{ui,shell,analysis}`, `src/store`, `src/lib/routes.ts`, `next.config.ts`, `layout.tsx`, `globals.css`, `package.json` (ask the lead for new packages or scripts).
 - Static frontend only: no `route.ts`, no `"use server"`, no `fetch` to outside services.
 - Numbers come from `src/lib/metrics`. Never type a metric by hand.
 - Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before writing routing code.

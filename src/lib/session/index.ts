@@ -292,3 +292,9 @@ export const parkDirection = (
     { clusterId, reason, timestamp },
   ],
 });
+
+/** While ideas are collected independently, a participant sees only their own. */
+export const visibleIdeas = (session: ThinkingSession, viewerId: string): Idea[] =>
+  session.currentStage === 'independent'
+    ? session.ideas.filter((i) => i.originParticipantId === viewerId)
+    : session.ideas;
