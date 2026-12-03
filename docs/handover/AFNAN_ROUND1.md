@@ -15,7 +15,7 @@ You are working with Afnan, Member 3 of a 3-person team, on **DivergeOS**. Build
 ## Rules that are not negotiable
 - Claim first: edit only your board section, commit `claim: afnan <task-id>`, push to `main`.
 - One branch per task: `afnan/<task-id>-<slug>`. PR with check output pasted. The lead merges.
-- Hands off: `src/types`, `src/data/demo`, `src/lib/{metrics,session}`, `src/components/{ui,shell,analysis}`, `src/store`, `src/lib/routes.ts`, `next.config.ts`, `layout.tsx`, `globals.css`, `package.json` (ask the lead for new packages or scripts).
+- Hands off: `src/types`, `src/data/demo`, `src/lib/{metrics,session}`, `src/components/{ui,shell,analysis}`, `src/store`, `src/lib/routes.ts`, `next.config.ts`, `scripts/fix-export.mjs`, `src/app/app/error.tsx`, `layout.tsx`, `globals.css`, `package.json` (ask the lead for new packages or scripts).
 - Static frontend only: no `route.ts`, no `"use server"`, no `fetch` to outside services.
 - Numbers come from `src/lib/metrics`. Never type a metric by hand.
 - Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before writing routing code.
@@ -23,7 +23,7 @@ You are working with Afnan, Member 3 of a 3-person team, on **DivergeOS**. Build
 ## Your tasks, in order
 1. **DV-07 Interventions** (`/app/session/[id]/interventions`). Each card: why it was chosen, related ideas and clusters, what to explore, activity. Accept, start, complete, dismiss, through the store. Complete an intervention only through `completeIntervention`; `setInterventionStatus(…, 'completed')` skips the result and the stage change. Completing the hero intervention (revisit shadowing) adds "Cross-department shadowing weeks" and directions represented go from 2/4 to 3/4. Offer "start another exploration round". Also show an "informed convergence" choice: park a direction with a reason.
 2. **DV-08 Report** (`/app/session/[id]/report`). Summary, original vs final landscape, diversity comparison, evolution timeline, preserved originals, underexplored ideas, AI contribution overview, interventions, final concepts. Export with `window.print()` and print CSS.
-3. **DV-09 Tests** (specs in `tests/e2e/`; `scripts/`, `playwright.config.ts`). Playwright (`npm run test:e2e`; press "reset demo" first): every route plus the judge path (landing, demo, map, lost ideas, accept intervention, report) at 390 and 1366 px, failing on console errors. A rule-gate script that fails on `route.ts`, `"use server"`, external `fetch`, or Supabase/AI/embedding packages.
+3. **DV-09 Tests** (specs in `tests/e2e/`; `scripts/`, `playwright.config.ts`). Playwright (`npm run test:e2e`; press "reset demo" first): every route plus the judge path (landing, demo, map, lost ideas, accept intervention, report) at 390 and 1366 px, failing on console errors. In `playwright.config.ts` set `testDir: 'tests/e2e'` (otherwise it picks up the Vitest files) and a `webServer` running `npm run build && npm start`. A rule-gate script (skip `scripts/fix-export.mjs`) that fails on `route.ts`, `"use server"`, external `fetch`, or Supabase/AI/embedding packages.
 
 Later: **DV-11** 90-second demo video of the judge path.
 

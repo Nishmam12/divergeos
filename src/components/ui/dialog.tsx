@@ -27,14 +27,14 @@ function Dialog({ open, onClose, title, children, className }: {
       aria-labelledby={titleId}
       onClose={onClose}
       // The content fills the dialog, so only a backdrop click targets the dialog itself.
-      onClick={(event) => event.target === ref.current && onClose()}
+      onClick={(event) => event.target === ref.current && ref.current.close()}
       className={`bg-surface p-0 text-ink backdrop:bg-ink/40 ${className}`}
     >
       {open && (
         <div className="min-h-full p-5">
           <header className="mb-4 flex items-start justify-between gap-3">
             <h2 id={titleId} className="text-xl font-semibold">{title}</h2>
-            <Button variant="quiet" onClick={onClose}>Close</Button>
+            <Button variant="quiet" onClick={() => ref.current?.close()}>Close</Button>
           </header>
           {children}
         </div>

@@ -5,7 +5,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { DEMO_SESSION_ID, demoSession } from "@/data/demo";
-import { createSession, type NewSessionInput } from "@/lib/session";
+import { createSession, simulatedParticipants, type NewSessionInput } from "@/lib/session";
 import type { ThinkingSession } from "@/types";
 import { freshState, restore, type SavedState } from "./restore";
 
@@ -37,10 +37,8 @@ export const useAppStore = create<AppState>()(
         }),
       create: (input) => {
         const id = newId("s");
-        const participants = input.participants?.length
-          ? input.participants
-          : [{ id: "p-you", name: "You", avatar: "Y", role: "Facilitator", participationStatus: "drafting" as const }];
-        const session = createSession({ ...input, participants, id, createdAt: now() });
+        const participants = input.participants?.length ? input.participants : simulatedParticipants(input.teamSize);
+        const session = createSession({ ...input, participants, teamSize: participants.length, id, createdAt: now() });
         set((state) => ({ sessions: { ...state.sessions, [id]: session } }));
         return id;
       },
@@ -65,7 +63,7 @@ export const useAppStore = create<AppState>()(
       storage: createJSONStorage(() => localStorage),
       // Read storage after the first render, so server and client markup match.
       skipHydration: true,
-      partialize: ({ sessions, viewers, demoVersion }) => ({ sessions, viewers, demoVersion }),
+      partialize: ({ sessions, viewers, demoHash }) => ({ sessions, viewers, demoHash }),
       merge: (saved, current) => ({ ...current, ...restore(saved) }),
     },
   ),

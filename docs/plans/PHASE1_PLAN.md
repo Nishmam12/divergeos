@@ -13,7 +13,7 @@ Round 1 needs a deployed, interactive static prototype that shows in 90 seconds 
 | ID | Feature | Closes | Design |
 |---|---|---|---|
 | DV-01 | Contract data | numbers contradicting ideas | `src/types` as in the spec, plus `IdeaEvolution.source: 'human_edit'\|'ai_rewrite'\|'merge'\|'discussion'\|'intervention'`, 2D map coordinates per idea and stage, and `AiDefaultZone {center, radius, samples[]}`. One fixture in `src/data/demo`. Pure functions in `src/lib/metrics`: normalized entropy (k=1 handled), directions represented, top-cluster share, retention via lineage, gaps, attribution counts, AI-default overlap. |
-| DV-02 | Shell and primitives | style drift | Tokens (bg `#F7F5F0`, ink `#16181A`, muted `#6B6F76`, green `#4F7A3A`, coral `#D9734E`), `src/components/ui`, `src/store` (Zustand, in memory plus localStorage for created sessions), all routes as stubs, DemoDataBanner. |
+| DV-02 | Shell and primitives | style drift | Tokens (paper `#F7F5F0`, ink `#16181A`, muted `#5F646B`, green `#4F7A3A` primary, coral `#B4532F` for AI origin), `src/components/ui`, `src/store` (Zustand, in memory plus localStorage for created sessions), all routes as stubs, DemoDataBanner. |
 | DV-03 | Analysis | the wow moment | SVG idea map with stage switch (baseline, refined, final, post-intervention) and grey AI zone; comparison tiles; cluster bars; attribution; gaps; "how it's computed" drawer. |
 | DV-04..06 | Landing, dashboard, workspace | user journey | See `docs/handover/DANIEL_ROUND1.md`. |
 | DV-07..09 | Interventions, report, tests | recovery and evidence | See `docs/handover/AFNAN_ROUND1.md`. |
@@ -44,7 +44,7 @@ The shape is `src/types`, the fixture, the metric function signatures, `src/comp
 - The timeline only moves forward. "Another exploration round" sets the step back to `exploration`; changes keep landing at the latest point reached.
 - DV-02 also needs: a visible "reset demo" control; no server/client mismatch from persisted state (`skipHydration` or gated render); a `test:e2e` script; a current-viewer participant in the store.
 - `illustrativeSpread` is hand-written; label it illustrative wherever it is shown.
-- The DV-02 store persists only user-created sessions, or keys the demo by `DEMO_VERSION`, so a stale demo cannot contradict an updated fixture.
+- The DV-02 store persists only user-created sessions, or replaces a saved demo when the fixture changes, so a stale demo cannot contradict an updated fixture.
 
 The contract must include everything members cannot add themselves:
 - **Store actions (Daniel):** create session; add, edit and merge ideas; set idea status; advance stage.
@@ -55,7 +55,7 @@ The contract must include everything members cannot add themselves:
 - **Rendering (DV-02):** decide before writing route stubs. Either fully static (`output: 'export'`, `generateStaticParams` for the demo id, client-side lookup for locally created sessions; every route builds as ○), or keep a dynamic session route and drop the "zero server code" wording.
 
 ## 5. Who does what
-**Nishmam (lead).** DV-01, 02, 03, 12. Owns the protected paths, `src/components/ui`, `src/components/analysis`, `src/store`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/app/session/[id]/analysis`, `package.json` and the lockfile.
+**Nishmam (lead).** DV-01, 02, 03, 12. Owns the protected paths, `src/components/ui`, `src/components/analysis`, `src/store`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/app/session/[id]/analysis`, `src/app/app/{layout,error}.tsx`, `src/components/shell`, `src/lib/routes.ts`, `next.config.ts`, `scripts/fix-export.mjs`, `package.json` and the lockfile.
 
 **Daniel (RTX 5060).** DV-04, 05, 06, 10. Owns `src/app/page.tsx`, `src/app/app/page.tsx`, `src/app/app/new`, `src/app/app/session/[id]/page.tsx`, `src/components/{landing,dashboard,workspace}`, `docs/deck`, `docs/claims.md`. Blocked on DV-02 (lead).
 

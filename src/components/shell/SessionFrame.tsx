@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { createContext, useContext, type ReactNode } from "react";
 import { EmptyState, buttonClass } from "@/components/ui";
 import { sessionHref, type SessionView } from "@/lib/routes";
+import { canView } from "@/lib/session";
 import { useAppStore } from "@/store";
 import type { ThinkingSession } from "@/types";
 
@@ -56,6 +57,8 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
     ? storedViewer
     : (session.participants[0]?.id ?? "");
   const path = pathname.replace(/\/$/, "");
+  const activeView = VIEWS.find((v) => v.view && path.endsWith(`/${v.view}`))?.view ?? "";
+  const submitted = session.participants.filter((p) => p.participationStatus === "submitted").length;
 
   return (
     <SessionContext.Provider
@@ -71,13 +74,13 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
         <p className="mt-1 max-w-3xl text-muted">{session.problemStatement}</p>
         <nav aria-label="Session" className="no-print mt-4 flex flex-wrap gap-x-5 border-b border-line">
           {VIEWS.map(({ view, label }) => {
-            const current = view ? path.endsWith(`/${view}`) : !VIEWS.some((v) => v.view && path.endsWith(`/${v.view}`));
+            const current = view === activeView;
             return (
               <Link
                 key={label}
                 href={sessionHref(session, view)}
                 aria-current={current ? "page" : undefined}
-                className={`-mb-px border-b-2 py-2 text-sm font-medium ${current ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
+                className={`-mb-px border-b-2 py-2 text-sm font-medium ${current ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}
               >
                 {label}
               </Link>
@@ -85,7 +88,16 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
           })}
         </nav>
       </header>
-      {children}
+      {canView(session, activeView) ? (
+        children
+      ) : (
+        <EmptyState
+          title="Opens when independent thinking ends"
+          action={<Link href={sessionHref(session)} className={buttonClass("primary")}>Go to the workspace</Link>}
+        >
+          {submitted} of {session.participants.length} participants have submitted. Until the stage ends, ideas stay private.
+        </EmptyState>
+      )}
     </SessionContext.Provider>
   );
 }

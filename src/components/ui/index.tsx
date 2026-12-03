@@ -13,7 +13,7 @@ export const buttonClass = (variant: ButtonVariant = "secondary", className?: st
   cx(
     "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border px-4 text-sm font-medium",
     "disabled:cursor-not-allowed disabled:opacity-50",
-    variant === "primary" && "border-ink bg-ink text-paper hover:bg-black",
+    variant === "primary" && "border-accent bg-accent text-white hover:brightness-90",
     variant === "secondary" && "border-line bg-surface text-ink hover:border-ink",
     variant === "quiet" && "border-transparent text-muted hover:text-ink",
     className,
@@ -91,7 +91,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
           onClick={() => onChange(option.value)}
           className={cx(
             "min-h-9 rounded px-3 text-sm",
-            option.value === value ? "bg-ink text-paper" : "text-muted hover:text-ink",
+            option.value === value ? "bg-accent text-white" : "text-muted hover:text-ink",
           )}
         >
           {option.label}
@@ -156,7 +156,7 @@ export function StageBar({ current, onSelect }: { current: SessionStage; onSelec
             onClick={() => onSelect(stage)}
             className={cx(
               "min-h-9 rounded-md border px-3 text-sm",
-              stage === current ? "border-ink bg-ink text-paper" : "border-line bg-surface text-muted hover:text-ink",
+              stage === current ? "border-accent bg-accent text-white" : "border-line bg-surface text-muted hover:text-ink",
             )}
           >
             {index + 1}. {STAGE_LABEL[stage]}

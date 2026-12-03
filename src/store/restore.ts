@@ -1,17 +1,20 @@
-import { DEMO_SESSION_ID, DEMO_VERSION, demoSession } from "@/data/demo";
+import { DEMO_SESSION_ID, demoSession } from "@/data/demo";
 import type { ThinkingSession } from "@/types";
 
 export interface SavedState {
   sessions: Record<string, ThinkingSession>;
   /** Which participant "you" are, per session. */
   viewers: Record<string, string>;
-  demoVersion: number;
+  demoHash: number;
 }
+
+/** Changes whenever the demo fixture changes, so nobody has to remember to bump a version. */
+export const DEMO_HASH = [...JSON.stringify(demoSession)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 0);
 
 export const freshState = (): SavedState => ({
   sessions: { [DEMO_SESSION_ID]: demoSession },
   viewers: {},
-  demoVersion: DEMO_VERSION,
+  demoHash: DEMO_HASH,
 });
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -21,7 +24,10 @@ const isSession = (value: unknown): value is ThinkingSession =>
   isRecord(value) &&
   typeof value.id === "string" &&
   ["participants", "ideas", "evolutions", "clusters", "comments", "interventions", "guardPreviews", "parkedDirections"]
-    .every((key) => Array.isArray(value[key]));
+    .every((key) => {
+      const list = value[key];
+      return Array.isArray(list) && list.every(isRecord);
+    });
 
 /**
  * Browser storage is untrusted: keep only what still looks like a session, and
@@ -33,11 +39,11 @@ export function restore(saved: unknown): SavedState {
   const sessions: SavedState["sessions"] = { ...base.sessions };
   for (const [id, session] of Object.entries(saved.sessions)) {
     if (!isSession(session) || session.id !== id) continue;
-    if (id === DEMO_SESSION_ID && saved.demoVersion !== DEMO_VERSION) continue;
+    if (id === DEMO_SESSION_ID && saved.demoHash !== DEMO_HASH) continue;
     sessions[id] = session;
   }
   const viewers = isRecord(saved.viewers)
     ? Object.fromEntries(Object.entries(saved.viewers).filter((e): e is [string, string] => typeof e[1] === "string"))
     : {};
-  return { sessions, viewers, demoVersion: DEMO_VERSION };
+  return { sessions, viewers, demoHash: DEMO_HASH };
 }

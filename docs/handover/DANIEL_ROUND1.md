@@ -15,7 +15,7 @@ You are working with Daniel, Member 2 of a 3-person team, on **DivergeOS**. Buil
 ## Rules that are not negotiable
 - Claim first: edit only your board section, commit `claim: daniel <task-id>`, push to `main`.
 - One branch per task: `daniel/<task-id>-<slug>`. PR with check output pasted. The lead merges.
-- Hands off: `src/types`, `src/data/demo`, `src/lib/{metrics,session}`, `src/components/{ui,shell,analysis}`, `src/store`, `src/lib/routes.ts`, `next.config.ts`, `layout.tsx`, `globals.css`, `package.json`. If a task seems to need them, stop and ask.
+- Hands off: `src/types`, `src/data/demo`, `src/lib/{metrics,session}`, `src/components/{ui,shell,analysis}`, `src/store`, `src/lib/routes.ts`, `next.config.ts`, `scripts/fix-export.mjs`, `src/app/app/error.tsx`, `layout.tsx`, `globals.css`, `package.json`. If a task seems to need them, stop and ask.
 - Static frontend only: no `route.ts`, no `"use server"`, no `fetch` to outside services, no new packages.
 - Numbers come from `src/lib/metrics`. Never type a metric by hand.
 - Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before writing routing code.
