@@ -66,7 +66,7 @@ function Card({ session, intervention, update }: {
       action={<Tag tone={status === "completed" ? "accent" : status === "dismissed" ? "neutral" : "coral"}>{STATUS_LABEL[status]}</Tag>}
       className={status === "dismissed" ? "opacity-70" : undefined}
     >
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">{KIND_LABEL[intervention.kind]}</p>
+      <p className="text-xs font-medium text-muted">{KIND_LABEL[intervention.kind]}</p>
       <dl className="mt-2 space-y-2 text-sm">
         <div>
           <dt className="font-medium">Why it was chosen</dt>

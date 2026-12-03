@@ -20,4 +20,4 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 | DV-12 | Reviews, merges, compliance pass, submission | IN_PROGRESS | Nishmam | PRs #1 to #12 merged; live on Cloudflare 2026-12-03; submission open |
 | DV-13 | README, architecture note, site icon, 404, print safety | DONE | Nishmam | Merged b4abc79 (PR #4, Opus reviewed); lockfile repaired in 3b7e0cc (PR #5); `npm ci` and build pass on a fresh clone; test 53/53 |
 | DV-14 | Keep, set-aside and delete controls; notes and unchanged-save fixes; dashboard copy | READY | Daniel | `docs/handover/DANIEL_REVIEW.md` F1 to F5, each F1 to F4 with a test |
-| DV-15 | Landing e2e step; report and interventions nits | READY | Afnan | `docs/handover/AFNAN_REVIEW.md`; e2e reports 0 skipped |
+| DV-15 | Landing e2e step; report and interventions nits | REVIEW | Afnan | `docs/handover/AFNAN_REVIEW.md`; e2e reports 0 skipped |
