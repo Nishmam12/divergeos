@@ -1,8 +1,8 @@
 # Next Actions
 
 1. **[Lead]** Invite Daniel and Afnan to `Nishmam12/divergeos` (confirm their GitHub usernames) and send them `ONBOARDING.md`.
-2. **[Lead · Opus plan, Sonnet build]** DV-01: types, demo fixture, metrics and tests.
-3. **[Lead · Sonnet]** DV-02: design system, store, app shell; merge, then tell members to start.
+2. **[Lead · Sonnet]** DV-02: design system, store, app shell, route stubs (decide static export). Acceptance in `TASK_BOARD.md`.
+3. **[Lead]** After DV-02 merges, tell members to start.
 4. **[Daniel · Sonnet]** Follow `docs/handover/DANIEL_ROUND1.md` after DV-02 is on `main`.
 5. **[Afnan · Sonnet]** Follow `docs/handover/AFNAN_ROUND1.md` after DV-02 is on `main`.
 
