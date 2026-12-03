@@ -18,4 +18,4 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 | DV-10 | Pitch deck and `docs/claims.md` | BACKLOG | Daniel | Every claim has a source read directly, or is labelled illustrative |
 | DV-11 | 90-second demo video | BACKLOG | Afnan | Shows the judge path end to end |
 | DV-12 | Reviews, merges, compliance pass, submission | IN_PROGRESS | Nishmam | Each merge has a review gate |
-| DV-13 | README, architecture note, site icon, 404, print safety | IN_PROGRESS | Nishmam | Docs match what is built; checks pass |
+| DV-13 | README, architecture note, site icon, 404, print safety | REVIEW | Nishmam | PR #4; test 53/53, typecheck, lint, build exit 0; 404, icon and print checked in the browser. Opus review pending |
