@@ -21,9 +21,9 @@ src/components, src/app     screens
 |---|---|
 | `src/types` | Data shapes used by the screens. Not a database schema |
 | `src/data/demo` | The sample session |
-| `src/lib/metrics` | Every number shown in the interface |
+| `src/lib/metrics` | Every analysis figure |
 | `src/lib/session` | Every change to a session |
-| `src/store` | Local state. Saved data is checked on load and a damaged session is discarded |
+| `src/store` | Local state. Saved data is checked on load, and a session without the expected shape is discarded |
 | `src/components` | Shared interface pieces and screen components |
 | `src/app` | Routes |
 
@@ -71,7 +71,7 @@ Open questions we expect to test: whether groupings from short idea texts are st
 | AI contributions are distinguishable from human ones | Origin recorded and shown | Same, recorded at the source |
 | No individual creativity scores or rankings | None exist | None planned |
 | People can see how indicators are calculated | "How this is computed" on the analysis screen | Same |
-| Users control deletion and export of their ideas | Data stays in their browser | Required before real use |
+| Users control deletion and export of their ideas | Not offered yet. Data stays in their browser | Required before real use |
 | Private brainstorming data is not used to train external models without consent | No data leaves the browser through the app | Required before real use |
 
 Similarity between two ideas is not evidence of copying or of a lack of originality.
