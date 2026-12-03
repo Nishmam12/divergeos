@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useCurrentSession } from "@/components/shell/SessionFrame";
 import { Button, EmptyState, Field, StageBar, inputClass } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
@@ -10,8 +10,10 @@ import {
   addIdea,
   applyGuardChoice,
   assignCluster,
+  bringBack,
   mergeIdeas,
   previewGuardChoice,
+  setAsideIdeas,
   setIdeaStatus,
   setParticipationStatus,
   setPreserved,
@@ -20,19 +22,21 @@ import {
 } from "@/lib/session";
 import { newId, now } from "@/store";
 import type { Idea, IdeaStatus, OriginType, SessionStage } from "@/types";
+import { Desk, SoloDesk } from "./Desk";
 import { GuardModal } from "./GuardModal";
 import { IdeaCard } from "./IdeaCard";
 import { IdeaDetail } from "./IdeaDetail";
 import { IdeaForm } from "./IdeaForm";
 import { STATUS_LABEL } from "./labels";
 import { ThemeForm } from "./ThemeForm";
+import { Tray } from "./Tray";
 import {
   EMPTY_IDEA,
   NO_FILTER,
   REASON_LIMIT,
+  deskColumns,
   editIdea,
   filterIdeas,
-  groupByTheme,
   impliedStatus,
   isFiltering,
   pendingSubmitters,
@@ -63,6 +67,15 @@ export function Workspace() {
   const [asideIdea, setAsideIdea] = useState<Idea | null>(null);
   const [asideReason, setAsideReason] = useState("");
   const [asideError, setAsideError] = useState<string>();
+  const [movingIds, setMovingIds] = useState<string[]>([]);
+  const refocusId = useRef<string | null>(null);
+
+  // A new theme puts the card in another column, which remounts it. Give its Theme select the focus back.
+  useEffect(() => {
+    if (!refocusId.current) return;
+    document.querySelector<HTMLElement>(`[data-card="${CSS.escape(refocusId.current)}"] [data-theme-select]`)?.focus();
+    refocusId.current = null;
+  });
 
   const independent = session.currentStage === "independent";
   const viewer = session.participants.find((p) => p.id === viewerId);
@@ -74,7 +87,8 @@ export function Workspace() {
   const visible = visibleIdeas(session, viewerId);
   const ideas = visible.filter((idea) => isActive(idea, session.snapshotStage));
   const shown = filterIdeas(ideas, filter);
-  const groups = !independent && session.clusters.length > 0 ? groupByTheme(session, shown) : [{ name: "", ideas: shown }];
+  // Nothing set aside is listed while ideas are still private.
+  const aside = independent ? [] : setAsideIdeas(session);
   const selection = mergeIds.filter((id) => ideas.some((i) => i.id === id));
   const close = () => { setFormError(undefined); setEditing(null); };
 
@@ -146,8 +160,38 @@ export function Workspace() {
     setAsideError(undefined);
   }
 
+  function returnIdea(idea: Idea) {
+    update((s) => bringBack(s, idea.id, { id: newId("i"), evolutionId: newId("e"), timestamp: now() }));
+    setNotice(`Brought back "${idea.title}".`);
+  }
+
   const setMark = (idea: Idea, mark: IdeaStatus | "") =>
     update((s) => setIdeaStatus(s, idea.id, mark || impliedStatus(s, s.ideas.find((i) => i.id === idea.id) ?? idea)));
+
+  const card = (idea: Idea) => (
+    <IdeaCard
+      key={idea.id}
+      idea={idea}
+      session={session}
+      authorName={nameOf(idea.originParticipantId)}
+      shared={!independent}
+      canEdit={!locked && (!independent || idea.originParticipantId === viewerId)}
+      selected={selection.includes(idea.id)}
+      moving={movingIds.includes(idea.id)}
+      onMoving={(open) => setMovingIds(open ? [...movingIds, idea.id] : movingIds.filter((id) => id !== idea.id))}
+      onSelect={(on) => setMergeIds(on ? [...selection, idea.id] : selection.filter((id) => id !== idea.id))}
+      onDetails={() => setSelectedId(idea.id)}
+      onEdit={() => { setFormError(undefined); setEditing({ mode: "edit", idea }); }}
+      onTheme={(clusterId) => {
+        refocusId.current = idea.id;
+        update((s) => assignCluster(s, idea.id, clusterId));
+      }}
+      onMark={(mark) => setMark(idea, mark)}
+      onKeep={() => update((s) => setPreserved(s, idea.id, !idea.preserved))}
+      onSetAside={() => { setAsideError(undefined); setAsideIdea(idea); }}
+      onGuard={!independent && guardFor(idea) ? () => { setGuardError(undefined); setGuardId(guardFor(idea)!.id); } : undefined}
+    />
+  );
 
   return (
     <div className="space-y-6">
@@ -267,42 +311,19 @@ export function Workspace() {
         )}
 
         {ideas.length === 0 ? (
-          <EmptyState title={independent ? "No ideas yet" : "No ideas in this session"}>
+          <EmptyState title={independent ? "No ideas yet" : aside.length > 0 ? "No active ideas" : "No ideas in this session"}>
             {independent ? "Add your first idea. Only you can see it until this step ends." : "Add an idea to get started."}
           </EmptyState>
         ) : shown.length === 0 ? (
           <EmptyState title="No ideas match">Try a different search, or clear the filters.</EmptyState>
+        ) : independent ? (
+          <SoloDesk ideas={shown} renderCard={card} />
         ) : (
-          <div className="space-y-6">
-            {groups.map((group) => (
-              <div key={group.name || "all"}>
-                {group.name && <h3 className="mb-2 text-base font-semibold">{group.name} ({group.ideas.length})</h3>}
-                <ul className="grid gap-3 md:grid-cols-2">
-                  {group.ideas.map((idea) => (
-                    <IdeaCard
-                      key={idea.id}
-                      idea={idea}
-                      session={session}
-                      authorName={nameOf(idea.originParticipantId)}
-                      shared={!independent}
-                      canEdit={!locked && (!independent || idea.originParticipantId === viewerId)}
-                      selected={selection.includes(idea.id)}
-                      onSelect={(on) => setMergeIds(on ? [...selection, idea.id] : selection.filter((id) => id !== idea.id))}
-                      onDetails={() => setSelectedId(idea.id)}
-                      onEdit={() => { setFormError(undefined); setEditing({ mode: "edit", idea }); }}
-                      onTheme={(clusterId) => update((s) => assignCluster(s, idea.id, clusterId))}
-                      onMark={(mark) => setMark(idea, mark)}
-                      onKeep={() => update((s) => setPreserved(s, idea.id, !idea.preserved))}
-                      onSetAside={() => { setAsideError(undefined); setAsideIdea(idea); }}
-                      onGuard={!independent && guardFor(idea) ? () => { setGuardError(undefined); setGuardId(guardFor(idea)!.id); } : undefined}
-                    />
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <Desk session={session} columns={deskColumns(session, shown)} renderCard={card} />
         )}
       </section>
+
+      {!independent && <Tray session={session} ideas={aside} onBringBack={returnIdea} />}
 
       <IdeaDetail session={session} visible={visible} ideaId={selectedId} onSelect={setSelectedId} onClose={() => setSelectedId(null)} />
       <GuardModal session={session} previewId={guardId} error={guardError} onAccept={acceptGuard} onClose={() => setGuardId(null)} />
