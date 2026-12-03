@@ -60,7 +60,7 @@ function Comparison({ snapshots }: { snapshots: AnalysisSnapshot[] }) {
             <tr key={row.label} className="border-b border-line">
               <th scope="row" className="py-1.5 pr-2 text-left font-normal">{row.label}</th>
               {snapshots.map((s) => (
-                <td key={s.stage} className="py-1.5 pl-2 text-right tabular-nums">{row.value(s)}</td>
+                <td key={s.stage} className="py-1.5 pl-2 text-right">{row.value(s)}</td>
               ))}
             </tr>
           ))}
@@ -100,7 +100,7 @@ export function ReportView() {
   return (
     <article className="space-y-5 print:space-y-4 print:text-[11pt]">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-semibold sm:text-2xl">Session report</h2>
+        <h2 className="text-2xl font-extrabold sm:text-[2.5rem] print:text-xl">Session report</h2>
         <Button variant="primary" className="no-print" onClick={() => window.print()}>
           Print or save as PDF
         </Button>
@@ -109,14 +109,14 @@ export function ReportView() {
 
       <Panel title="Summary" className={SECTION}>
         <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-          <div><dt className="font-medium">Objective</dt><dd className="text-muted">{session.objective || "—"}</dd></div>
-          <div><dt className="font-medium">Participants</dt><dd className="text-muted">{session.participants.length}</dd></div>
+          <div><dt className="font-semibold">Objective</dt><dd className="text-muted">{session.objective || "—"}</dd></div>
+          <div><dt className="font-semibold">Participants</dt><dd className="text-muted">{session.participants.length}</dd></div>
           <div>
-            <dt className="font-medium">Starting ideas</dt>
+            <dt className="font-semibold">Starting ideas</dt>
             <dd className="text-muted">{start.activeCount}, submitted independently</dd>
           </div>
           <div>
-            <dt className="font-medium">Ideas now ({SNAPSHOT_LABEL[latest]})</dt>
+            <dt className="font-semibold">Ideas now ({SNAPSHOT_LABEL[latest]})</dt>
             <dd className="text-muted">{end.activeCount}</dd>
           </div>
         </dl>

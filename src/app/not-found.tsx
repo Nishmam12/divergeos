@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <main className="mx-auto w-full max-w-xl flex-1 px-4 py-16">
-      <h1 className="text-3xl font-semibold">Page not found</h1>
+      <h1 className="text-3xl sm:text-[2.5rem]">Page not found</h1>
       <p className="mt-3 text-muted">
         This address does not match a page. Sessions you create are saved only in the browser where you made them.
       </p>

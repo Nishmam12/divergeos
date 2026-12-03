@@ -70,7 +70,7 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
       }}
     >
       <header className="mb-5">
-        <h1 className="text-[1.625rem] sm:text-[2.5rem] sm:leading-tight">{session.title}</h1>
+        <h1 className="text-[1.625rem] sm:text-[2.5rem] sm:leading-tight print:text-2xl">{session.title}</h1>
         <p className="mt-1 max-w-3xl text-muted">{session.problemStatement}</p>
         <nav aria-label="Session" className="no-print mt-4 flex flex-wrap gap-x-5 border-b-2 border-line">
           {VIEWS.map(({ view, label }) => {

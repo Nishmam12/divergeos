@@ -53,7 +53,7 @@ import {
 
 type Editing = { mode: "add" } | { mode: "edit"; idea: Idea } | { mode: "merge" } | null;
 
-const selectClass = "mt-1 block min-h-10 rounded-md border border-line bg-surface px-3 text-base sm:text-sm";
+const selectClass = "mt-1 block min-h-10 rounded-md border-2 border-line bg-surface px-3 text-base sm:text-sm";
 
 export function Workspace() {
   const { session, viewerId, setViewer, update } = useCurrentSession();
@@ -240,7 +240,7 @@ export function Workspace() {
       </div>
 
       {independent && (
-        <section aria-label="Independent thinking" className="rounded-lg border border-line bg-surface p-4">
+        <section aria-label="Independent thinking" className="border-t-2 border-ink pt-3">
           <h2 className="text-lg font-semibold">Independent thinking</h2>
           <p className="mt-1 text-muted">
             Write your own ideas first. Teammates&apos; ideas stay hidden until this step ends, so nobody anchors on them.
