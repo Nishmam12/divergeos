@@ -71,7 +71,7 @@ Open questions we expect to test: whether groupings from short idea texts are st
 | AI contributions are distinguishable from human ones | Origin recorded and shown | Same, recorded at the source |
 | No individual creativity scores or rankings | None exist | None planned |
 | People can see how indicators are calculated | "How this is computed" on the analysis screen | Same |
-| Users control deletion and export of their ideas | Not offered yet. Data stays in their browser | Required before real use |
+| Users control deletion and export of their ideas | Sessions made in the browser can be deleted. No export, and no delete for a single idea. Data stays in their browser | Required before real use |
 | Private brainstorming data is not used to train external models without consent | No data leaves the browser through the app | Required before real use |
 
 Similarity between two ideas is not evidence of copying or of a lack of originality.

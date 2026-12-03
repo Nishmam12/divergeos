@@ -18,6 +18,7 @@ Round 1 needs a deployed, interactive static prototype that shows in 90 seconds 
 | DV-04..06 | Landing, dashboard, workspace | user journey | See `docs/handover/DANIEL_ROUND1.md`. |
 | DV-07..09 | Interventions, report, tests | recovery and evidence | See `docs/handover/AFNAN_ROUND1.md`. |
 | DV-14..15 | Review follow-ups | spec gaps and fixes | See `docs/handover/DANIEL_REVIEW.md` and `AFNAN_REVIEW.md`. |
+| DV-16 | Kept marks across new versions | preservation controls | Lead; protected path. |
 
 ### Fixture numbers (DV-01 asserts these)
 Clusters: Discovery & matching (portal, lab map, matching system), Peer pathways (mentoring, shadowing), New project formats (interdisciplinary projects, dataset challenges), Faculty access (office hours).

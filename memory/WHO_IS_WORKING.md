@@ -16,27 +16,27 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 
 ### Nishmam (lead)
 - **Status:** DONE
-- **Task ID:** DV-04..09 reviewed and merged; next DV-12 (deploy, follow-up reviews)
+- **Task ID:** DV-14, DV-15 reviewed and merged; next publish again, then DV-16
 - **Branch:**
 - **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-03 08:13
+- **Started / last update (UTC):** 2026-12-03 12:09
 - **Notes / blockers:** `git pull` and `npm ci` before new work
 
 ### Daniel (Member 2)
-- **Status:** REVIEW
-- **Task ID:** DV-14 (PR #14); next DV-10
-- **Branch:** daniel/DV-14-workspace-followups
-- **Claimed areas (paths):** src/components/workspace/, src/components/dashboard/
-- **Started / last update (UTC):** 2026-12-03 09:58
-- **Notes / blockers:** PR #14 and Afnan's #13 merge cleanly in source; the four memory files conflict, so resolve them at the second merge (trial merge: e2e 34 passed, 0 skipped). DV-10 starts in a fresh session. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
+- **Status:** DONE
+- **Task ID:** DV-14 reviewed and merged (817184f); next DV-10
+- **Branch:**
+- **Claimed areas (paths):**
+- **Started / last update (UTC):** 2026-12-03 12:09
+- **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** REVIEW
-- **Task ID:** DV-15 (PR open); next DV-11
-- **Branch:** `afnan/DV-15-followups`
-- **Claimed areas (paths):** `tests/e2e/**`, `src/components/report/**`, `src/components/interventions/**`
-- **Started / last update (UTC):** 2026-12-03 09:01
-- **Notes / blockers:** DV-11 video: record after DV-14 merges
+- **Status:** DONE
+- **Task ID:** DV-15 reviewed and merged (e9499c5); next DV-11
+- **Branch:**
+- **Claimed areas (paths):**
+- **Started / last update (UTC):** 2026-12-03 12:09
+- **Notes / blockers:** Record the video from the live site after the lead publishes again
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
