@@ -143,6 +143,17 @@ export interface DerivedIdeaInput extends ChangeInput {
   fields: Partial<Omit<Idea, 'id' | 'introducedAt' | 'retiredAt'>> & Pick<Idea, 'title' | 'description'>;
 }
 
+/**
+ * Marks the team set by hand, carried to a new version so that a change never removes them silently.
+ * A result holding any kept idea is kept. `parked` and `underexplored` follow one idea, not a merge;
+ * without one, the status comes from how the version was made.
+ */
+function handMarks(sources: Idea[], changeType: 'refine' | 'merge', fallback: IdeaStatus): Pick<Idea, 'preserved' | 'status'> {
+  const status = sources[0].status;
+  const marked = changeType === 'refine' && (status === 'parked' || status === 'underexplored');
+  return { preserved: sources.some((s) => s.preserved), status: marked ? status : fallback };
+}
+
 /** A new idea that inherits its sources' most common cluster and average map position. */
 function derive(
   session: ThinkingSession,
@@ -169,8 +180,7 @@ function derive(
     originParticipantId: null,
     // AI involvement is never lost: an AI rewrite, or any AI-touched source, stays marked.
     originType: source === 'ai_rewrite' || sources.some((s) => s.originType !== 'human') ? 'ai_assisted' : 'human',
-    status: changeType === 'merge' ? 'merged' : 'modified',
-    preserved: false,
+    ...handMarks(sources, changeType, changeType === 'merge' ? 'merged' : 'modified'),
     tags: [...new Set(sources.flatMap((s) => s.tags))],
     clusterId,
     position,
@@ -256,7 +266,9 @@ function guardChange(session: ThinkingSession, previewId: string, choice: 'rewri
   if (!target || target.retiredAt !== undefined) return null;
   const { idea, evolution } = preview[choice];
   const stage = session.snapshotStage;
-  return { idea: { ...idea, introducedAt: stage }, evolution: { ...evolution, stage } };
+  // Both choices replace the target, so its hand marks move to the prepared idea.
+  const marks = handMarks([target], 'refine', idea.status);
+  return { idea: { ...idea, ...marks, introducedAt: stage }, evolution: { ...evolution, stage } };
 }
 
 export function applyGuardChoice(

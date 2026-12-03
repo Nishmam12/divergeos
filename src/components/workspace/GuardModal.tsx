@@ -49,6 +49,12 @@ export function GuardModal({ session, previewId, error, onAccept, onClose }: {
             <p className="font-semibold">{current.title}</p>
             <p className="mt-1 text-sm text-muted">{current.description}</p>
           </section>
+          {current.preserved && (
+            <p className="text-sm">
+              You marked this idea to keep. Accepting makes a new AI-assisted version that is still marked to keep, and your
+              wording stays in the idea&apos;s history.
+            </p>
+          )}
           {(["rewrite", "divergent"] as Choice[]).map((choice) => {
             const effect = previewGuardChoice(session, preview.id, choice);
             const { idea } = preview[choice];
