@@ -2,7 +2,7 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
-- 2026-12-03 · afnan · DV-15 on `afnan/DV-15-followups`: landing e2e step enabled; report and interventions wording; smaller maps in print. test 82/82; typecheck, lint, rule gate exit 0; e2e 26 passed, 0 skipped; A4 PDF 5 pages, page 1 checked.
+- 2026-12-03 · afnan · DV-15 on `afnan/DV-15-followups`: landing e2e step enabled; content checks for landing, dashboard, new session and workspace; report and interventions wording; smaller maps in print. test 82/82; typecheck, lint, rule gate exit 0; e2e 34 passed, 0 skipped; A4 PDF 5 pages, page 1 checked.
 - 2026-12-03 · lead · Published ddd4097 to https://divergeos.nabilishmam3.workers.dev (Cloudflare Workers, static files only). Live check at 1366 and 390 px passed with no failures.
 - 2026-12-03 · lead · Incident: `wrangler pages project create` run in the repository converted it to a server build. Nothing was deployed or committed; files restored, `npm ci` and build pass; the one empty bucket it created was deleted.
 - 2026-12-03 · lead · PR #12 merged 1c6ddca: print keeps colours, `npm run rule-gate`, README and onboarding updated; build exit 0, test 82/82, e2e 24 passed and 2 skipped.
