@@ -43,7 +43,7 @@ export function Hero() {
 
 const PROBLEM = [
   {
-    title: "Rewrites quietly pull ideas together",
+    title: "Rewrites can quietly pull ideas together",
     body: "When an AI tool tidies up an idea, it can reach for a more common version of it. Each edit looks harmless on its own.",
   },
   {
@@ -131,7 +131,8 @@ export function Features() {
       </ul>
       <p className="mt-6 max-w-2xl text-sm text-muted">
         Team level only: DivergeOS has no per-person creativity scores, rankings or leaderboards. Spread between ideas is a
-        signal to look at, not a measure of quality.
+        signal to look at, not a measure of quality. In this prototype these features run on hand-written demo data; live
+        analysis arrives in the build phase.
       </p>
     </section>
   );
