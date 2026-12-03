@@ -16,7 +16,7 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 | DV-08 | Final report | DONE | Afnan | Merged c83a0f3 (PR #7). Opus reviewed; A4 PDF generated and read, 6 pages |
 | DV-09 | Smoke tests and rule-gate script | DONE | Afnan | Merged d505ae9 (PR #8). Opus reviewed; e2e 24 passed, 2 skipped (landing step, DV-15); rule gate OK |
 | DV-10 | Pitch deck and `docs/claims.md` | BACKLOG | Daniel | Every claim has a source read directly, or is labelled illustrative |
-| DV-11 | 90-second demo video | REVIEW | Afnan | Silent 75 s take of the judge path from the live site (dd2c39e), recorded by `scripts/video/`; shot list and timed voiceover script in `docs/video/SHOTLIST.md`. Voiceover still to record; mp4 handed over outside Git |
+| DV-11 | 90-second demo video | REVIEW | Afnan | Silent 84 s take of the judge path from the live site (dd2c39e), recorded by `scripts/video/`; shot list and timed voiceover script in `docs/video/SHOTLIST.md`. Voiceover still to record; mp4 handed over outside Git |
 | DV-12 | Reviews, merges, compliance pass, submission | IN_PROGRESS | Nishmam | PRs #1 to #24 merged; dd2c39e published 2026-12-03; submission open |
 | DV-13 | README, architecture note, site icon, 404, print safety | DONE | Nishmam | Merged b4abc79 (PR #4, Opus reviewed); lockfile repaired in 3b7e0cc (PR #5); `npm ci` and build pass on a fresh clone; test 53/53 |
 | DV-14 | Keep, set-aside and delete controls; notes and unchanged-save fixes; dashboard copy | DONE | Daniel | Merged 817184f (PR #14). Lead reviewed; combined tree: npm ci; test 97/97; typecheck, lint, build, rule gate OK; e2e 34 passed, 0 skipped |

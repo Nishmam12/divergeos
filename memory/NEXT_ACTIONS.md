@@ -1,6 +1,6 @@
 # Next Actions
 
-1. **[Afnan]** DV-11 video: record from the live site. The design changed completely; pull first.
+1. **[Afnan]** DV-11: record the voiceover over the silent take (script in `docs/video/SHOTLIST.md`), then send the mp4 to the lead. PR #26 carries the recorder.
 2. **[Daniel · Sonnet]** DV-10 text and `docs/claims.md` (open and read each cited paper before quoting it). Take screenshots from the new design.
 3. **[Lead]** Try the live site on a real phone: swipe the workspace, drag a card by its strip, tap a thread.
 4. **[Lead · Opus]** Review DV-10 claims and DV-11; final rule-gate pass; submit (DV-12).
