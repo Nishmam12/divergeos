@@ -7,8 +7,8 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 | ID | Task | Status | Owner | Acceptance criteria / evidence |
 |---|---|---|---|---|
 | DV-01 | Types, demo fixture, metrics | DONE | Nishmam | Merged b25d0df (PR #1). Opus reviewed; F1-F7 fixed; test 34/34, typecheck, lint, build exit 0 |
-| DV-02 | Design system, store, app shell, demo banner | REVIEW | Nishmam | All routes resolve; store actions in PHASE1_PLAN §4 exist; metric selectors read live state; rendering choice recorded; reset-demo control; no hydration errors; `test:e2e` script; current-viewer participant; typecheck, lint, build clean |
-| DV-03 | Analysis dashboard | BLOCKED (DV-01, 02) | Nishmam | Map with AI zone and stage switch, comparison, attribution, gaps; numbers come from `src/lib/metrics` |
+| DV-02 | Design system, store, app shell, demo banner | DONE | Nishmam | Merged 747038f (PR #2). Opus reviewed; F1-F6 fixed; test 43/43, typecheck, lint, build exit 0; browser pass at 1366 and 390 px |
+| DV-03 | Analysis dashboard | READY | Nishmam | Map with AI zone and stage switch, comparison, attribution, gaps; numbers come from `src/lib/metrics` |
 | DV-04 | Landing page | BLOCKED (DV-02) | Daniel | `/` has problem, workflow, features, analysis preview, use cases, demo link; 390 and 1366 px |
 | DV-05 | Dashboard and session creation | BLOCKED (DV-02) | Daniel | `/app`, `/app/new`; a created session appears and opens with empty states |
 | DV-06 | Session workspace | BLOCKED (DV-02) | Daniel | Stages, hidden submissions, add/edit/merge, search/filter, detail, lineage, status, Diversity Guard preview |
