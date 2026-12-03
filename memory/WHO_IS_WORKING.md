@@ -23,11 +23,11 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** `git pull` and `npm ci` before new work
 
 ### Daniel (Member 2)
-- **Status:** DONE
-- **Task ID:** DV-04, 05, 06 reviewed and merged (e5ca289, 1795772, dfb63a6); next DV-14, then DV-10
-- **Branch:**
-- **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-03 08:13
+- **Status:** ACTIVE
+- **Task ID:** DV-14 (keep, set aside, delete session, notes and unchanged-save fixes, dashboard copy); then DV-10
+- **Branch:** daniel/DV-14-workspace-followups
+- **Claimed areas (paths):** src/components/workspace/, src/components/dashboard/
+- **Started / last update (UTC):** 2026-12-03 09:45
 - **Notes / blockers:** See `docs/handover/DANIEL_REVIEW.md`. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
