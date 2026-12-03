@@ -19,6 +19,8 @@
 ## Decisions
 - `decisions/ADR-0001-concept-and-rule-gate.md`
 - `decisions/ADR-0002-static-export.md`
+- `decisions/ADR-0003-hosting-cloudflare.md`
+- `docs/DEPLOY.md`: the live address and how to publish again
 - `docs/FRONTEND.md`: how to build a screen
 - `README.md`, `docs/ARCHITECTURE.md`: what is built, what is sample data, the build-phase plan
 

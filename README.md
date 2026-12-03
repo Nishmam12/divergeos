@@ -23,6 +23,8 @@ Sessions created in the browser use `/app/session/local/` with `?id=` in the add
 
 ## Try the demo
 
+Live: https://divergeos.nabilishmam3.workers.dev
+
 The sample session asks: *how might universities make research opportunities more accessible to undergraduates across departments?* Five fictional participants submit eight ideas, which the team then narrows to five concepts.
 
 On the analysis screen, press **Step through stages**:

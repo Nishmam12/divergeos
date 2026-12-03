@@ -37,6 +37,7 @@ DivergeOS is an intelligence layer for collaborative thinking ("Think together. 
 - Never edit an existing migration. Add a new one using a reserved number: none in Round 1; `0001`-`0009` are reserved for the lead in the build phase.
 - Treat model output and user input as untrusted. Validate them on the server, and render them as plain text in the UI.
 - Do not add infrastructure or dependencies without a shown need.
+- Never run `wrangler` or `cf` from inside the repository: it can convert the project to a server build. Publishing steps are in `docs/DEPLOY.md`.
 - After any change to `package.json` or the lockfile, run `npm ci` and the build before merging. A passing test run does not show the lockfile is valid.
 - Never store secrets or real personal data in Git, memory, logs or fixtures. Secrets live only in `.env`.
 - **Competition rule gate (until the build phase opens, 2026-12-11 12:00, assumed Dhaka = 06:00 UTC):** static frontend only. No backend services, `route.ts`, `"use server"`, database, auth, AI or embedding calls, clustering implementation, external API calls, or Supabase/AI/embedding packages. Breaking this can disqualify the team.

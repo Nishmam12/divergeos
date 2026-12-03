@@ -2,6 +2,8 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-03 · lead · Published ddd4097 to https://divergeos.nabilishmam3.workers.dev (Cloudflare Workers, static files only). Live check at 1366 and 390 px passed with no failures.
+- 2026-12-03 · lead · Incident: `wrangler pages project create` run in the repository converted it to a server build. Nothing was deployed or committed; files restored, `npm ci` and build pass; the one empty bucket it created was deleted.
 - 2026-12-03 · lead · PR #12 merged 1c6ddca: print keeps colours, `npm run rule-gate`, README and onboarding updated; build exit 0, test 82/82, e2e 24 passed and 2 skipped.
 - 2026-12-03 · lead · PRs #9, #10, #11, #6, #7, #8 merged after Opus review. Combined tree: npm ci, test 82/82, typecheck, lint, build, rule gate OK, e2e 24 passed and 2 skipped. Follow-ups: DV-14, DV-15.
 - 2026-12-03 · afnan · DV-07 interventions, DV-08 report, DV-09 Playwright suite and rule gate (PRs #6 to #8).
