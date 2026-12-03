@@ -1,0 +1,361 @@
+"use client";
+
+import { useState } from "react";
+import { useCurrentSession } from "@/components/shell/SessionFrame";
+import { Button, EmptyState, StageBar, inputClass } from "@/components/ui";
+import { Modal } from "@/components/ui/dialog";
+import { isActive } from "@/lib/metrics";
+import {
+  addCluster,
+  addIdea,
+  applyGuardChoice,
+  assignCluster,
+  mergeIdeas,
+  previewGuardChoice,
+  refineIdea,
+  setIdeaStatus,
+  setParticipationStatus,
+  setSessionStage,
+  updateIdea,
+  visibleIdeas,
+} from "@/lib/session";
+import { newId, now } from "@/store";
+import type { Idea, IdeaStatus, OriginType, SessionStage } from "@/types";
+import { GuardModal } from "./GuardModal";
+import { IdeaCard } from "./IdeaCard";
+import { IdeaDetail } from "./IdeaDetail";
+import { IdeaForm } from "./IdeaForm";
+import { STATUS_LABEL } from "./labels";
+import { ThemeForm } from "./ThemeForm";
+import {
+  EMPTY_IDEA,
+  NO_FILTER,
+  filterIdeas,
+  groupByTheme,
+  impliedStatus,
+  isFiltering,
+  pendingSubmitters,
+  rawFromIdea,
+  stageMove,
+  withoutBlanks,
+  type IdeaFields,
+  type IdeaFilter,
+} from "./rules";
+
+type Editing = { mode: "add" } | { mode: "edit"; idea: Idea } | { mode: "merge" } | null;
+
+const selectClass = "mt-1 block min-h-10 rounded-md border border-line bg-surface px-3 text-base sm:text-sm";
+
+export function Workspace() {
+  const { session, viewerId, setViewer, update } = useCurrentSession();
+  const [editing, setEditing] = useState<Editing>(null);
+  const [formError, setFormError] = useState<string>();
+  const [notice, setNotice] = useState("");
+  const [confirmingEnd, setConfirmingEnd] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [filter, setFilter] = useState<IdeaFilter>(NO_FILTER);
+  const [mergeIds, setMergeIds] = useState<string[]>([]);
+  const [themeOpen, setThemeOpen] = useState(false);
+  const [guardId, setGuardId] = useState<string | null>(null);
+  const [guardError, setGuardError] = useState<string>();
+
+  const independent = session.currentStage === "independent";
+  const viewer = session.participants.find((p) => p.id === viewerId);
+  const submittedCount = session.participants.length - pendingSubmitters(session).length;
+  const locked = independent && viewer?.participationStatus === "submitted";
+  const nameOf = (id: string | null) => session.participants.find((p) => p.id === id)?.name;
+
+  // Everything below starts from what this viewer may see.
+  const visible = visibleIdeas(session, viewerId);
+  const ideas = visible.filter((idea) => isActive(idea, session.snapshotStage));
+  const shown = filterIdeas(ideas, filter);
+  const groups = !independent && session.clusters.length > 0 ? groupByTheme(session, shown) : [{ name: "", ideas: shown }];
+  const selection = mergeIds.filter((id) => ideas.some((i) => i.id === id));
+  const close = () => { setFormError(undefined); setEditing(null); };
+
+  function moveTo(stage: SessionStage) {
+    const move = stageMove(session, stage);
+    setNotice(move.allowed ? "" : move.reason);
+    if (!move.allowed) return;
+    if (independent && pendingSubmitters(session).length > 0) return setConfirmingEnd(true);
+    update((s) => setSessionStage(s, stage));
+  }
+
+  function save(fields: IdeaFields) {
+    if (editing?.mode === "add") {
+      const idea: Idea = {
+        ...fields,
+        id: newId("i"),
+        originParticipantId: viewerId,
+        originType: "human",
+        status: independent ? "original" : "new",
+        preserved: false,
+        tags: [],
+        introducedAt: session.snapshotStage,
+      };
+      update((s) => addIdea(s, idea));
+    } else if (editing?.mode === "edit") {
+      const { idea } = editing;
+      if (independent) {
+        // Still the person's own first draft: change it in place.
+        update((s) => updateIdea(s, idea.id, fields));
+      } else {
+        // Later edits make a new version, so the earlier one stays in the lineage.
+        const next = refineIdea(session, idea.id, {
+          id: newId("i"),
+          evolutionId: newId("e"),
+          timestamp: now(),
+          note: "Edited by hand.",
+          source: "human_edit",
+          fields,
+        });
+        if (next === session) return setFormError("This idea can no longer be changed.");
+        update(() => next);
+      }
+    } else if (editing?.mode === "merge") {
+      const titles = selection.map((id) => `"${ideas.find((i) => i.id === id)?.title}"`).join(" and ");
+      const next = mergeIdeas(session, selection, {
+        id: newId("i"),
+        evolutionId: newId("e"),
+        timestamp: now(),
+        note: `Merged ${titles} by hand.`,
+        fields: withoutBlanks(fields),
+      });
+      if (next === session) return setFormError("These ideas can't be merged. Pick two or more that are still active.");
+      update(() => next);
+      setMergeIds([]);
+    }
+    close();
+  }
+
+  // A Guard preview is offered only where the helpers can actually apply it.
+  const guardFor = (idea: Idea) =>
+    session.guardPreviews.find((p) => p.ideaId === idea.id && previewGuardChoice(session, p.id, "rewrite") !== null);
+
+  function acceptGuard(previewId: string, choice: "rewrite" | "divergent") {
+    const next = applyGuardChoice(session, previewId, choice);
+    if (next === session) return setGuardError("That suggestion can't be applied any more.");
+    update(() => next);
+    setGuardError(undefined);
+    setGuardId(null);
+  }
+
+  const setMark = (idea: Idea, mark: IdeaStatus | "") =>
+    update((s) => setIdeaStatus(s, idea.id, mark || impliedStatus(s, s.ideas.find((i) => i.id === idea.id) ?? idea)));
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-2">
+          <p className="text-sm font-medium">Session step</p>
+          <StageBar current={session.currentStage} onSelect={moveTo} />
+          <p aria-live="polite" className="min-h-5 text-sm text-muted">{notice}</p>
+        </div>
+        <label className="text-sm font-medium">
+          Viewing as
+          <select value={viewerId} onChange={(event) => setViewer(event.target.value)} className={selectClass}>
+            {session.participants.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          </select>
+        </label>
+      </div>
+
+      {independent && (
+        <section aria-label="Independent thinking" className="rounded-lg border border-line bg-surface p-4">
+          <h2 className="text-lg font-semibold">Independent thinking</h2>
+          <p className="mt-1 text-muted">
+            Write your own ideas first. Teammates&apos; ideas stay hidden until this step ends, so nobody anchors on them.
+            In this prototype the teammates are simulated: use &ldquo;Viewing as&rdquo; to write for them.
+          </p>
+          <p className="mt-3 font-medium">{submittedCount} of {session.participants.length} submitted</p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Button
+              variant="primary"
+              disabled={locked || ideas.length === 0}
+              onClick={() => update((s) => setParticipationStatus(s, viewerId, "submitted"))}
+            >
+              {locked ? "Submitted" : viewer?.name === "You" ? "Submit my ideas" : `Submit ideas for ${viewer?.name ?? "this person"}`}
+            </Button>
+            <Button onClick={() => moveTo("exploration")}>End independent thinking</Button>
+          </div>
+          {ideas.length === 0 && !locked && <p className="mt-2 text-sm text-muted">Add at least one idea to submit.</p>}
+        </section>
+      )}
+
+      <section aria-label="Ideas">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">
+            {independent ? `Ideas by ${viewer?.name ?? "you"}` : "Ideas"} ({ideas.length})
+          </h2>
+          <div className="flex flex-wrap gap-3">
+            {!independent && (
+              <>
+                <Button onClick={() => setThemeOpen(true)}>New theme</Button>
+                <Button disabled={selection.length < 2} onClick={() => { setFormError(undefined); setEditing({ mode: "merge" }); }}>
+                  Merge selected ({selection.length})
+                </Button>
+              </>
+            )}
+            <Button variant="primary" disabled={locked} onClick={() => { setFormError(undefined); setEditing({ mode: "add" }); }}>
+              Add an idea
+            </Button>
+          </div>
+        </div>
+
+        {session.currentStage === "refinement" && (
+          <p className="mb-3 text-sm text-muted">
+            AI-assisted refinement arrives in the build phase. For now, refine ideas by hand with Edit; each save is recorded
+            as a human edit.
+          </p>
+        )}
+        {!independent && (
+          <p className="mb-3 text-sm text-muted">
+            Diversity Guard previews an AI rewrite before you accept it. This prototype has one pre-written sample, on an idea
+            in the demo session; live Guard arrives in the build phase.
+          </p>
+        )}
+
+        {ideas.length > 0 && (
+          <div role="search" aria-label="Search and filter ideas" className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <label className="text-sm font-medium sm:col-span-2 lg:col-span-1">
+              Search ideas
+              <input
+                type="search"
+                value={filter.query}
+                onChange={(event) => setFilter({ ...filter, query: event.target.value })}
+                className={`${inputClass} mt-1`}
+              />
+            </label>
+            <label className="text-sm font-medium">
+              Status
+              <select value={filter.status} onChange={(event) => setFilter({ ...filter, status: event.target.value as IdeaFilter["status"] })} className={`${selectClass} w-full`}>
+                <option value="all">All</option>
+                {(Object.keys(STATUS_LABEL) as IdeaStatus[]).map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
+              </select>
+            </label>
+            <label className="text-sm font-medium">
+              Written by
+              <select value={filter.origin} onChange={(event) => setFilter({ ...filter, origin: event.target.value as OriginType | "all" })} className={`${selectClass} w-full`}>
+                <option value="all">Anyone</option>
+                <option value="human">Human</option>
+                <option value="ai_assisted">AI-assisted</option>
+                <option value="ai_generated">AI-generated</option>
+              </select>
+            </label>
+            {!independent && (
+              <label className="text-sm font-medium">
+                Theme
+                <select value={filter.theme} onChange={(event) => setFilter({ ...filter, theme: event.target.value })} className={`${selectClass} w-full`}>
+                  <option value="all">All themes</option>
+                  <option value="none">Not grouped</option>
+                  {session.clusters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
+        {isFiltering(filter) && (
+          <p className="mb-3 flex flex-wrap items-center gap-3 text-sm text-muted">
+            <span aria-live="polite">Showing {shown.length} of {ideas.length}</span>
+            <Button variant="quiet" className="min-h-8 px-2" onClick={() => setFilter(NO_FILTER)}>Clear filters</Button>
+          </p>
+        )}
+
+        {ideas.length === 0 ? (
+          <EmptyState title={independent ? "No ideas yet" : "No ideas in this session"}>
+            {independent ? "Add your first idea. Only you can see it until this step ends." : "Add an idea to get started."}
+          </EmptyState>
+        ) : shown.length === 0 ? (
+          <EmptyState title="No ideas match">Try a different search, or clear the filters.</EmptyState>
+        ) : (
+          <div className="space-y-6">
+            {groups.map((group) => (
+              <div key={group.name || "all"}>
+                {group.name && <h3 className="mb-2 text-base font-semibold">{group.name} ({group.ideas.length})</h3>}
+                <ul className="grid gap-3 md:grid-cols-2">
+                  {group.ideas.map((idea) => (
+                    <IdeaCard
+                      key={idea.id}
+                      idea={idea}
+                      session={session}
+                      authorName={nameOf(idea.originParticipantId)}
+                      shared={!independent}
+                      canEdit={!locked && (!independent || idea.originParticipantId === viewerId)}
+                      selected={selection.includes(idea.id)}
+                      onSelect={(on) => setMergeIds(on ? [...selection, idea.id] : selection.filter((id) => id !== idea.id))}
+                      onDetails={() => setSelectedId(idea.id)}
+                      onEdit={() => { setFormError(undefined); setEditing({ mode: "edit", idea }); }}
+                      onTheme={(clusterId) => update((s) => assignCluster(s, idea.id, clusterId))}
+                      onMark={(mark) => setMark(idea, mark)}
+                      onGuard={!independent && guardFor(idea) ? () => { setGuardError(undefined); setGuardId(guardFor(idea)!.id); } : undefined}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <IdeaDetail session={session} visible={visible} ideaId={selectedId} onSelect={setSelectedId} onClose={() => setSelectedId(null)} />
+      <GuardModal session={session} previewId={guardId} error={guardError} onAccept={acceptGuard} onClose={() => setGuardId(null)} />
+
+      <Modal
+        open={editing !== null}
+        onClose={() => setEditing(null)}
+        title={editing?.mode === "edit" ? "Edit idea" : editing?.mode === "merge" ? "Merge ideas" : "Add an idea"}
+      >
+        {editing && (
+          <>
+            {editing.mode === "edit" && !independent && (
+              <p className="mb-3 text-sm text-muted">Saving creates a new version. The earlier one stays in the idea&apos;s history.</p>
+            )}
+            {editing.mode === "merge" && (
+              <p className="mb-3 text-sm text-muted">
+                Merging {selection.length} ideas creates one new idea. The originals stay in its history. Fields you leave
+                blank keep what the originals had.
+              </p>
+            )}
+            <IdeaForm
+              initial={editing.mode === "edit" ? rawFromIdea(editing.idea) : EMPTY_IDEA}
+              submitLabel={editing.mode === "edit" ? "Save" : editing.mode === "merge" ? "Merge ideas" : "Add idea"}
+              serverError={formError}
+              onSubmit={save}
+              onCancel={close}
+            />
+          </>
+        )}
+      </Modal>
+
+      <Modal open={themeOpen} onClose={() => setThemeOpen(false)} title="New theme">
+        {themeOpen && (
+          <ThemeForm
+            onCancel={() => setThemeOpen(false)}
+            onSubmit={(name, description) => {
+              update((s) => addCluster(s, { id: newId("c"), name, description }));
+              setThemeOpen(false);
+            }}
+          />
+        )}
+      </Modal>
+
+      <Modal open={confirmingEnd} onClose={() => setConfirmingEnd(false)} title="End independent thinking?">
+        <p className="text-sm">
+          Not everyone has submitted yet: {pendingSubmitters(session).map((p) => p.name).join(", ")}. Ending now shares
+          everyone&apos;s ideas with the team, and this step cannot be reopened.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Button
+            variant="primary"
+            onClick={() => {
+              setConfirmingEnd(false);
+              update((s) => setSessionStage(s, "exploration"));
+            }}
+          >
+            End it anyway
+          </Button>
+          <Button variant="quiet" onClick={() => setConfirmingEnd(false)}>Keep waiting</Button>
+        </div>
+      </Modal>
+    </div>
+  );
+}
