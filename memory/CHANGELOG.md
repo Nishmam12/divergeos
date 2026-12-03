@@ -2,6 +2,8 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-03 · daniel · DV-05 on `daniel/DV-05-dashboard`: `/app` dashboard and `/app/new` form (`src/components/dashboard/`). Submit waits for store hydration and locks after the first click. typecheck, lint, build exit 0; test 60/60 (7 new for `parseNewSession`); browser pass at 390 and 1366 px: empty submit creates nothing, valid submit opens `/app/session/local/?id=...` with the typed title, double click makes one session, reload keeps it, dashboard lists it, no overflow, no console errors.
+
 - 2026-12-03 · lead · Vercel project creation refused (402, fair use block). Not deployed.
 - 2026-12-03 · lead · PR #4 merged b4abc79 after Opus review. It broke `npm ci` (lockfile rewritten by `npm install --package-lock-only`); repaired in 3b7e0cc (PR #5); fresh clone installs and builds.
 - 2026-12-03 · lead · DV-13 on `nishmam/DV-13-docs-site` (PR #4): README, architecture note, icon, 404; test 53/53. Not reviewed yet (advisor overloaded).

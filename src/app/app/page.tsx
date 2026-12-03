@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PlannedScreen } from "@/components/shell/PlannedScreen";
+import { SampleAnalytics } from "@/components/dashboard/SampleAnalytics";
+import { SessionList } from "@/components/dashboard/SessionList";
 import { buttonClass } from "@/components/ui";
 import { demoSession } from "@/data/demo";
 import { sessionHref } from "@/lib/routes";
@@ -9,9 +10,19 @@ export const metadata: Metadata = { title: "Sessions" };
 
 export default function Page() {
   return (
-    <div className="space-y-4">
-      <PlannedScreen title="Sessions" task="DV-05" />
-      <Link href={sessionHref(demoSession)} className={buttonClass("primary")}>Open the demo session</Link>
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold sm:text-3xl">Sessions</h1>
+          <p className="mt-1 text-muted">Sessions are saved only in this browser.</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/app/new/" className={buttonClass("primary")}>New session</Link>
+          <Link href={sessionHref(demoSession)} className={buttonClass("secondary")}>Open the demo session</Link>
+        </div>
+      </div>
+      <SessionList />
+      <SampleAnalytics />
     </div>
   );
 }
