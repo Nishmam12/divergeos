@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { demoSession } from "@/data/demo";
+import { activeIdeas } from "@/lib/metrics";
 import { createSession, simulatedParticipants } from "@/lib/session";
-import { canDeleteSession } from "./sessions";
+import { activeIdeaCount, canDeleteSession } from "./sessions";
 
 describe("canDeleteSession", () => {
   it("never offers delete for the demo", () => {
@@ -21,5 +22,13 @@ describe("canDeleteSession", () => {
       participants: simulatedParticipants(2),
     });
     expect(canDeleteSession(own)).toBe(true);
+  });
+});
+
+describe("activeIdeaCount", () => {
+  it("counts the ideas the team has now, not earlier versions or set-aside ideas", () => {
+    expect(demoSession.ideas.length).toBeGreaterThan(activeIdeaCount(demoSession));
+    expect(activeIdeaCount(demoSession)).toBe(activeIdeas(demoSession, demoSession.snapshotStage).length);
+    expect(activeIdeaCount(demoSession)).toBeGreaterThan(0);
   });
 });

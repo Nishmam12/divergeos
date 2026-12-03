@@ -7,7 +7,7 @@ import { Modal } from "@/components/ui/dialog";
 import { sessionHref } from "@/lib/routes";
 import { useAppStore } from "@/store";
 import type { ThinkingSession } from "@/types";
-import { canDeleteSession } from "./sessions";
+import { activeIdeaCount, canDeleteSession } from "./sessions";
 
 function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete: () => void }) {
   const submitted = session.participants.filter((p) => p.participationStatus === "submitted").length;
@@ -21,7 +21,7 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
           <Tag tone={session.isDemo ? "coral" : "accent"}>{session.isDemo ? "Demo data" : "Created here"}</Tag>
           <span>{STAGE_LABEL[session.currentStage]}</span>
           <span>{submitted} of {session.participants.length} submitted</span>
-          <span>{session.ideas.length} {session.ideas.length === 1 ? "idea" : "ideas"}</span>
+          <span>{activeIdeaCount(session)} {activeIdeaCount(session) === 1 ? "idea" : "ideas"}</span>
           <span>Started {session.createdAt.slice(0, 10)}</span>
         </p>
       </div>
@@ -78,7 +78,7 @@ export function SessionList() {
         {deleting && (
           <div className="space-y-4">
             <p className="text-sm">
-              &ldquo;{deleting.title}&rdquo; and its {deleting.ideas.length} {deleting.ideas.length === 1 ? "idea" : "ideas"} will be
+              &ldquo;{deleting.title}&rdquo; and its {activeIdeaCount(deleting)} {activeIdeaCount(deleting) === 1 ? "idea" : "ideas"} will be
               removed from this browser. This can&apos;t be undone.
             </p>
             <div className="flex flex-wrap gap-3">
