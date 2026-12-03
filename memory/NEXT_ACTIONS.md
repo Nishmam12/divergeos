@@ -1,0 +1,12 @@
+# Next Actions
+
+1. **[Lead]** Create the private GitHub repo `Nishmam12/divergeos` and push `main`; invite Daniel and Afnan.
+2. **[Lead · Opus plan, Sonnet build]** DV-01: types, demo fixture, metrics and tests.
+3. **[Lead · Sonnet]** DV-02: design system, store, app shell; merge, then tell members to start.
+4. **[Daniel · Sonnet]** Follow `docs/handover/DANIEL_ROUND1.md` after DV-02 is on `main`.
+5. **[Afnan · Sonnet]** Follow `docs/handover/AFNAN_ROUND1.md` after DV-02 is on `main`.
+
+## Owner actions (lead, no branch carries these)
+- [ ] Register the team and confirm from the rulebook: Round 1 deadline, build-phase time and timezone.
+- [ ] Confirm the rulebook allows frontend arithmetic over hand-labelled demo data.
+- [ ] Deploy to Vercel and submit.

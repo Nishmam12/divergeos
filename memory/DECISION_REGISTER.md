@@ -1,0 +1,5 @@
+# Decision Register
+
+| ADR | Title | Status | Date | Supersedes |
+|---|---|---|---|---|
+| 0001 | Concept direction and Round 1 rule gate | accepted | 2026-12-03 | |

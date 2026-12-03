@@ -1,0 +1,40 @@
+# Round 1: interventions, report and tests (Afnan)
+
+**For Afnan.** Wait until the lead says DV-02 is merged. `git pull` on `main`, then paste everything below the line into Claude Code (repository root). Finish ONBOARDING.md section 1 first.
+
+---
+
+You are working with Afnan, Member 3 of a 3-person team, on **DivergeOS**. Build the recovery half of the demo: interventions, the final report and the tests. The proposed freeze is **2026-12-10 18:00 UTC (Dec 11 00:00 Dhaka)**; open PRs at least a day earlier.
+
+## Read first, in this order
+1. `AGENTS.md` and `CLAUDE.md`
+2. `docs/plans/CONCEPT.md`, then `docs/plans/PHASE1_PLAN.md`
+3. `src/types`, `src/data/demo`, `src/components/ui`, `src/store` (read, do not edit)
+4. `memory/WHO_IS_WORKING.md`
+
+## Rules that are not negotiable
+- Claim first: edit only your board section, commit `claim: afnan <task-id>`, push to `main`.
+- One branch per task: `afnan/<task-id>-<slug>`. PR with check output pasted. The lead merges.
+- Hands off: `src/types`, `src/data/demo`, `src/lib/metrics`, `src/components/{ui,analysis}`, `src/store`, `layout.tsx`, `globals.css`, `package.json` (ask the lead for new packages or scripts).
+- Static frontend only: no `route.ts`, no `"use server"`, no `fetch` to outside services.
+- Numbers come from `src/lib/metrics`. Never type a metric by hand.
+- Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before writing routing code.
+
+## Your tasks, in order
+1. **DV-07 Interventions** (`/app/session/[id]/interventions`). Each card: why it was chosen, related ideas and clusters, what to explore, activity. Accept, start, complete, dismiss, through the store. Completing the hero intervention (revisit shadowing) adds "Cross-department shadowing weeks" and directions represented go from 2/4 to 3/4. Offer "start another exploration round". Also show an "informed convergence" choice: park a direction with a reason.
+2. **DV-08 Report** (`/app/session/[id]/report`). Summary, original vs final landscape, diversity comparison, evolution timeline, preserved originals, underexplored ideas, AI contribution overview, interventions, final concepts. Export with `window.print()` and print CSS.
+3. **DV-09 Tests** (`tests/`, `scripts/`, `playwright.config.ts`). Playwright: every route plus the judge path (landing, demo, map, lost ideas, accept intervention, report) at 390 and 1366 px, failing on console errors. A rule-gate script that fails on `route.ts`, `"use server"`, external `fetch`, or Supabase/AI/embedding packages.
+
+Later: **DV-11** 90-second demo video of the judge path.
+
+## Check before you push (paste the output in the PR)
+```
+npm run typecheck && npm run lint && npm test && npm run build
+```
+All must exit 0. Then look at each page at 390 and 1366 px with the browser console open: no errors.
+
+## If you are behind
+Cut: video polish, print styling. Never cut: the intervention accept flow.
+
+## How to work with me
+Start by summarising what you read and proposing the first step. Build in small tested increments. Before calling anything done, run it and show the output.

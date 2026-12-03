@@ -1,0 +1,69 @@
+# Phase 1 plan: Round 1 static prototype
+
+## 1. Why
+Round 1 needs a deployed, interactive static prototype that shows in 90 seconds what a team lost while converging. The thing that must ship even if all else is cut is the analysis view: idea map with the AI Default Zone, convergence attribution, and the accept-an-intervention recovery. Concept: `CONCEPT.md`.
+
+## 2. Rules that still apply
+- **Rule gate:** static frontend only until 2026-12-11 12:00 (assumed Dhaka = 06:00 UTC). See `AGENTS.md`.
+- Protected paths (`src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`): lead only.
+- Branch + PR; nothing is done without pasted check output.
+- **Build cutoff (proposed):** 2026-12-10 18:00 UTC. After that, submission work only.
+
+## 3. Features
+| ID | Feature | Closes | Design |
+|---|---|---|---|
+| DV-01 | Contract data | numbers contradicting ideas | `src/types` as in the spec, plus `IdeaEvolution.source: 'human_edit'\|'ai_rewrite'\|'merge'\|'discussion'\|'intervention'`, 2D map coordinates per idea and stage, and `AiDefaultZone {center, radius, samples[]}`. One fixture in `src/data/demo`. Pure functions in `src/lib/metrics`: normalized entropy (k=1 handled), directions represented, top-cluster share, retention via lineage, gaps, attribution counts, AI-default overlap. |
+| DV-02 | Shell and primitives | style drift | Tokens (bg `#F7F5F0`, ink `#16181A`, muted `#6B6F76`, green `#4F7A3A`, coral `#D9734E`), `src/components/ui`, `src/store` (Zustand, in memory plus localStorage for created sessions), all routes as stubs, DemoDataBanner. |
+| DV-03 | Analysis | the wow moment | SVG idea map with stage switch (baseline, refined, final, post-intervention) and grey AI zone; comparison tiles; cluster bars; attribution; gaps; "how it's computed" drawer. |
+| DV-04..06 | Landing, dashboard, workspace | user journey | See `docs/handover/DANIEL_ROUND1.md`. |
+| DV-07..09 | Interventions, report, tests | recovery and evidence | See `docs/handover/AFNAN_ROUND1.md`. |
+
+### Fixture numbers (DV-01 asserts these)
+Clusters: Discovery & matching (portal, lab map, matching system), Peer pathways (mentoring, shadowing), New project formats (interdisciplinary projects, dataset challenges), Faculty access (office hours).
+
+| Indicator | Baseline | Final | After hero intervention |
+|---|---|---|---|
+| Cluster sizes | 3/2/2/1 | 4/1 | 4/1/1 |
+| Normalized entropy | 0.953 | 0.722 | 0.790 |
+| Directions represented | 4/4 | 2/4 | 3/4 |
+| Top-cluster share | 37.5% | 80% | 66.7% |
+| Original ideas represented | 8/8 | 6/8 | 7/8 |
+
+Lost originals: dataset challenges, shadowing. Mentoring and office hours moved into Discovery & matching by `ai_rewrite`. Hero intervention: revisit shadowing, adding "Cross-department shadowing weeks".
+
+## 4. Contract freeze
+The shape is `src/types`, the fixture, the metric function signatures, `src/components/ui` and the store as merged by DV-01 and DV-02, targeted for **2026-12-04 18:00 UTC**. Members start building after that merge. Later fields start optional.
+
+## 5. Who does what
+**Nishmam (lead).** DV-01, 02, 03, 12. Owns the protected paths, `src/components/ui`, `src/components/analysis`, `src/store`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/app/session/[id]/analysis`, `package.json` and the lockfile.
+
+**Daniel (RTX 5060).** DV-04, 05, 06, 10. Owns `src/app/page.tsx`, `src/app/app/page.tsx`, `src/app/app/new`, `src/app/app/session/[id]/page.tsx`, `src/components/{landing,dashboard,workspace}`, `docs/deck`, `docs/claims.md`. Blocked on DV-02 (lead).
+
+**Afnan (RTX 2070 Super).** DV-07, 08, 09, 11. Owns `src/app/app/session/[id]/{interventions,report}`, `src/components/{interventions,report}`, `tests/`, `scripts/`, `playwright.config.ts`, `docs/video`. Blocked on DV-02 (lead); DV-09 on DV-03..08.
+
+New dependencies go through the lead, so the lockfile has one editor.
+
+## 6. Ownership exceptions
+None.
+
+## 7. Timeline (proposed; deadline unconfirmed)
+| Date (UTC) | Nishmam | Daniel | Afnan |
+|---|---|---|---|
+| Dec 3-4 | DV-01, DV-02 | Setup; read concept | Setup; read concept |
+| Dec 5 | DV-03 | DV-04 | DV-07 |
+| Dec 6 | DV-03, reviews | DV-05 | DV-07 |
+| Dec 7-8 | Reviews, merges | DV-06 | DV-08 |
+| Dec 9 | Fixes, deploy | Fixes, DV-10 | DV-09 |
+| Dec 10 | Compliance pass, freeze 18:00 | DV-10 | DV-11 |
+
+## 8. Cut order
+| Owner | Cut first, in order | Never cut |
+|---|---|---|
+| Nishmam | map stage animation | AI zone map, attribution |
+| Daniel | landing polish, team-activity panel, workspace mobile polish | independent-submission stage, workspace core |
+| Afnan | video polish, print styling | intervention accept flow |
+
+## 9. Owner actions (lead)
+- [ ] Create `Nishmam12/divergeos` (private), push, invite members.
+- [ ] Register; confirm deadline, build-phase time and what Round 1 permits.
+- [ ] Deploy to Vercel; submit.
