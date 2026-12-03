@@ -144,7 +144,7 @@ export interface DerivedIdeaInput extends ChangeInput {
 }
 
 /**
- * Marks the team set by hand, carried to a new version so that a change never removes them silently.
+ * Marks the team set by hand, carried to a new version. A refine never drops them.
  * A result holding any kept idea is kept. `parked` and `underexplored` follow one idea, not a merge;
  * without one, the status comes from how the version was made.
  */
