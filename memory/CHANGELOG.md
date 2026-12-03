@@ -2,6 +2,8 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-03 · lead · Published d75a6f3 (DV-14 to DV-16) to https://divergeos.nabilishmam3.workers.dev. Live: judge path 0 failures; kept-idea check 20/20 in two full runs after one earlier timeout (not repeated in 40 reloads).
+- 2026-12-03 · lead · DV-16 merged d75a6f3 (PR #15): kept, Parked and Underexplored marks survive new versions. npm ci; test 108/108; typecheck, lint, build, rule gate OK; e2e 34 passed, 0 skipped.
 - 2026-12-03 · lead · PRs #13 (e9499c5) and #14 (817184f) merged after review. Combined tree: npm ci; test 97/97; typecheck, lint, build, rule gate OK; e2e 34 passed, 0 skipped; browser probe at 390 and 1366 px: no console errors or overflow; found that an AI rewrite drops the kept mark (DV-16).
 - 2026-12-03 · afnan · DV-15 on `afnan/DV-15-followups`: landing e2e step enabled; content checks for landing, dashboard, new session and workspace; report and interventions wording; smaller maps in print. test 82/82; typecheck, lint, rule gate exit 0; e2e 34 passed, 0 skipped; A4 PDF 5 pages, page 1 checked.
 - 2026-12-03 · daniel · DV-14 on `daniel/DV-14-workspace-followups`: keep toggle and confirmed set aside (F1), confirmed Delete for browser-made sessions (F2), cleared notes removed (F3), unchanged save records nothing (F4), dashboard copy (F5). Session list and delete warning now count active ideas, not every version. test 97/97 (15 new); typecheck, lint, build, rule gate exit 0; e2e 24 passed, 2 skipped; browser pass at 390 and 1366 px, 0 failures (dv14 52, dv06a 40, dv06b 68 checks). Open: editing a Parked or Underexplored idea drops the mark (see PR).
