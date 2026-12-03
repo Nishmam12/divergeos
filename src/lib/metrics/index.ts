@@ -149,7 +149,10 @@ export function analyze(session: ThinkingSession, stage: SnapshotStage): Analysi
 const evolutionsUpTo = (session: ThinkingSession, stage: SnapshotStage) =>
   session.evolutions.filter((e) => stageIndex(e.stage) <= stageIndex(stage));
 
-/** Every drop, and every change that moved an idea into another cluster, up to `stage`. */
+/**
+ * Every drop, every revival, and every other change that moved an idea into another cluster,
+ * up to `stage`. A revival counts only as a revival, whichever cluster it lands in.
+ */
 export function directionChanges(session: ThinkingSession, stage: SnapshotStage): DirectionChange[] {
   const clusterOf = new Map(session.ideas.map((idea) => [idea.id, idea.clusterId]));
   return evolutionsUpTo(session, stage).flatMap((evolution) =>
@@ -159,13 +162,14 @@ export function directionChanges(session: ThinkingSession, stage: SnapshotStage)
       const toIdeaId = evolution.resultingIdeaId;
       if (toIdeaId === null) return [];
       const toClusterId = clusterOf.get(toIdeaId);
+      if (evolution.changeType === 'revive') return [{ ...base, kind: 'revived', toIdeaId, toClusterId }];
       const moved = base.fromClusterId !== undefined && toClusterId !== undefined && base.fromClusterId !== toClusterId;
       return moved ? [{ ...base, kind: 'moved', toIdeaId, toClusterId }] : [];
     }),
   );
 }
 
-/** One row per source that changed anything up to `stage`, including rows with zero moves and drops. */
+/** One row per source that changed anything up to `stage`, including rows whose counts are all zero. */
 export function attribution(session: ThinkingSession, stage: SnapshotStage): AttributionRow[] {
   const changes = directionChanges(session, stage);
   const sources = new Set(evolutionsUpTo(session, stage).map((e) => e.source));
@@ -173,6 +177,7 @@ export function attribution(session: ThinkingSession, stage: SnapshotStage): Att
     source,
     moved: changes.filter((c) => c.source === source && c.kind === 'moved').length,
     dropped: changes.filter((c) => c.source === source && c.kind === 'dropped').length,
+    revived: changes.filter((c) => c.source === source && c.kind === 'revived').length,
   }));
 }
 

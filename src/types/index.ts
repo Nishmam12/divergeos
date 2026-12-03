@@ -206,11 +206,11 @@ export interface AnalysisSnapshot {
   illustrativeSpread: number | null;
 }
 
-/** One idea that changed direction, or was dropped, and what caused it. */
+/** One idea that changed direction, was dropped or was brought back, and what caused it. */
 export interface DirectionChange {
   evolutionId: string;
   source: EvolutionSource;
-  kind: 'moved' | 'dropped';
+  kind: 'moved' | 'dropped' | 'revived';
   ideaId: string;
   /** Absent for an idea that was not grouped. */
   fromClusterId?: string;
@@ -225,4 +225,6 @@ export interface AttributionRow {
   moved: number;
   /** Ideas this source dropped. */
   dropped: number;
+  /** Dropped ideas this source brought back. */
+  revived: number;
 }

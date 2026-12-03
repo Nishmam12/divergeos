@@ -46,7 +46,16 @@ describe('demo numbers', () => {
       ['dropped', 'i-datasets', 'c-formats', null, undefined, 'discussion'],
     ]);
     expect(directionChanges(demo, 'explored')).toEqual([]);
-    expect(attribution(demo, 'explored')).toEqual([{ source: 'merge', moved: 0, dropped: 0 }]);
+    expect(attribution(demo, 'explored')).toEqual([{ source: 'merge', moved: 0, dropped: 0, revived: 0 }]);
+  });
+
+  it('counts an idea the intervention brought back', () => {
+    const rows = attribution(recovered, 'post_intervention');
+    expect(rows.find((r) => r.source === 'intervention')).toEqual({ source: 'intervention', moved: 0, dropped: 0, revived: 1 });
+    expect(directionChanges(recovered, 'post_intervention').at(-1)).toMatchObject({
+      kind: 'revived', ideaId: 'i-shadowing', toIdeaId: 'i-shadowweeks', toClusterId: 'c-peer', source: 'intervention',
+    });
+    expect(attribution(recovered, 'final').every((r) => r.revived === 0)).toBe(true);
   });
 
   it('follows lineage over more than one step', () => {

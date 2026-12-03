@@ -21,8 +21,7 @@ const cluster = (session: ThinkingSession, clusterId?: string) =>
 export function WhatChanged({ session, stage }: { session: ThinkingSession; stage: SnapshotStage }) {
   const rows = attribution(session, stage);
   const changes = directionChanges(session, stage);
-  const active = new Set(activeIdeas(session, stage).map((idea) => idea.id));
-  const isBack = (ideaId: string) => descendantIds(session, ideaId).some((id) => active.has(id));
+  const revivals = rows.some((row) => row.revived > 0);
   return (
     <Panel title="What changed the directions">
       {rows.length === 0 ? (
@@ -35,6 +34,7 @@ export function WhatChanged({ session, stage }: { session: ThinkingSession; stag
                 <th scope="col" className="py-1.5 pr-2 font-medium">Source of change</th>
                 <th scope="col" className="py-1.5 pr-2 text-right font-medium">Moved to another direction</th>
                 <th scope="col" className="py-1.5 text-right font-medium">Dropped</th>
+                {revivals && <th scope="col" className="py-1.5 pl-2 text-right font-medium">Brought back</th>}
               </tr>
             </thead>
             <tbody>
@@ -43,6 +43,7 @@ export function WhatChanged({ session, stage }: { session: ThinkingSession; stag
                   <th scope="row" className="py-1.5 pr-2 text-left font-normal">{SOURCE_LABEL[row.source]}</th>
                   <td className="py-1.5 pr-2 text-right tabular-nums">{row.moved}</td>
                   <td className="py-1.5 text-right tabular-nums">{row.dropped}</td>
+                  {revivals && <td className="py-1.5 pl-2 text-right tabular-nums">{row.revived}</td>}
                 </tr>
               ))}
             </tbody>
@@ -56,10 +57,11 @@ export function WhatChanged({ session, stage }: { session: ThinkingSession; stag
                     {change.toIdeaId && <> became {title(session, change.toIdeaId)}</>}
                   </p>
                   <p className="text-muted">
-                    {change.kind === "moved"
-                      ? `Moved from ${cluster(session, change.fromClusterId)} to ${cluster(session, change.toClusterId)}.`
-                      : `Dropped from ${cluster(session, change.fromClusterId)}.`}{" "}
-                    Source: {SOURCE_LABEL[change.source]}.{change.kind === "dropped" && isBack(change.ideaId) && " Brought back later."}
+                    {change.kind === "moved" &&
+                      `Moved from ${cluster(session, change.fromClusterId)} to ${cluster(session, change.toClusterId)}.`}
+                    {change.kind === "dropped" && `Dropped from ${cluster(session, change.fromClusterId)}.`}
+                    {change.kind === "revived" && `Brought back into ${cluster(session, change.toClusterId)}.`} Source:{" "}
+                    {SOURCE_LABEL[change.source]}.
                   </p>
                 </li>
               ))}
