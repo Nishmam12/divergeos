@@ -7,9 +7,6 @@ export const DEMO_SESSION_ID = 'demo-research-access';
 export const HERO_INTERVENTION_ID = 'int-shadowing';
 export const GUARD_PREVIEW_ID = 'guard-microprojects';
 
-/** Bump when this file changes, so a stored copy of the demo is not reused. */
-export const DEMO_VERSION = 1;
-
 type IdeaSeed = Pick<Idea, 'id' | 'title' | 'description' | 'intendedUser' | 'problem' | 'mechanism' | 'clusterId' | 'position'> &
   Partial<Idea>;
 

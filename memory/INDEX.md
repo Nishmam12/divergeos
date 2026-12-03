@@ -18,6 +18,8 @@
 
 ## Decisions
 - `decisions/ADR-0001-concept-and-rule-gate.md`
+- `decisions/ADR-0002-static-export.md`
+- `docs/FRONTEND.md`: how to build a screen
 
 ## Templates
 - [[templates/ADR_TEMPLATE]] · [[templates/EXECUTION_PLAN_TEMPLATE]] · [[templates/SESSION_UPDATE_TEMPLATE]]

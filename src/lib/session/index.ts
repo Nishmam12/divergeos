@@ -292,3 +292,25 @@ export const parkDirection = (
     { clusterId, reason, timestamp },
   ],
 });
+
+/** While ideas are collected independently, a participant sees only their own. */
+export const visibleIdeas = (session: ThinkingSession, viewerId: string): Idea[] =>
+  session.currentStage === 'independent'
+    ? session.ideas.filter((i) => i.originParticipantId === viewerId)
+    : session.ideas;
+
+/** Other tabs list everyone's ideas, so only the workspace is open while ideas are collected independently. */
+export const canView = (session: ThinkingSession, view: string): boolean =>
+  view === '' || session.currentStage !== 'independent';
+
+/** Stand-in teammates until the build phase adds real accounts. "You" comes first. */
+export function simulatedParticipants(teamSize: number): Participant[] {
+  const size = Math.min(12, Math.max(1, Math.floor(teamSize) || 1));
+  return Array.from({ length: size }, (_, i): Participant => ({
+    id: i === 0 ? 'p-you' : `p-${i + 1}`,
+    name: i === 0 ? 'You' : `Participant ${i + 1}`,
+    avatar: i === 0 ? 'Y' : `P${i + 1}`,
+    role: i === 0 ? 'Facilitator' : 'Simulated teammate',
+    participationStatus: 'drafting',
+  }));
+}
