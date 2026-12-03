@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { PlannedScreen } from "@/components/shell/PlannedScreen";
+import { AnalysisView } from "@/components/analysis/AnalysisView";
 
 export const metadata: Metadata = { title: "Analysis" };
 
 export default function Page() {
-  return <PlannedScreen title="Analysis" task="DV-03" />;
+  return <AnalysisView />;
 }

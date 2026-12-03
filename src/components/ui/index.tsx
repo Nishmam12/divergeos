@@ -1,6 +1,6 @@
 // Shared design-system pieces. Lead-owned: ask before changing.
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { SESSION_STAGES, type OriginType, type SessionStage } from "@/types";
+import { SESSION_STAGES, type OriginType, type SessionStage, type SnapshotStage } from "@/types";
 
 export * from "./cluster";
 
@@ -64,7 +64,7 @@ export function Tag({ tone = "neutral", children }: {
   );
 }
 
-const ORIGIN_LABEL: Record<OriginType, string> = {
+export const ORIGIN_LABEL: Record<OriginType, string> = {
   human: "Human",
   ai_assisted: "AI-assisted",
   ai_generated: "AI-generated",
@@ -115,11 +115,23 @@ export function EmptyState({ title, children, action }: {
   );
 }
 
-/** Required on every analysis view. */
-export function DemoDataBanner() {
+/** Points on the idea timeline. */
+export const SNAPSHOT_LABEL: Record<SnapshotStage, string> = {
+  baseline: "Independent",
+  explored: "Explored",
+  refined: "AI-refined",
+  final: "Final",
+  post_intervention: "After intervention",
+};
+
+/** Required on every analysis view. Pass `session.isDemo` so the wording matches the data. */
+export function DemoDataBanner({ isDemo = true }: { isDemo?: boolean }) {
   return (
     <p className="rounded-md border border-line bg-coral-soft px-3 py-2 text-sm text-ink">
-      <strong>Illustrative demo data.</strong> Clusters, map positions and spread values are hand-written.
+      <strong>{isDemo ? "Illustrative demo data." : "Prototype analysis."}</strong>{" "}
+      {isDemo
+        ? "Clusters, map positions and spread values are hand-written."
+        : "Counts use only the groups recorded in this session. No AI or semantic analysis runs yet."}{" "}
       Live analysis arrives in the build phase.
     </p>
   );
