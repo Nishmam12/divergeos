@@ -2,6 +2,8 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-03 · daniel · DV-04 on `daniel/DV-04-landing`: landing page (`src/app/page.tsx`, `src/components/landing/`) with hero, analysis preview, problem, workflow, features, use cases. Preview figures computed by `analyze()`; demo banner shown. typecheck, lint, build exit 0; test 53/53 (run from PowerShell); browser pass at 390 and 1366 px: no overflow, no console errors, demo link lands on `/app/session/demo-research-access/`.
+
 - 2026-12-03 · lead · Vercel project creation refused (402, fair use block). Not deployed.
 - 2026-12-03 · lead · PR #4 merged b4abc79 after Opus review. It broke `npm ci` (lockfile rewritten by `npm install --package-lock-only`); repaired in 3b7e0cc (PR #5); fresh clone installs and builds.
 - 2026-12-03 · lead · DV-13 on `nishmam/DV-13-docs-site` (PR #4): README, architecture note, icon, 404; test 53/53. Not reviewed yet (advisor overloaded).

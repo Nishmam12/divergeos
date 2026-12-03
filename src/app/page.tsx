@@ -1,16 +1,22 @@
-import Link from "next/link";
-import { buttonClass } from "@/components/ui";
+import { AnalysisPreview } from "@/components/landing/AnalysisPreview";
+import { ClosingCta, Features, Hero, LandingHeader, Problem, UseCases, Workflow } from "@/components/landing/Sections";
 
-// Placeholder landing page; DV-04 replaces it.
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-16">
-      <h1 className="text-4xl font-semibold">Your team&apos;s best idea might be the one everyone stopped thinking about.</h1>
-      <p className="mt-4 text-muted">
-        DivergeOS helps teams understand how ideas evolve during AI-assisted collaboration, identify premature
-        convergence and explore directions that would otherwise be overlooked.
-      </p>
-      <Link href="/app/" className={buttonClass("primary", "mt-6")}>Explore the demo</Link>
-    </main>
+    <>
+      <LandingHeader />
+      <main className="flex-1">
+        <Hero />
+        <AnalysisPreview />
+        <Problem />
+        <Workflow />
+        <Features />
+        <UseCases />
+        <ClosingCta />
+      </main>
+      <footer className="border-t border-line px-4 py-6 text-center text-sm text-muted">
+        DivergeOS · Round 1 prototype · all data on this site is illustrative
+      </footer>
+    </>
   );
 }
