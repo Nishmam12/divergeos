@@ -1,0 +1,294 @@
+// Pure state transitions. The store wraps these; they never read the clock or make ids,
+// so callers pass both in and results are repeatable.
+
+import { analyze, isActive, stageIndex } from '@/lib/metrics';
+import type {
+  AnalysisSnapshot,
+  Idea,
+  IdeaCluster,
+  IdeaComment,
+  IdeaEvolution,
+  IdeaStatus,
+  InterventionStatus,
+  Participant,
+  PreparedChange,
+  SessionStage,
+  SnapshotStage,
+  ThinkingSession,
+} from '@/types';
+
+export interface NewSessionInput {
+  id: string;
+  createdAt: string;
+  title: string;
+  problemStatement: string;
+  objective: string;
+  duration: string;
+  constraints: string[];
+  teamSize: number;
+  participants?: Participant[];
+}
+
+export function createSession({ participants = [], ...input }: NewSessionInput): ThinkingSession {
+  return {
+    ...input,
+    status: 'active',
+    currentStage: 'independent',
+    snapshotStage: 'baseline',
+    isDemo: false,
+    participants,
+    ideas: [],
+    evolutions: [],
+    clusters: [],
+    comments: [],
+    interventions: [],
+    guardPreviews: [],
+    parkedDirections: [],
+  };
+}
+
+const later = (a: SnapshotStage, b: SnapshotStage): SnapshotStage => (stageIndex(a) >= stageIndex(b) ? a : b);
+
+/** Adds the idea as active from the stage the session has reached, whatever its timeline fields say. */
+export function addIdea(session: ThinkingSession, idea: Idea): ThinkingSession {
+  if (session.ideas.some((i) => i.id === idea.id)) return session;
+  const added: Idea = { ...idea, introducedAt: session.snapshotStage };
+  delete added.retiredAt;
+  return { ...session, ideas: [...session.ideas, added] };
+}
+
+/** Timeline fields change only through the evolution helpers. */
+export type IdeaPatch = Partial<Omit<Idea, 'id' | 'introducedAt' | 'retiredAt'>>;
+
+export const updateIdea = (session: ThinkingSession, ideaId: string, patch: IdeaPatch): ThinkingSession => ({
+  ...session,
+  ideas: session.ideas.map((idea) => (idea.id === ideaId ? { ...idea, ...patch } : idea)),
+});
+
+export const setIdeaStatus = (session: ThinkingSession, ideaId: string, status: IdeaStatus) =>
+  updateIdea(session, ideaId, { status });
+
+export const setPreserved = (session: ThinkingSession, ideaId: string, preserved: boolean) =>
+  updateIdea(session, ideaId, { preserved });
+
+/** Where each workflow step sits on the idea timeline. Post-intervention opens only by completing one. */
+export function snapshotForStage(stage: SessionStage): SnapshotStage {
+  if (stage === 'independent') return 'baseline';
+  if (stage === 'exploration') return 'explored';
+  if (stage === 'refinement') return 'refined';
+  return 'final';
+}
+
+/**
+ * Moves the workflow step. The timeline only moves forward, so "another exploration round"
+ * (back to `exploration`) keeps recording changes at the latest point reached.
+ */
+export const setSessionStage = (session: ThinkingSession, currentStage: SessionStage): ThinkingSession => ({
+  ...session,
+  currentStage,
+  snapshotStage: later(session.snapshotStage, snapshotForStage(currentStage)),
+});
+
+export const setParticipationStatus = (
+  session: ThinkingSession,
+  participantId: string,
+  participationStatus: Participant['participationStatus'],
+): ThinkingSession => ({
+  ...session,
+  participants: session.participants.map((p) => (p.id === participantId ? { ...p, participationStatus } : p)),
+});
+
+export const addCluster = (session: ThinkingSession, cluster: IdeaCluster): ThinkingSession =>
+  session.clusters.some((c) => c.id === cluster.id) ? session : { ...session, clusters: [...session.clusters, cluster] };
+
+export const assignCluster = (session: ThinkingSession, ideaId: string, clusterId: string | undefined) =>
+  updateIdea(session, ideaId, { clusterId });
+
+export const addComment = (session: ThinkingSession, comment: IdeaComment): ThinkingSession => ({
+  ...session,
+  comments: [...session.comments, comment],
+});
+
+/**
+ * Records one change: refine, merge, revive (needs `idea`) or drop (no `idea`).
+ * Sources leave the active set at the evolution's stage unless already gone.
+ */
+export function applyEvolution(session: ThinkingSession, evolution: IdeaEvolution, idea?: Idea): ThinkingSession {
+  if (session.evolutions.some((e) => e.id === evolution.id)) return session;
+  const sources = new Set(evolution.sourceIdeaIds);
+  const ideas = session.ideas.map((i) =>
+    sources.has(i.id) && i.retiredAt === undefined ? { ...i, retiredAt: evolution.stage } : i,
+  );
+  return {
+    ...session,
+    ideas: idea ? [...ideas, idea] : ideas,
+    evolutions: [...session.evolutions, evolution],
+    snapshotStage:
+      stageIndex(evolution.stage) > stageIndex(session.snapshotStage) ? evolution.stage : session.snapshotStage,
+  };
+}
+
+/** Changes to ideas never rewrite the baseline: the earliest they can land is `explored`. */
+const changeStage = (session: ThinkingSession): SnapshotStage => later(session.snapshotStage, 'explored');
+
+export interface ChangeInput {
+  evolutionId: string;
+  timestamp: string;
+  /** What happened, in one sentence. */
+  note: string;
+}
+
+export interface DerivedIdeaInput extends ChangeInput {
+  id: string;
+  fields: Partial<Omit<Idea, 'id' | 'introducedAt' | 'retiredAt'>> & Pick<Idea, 'title' | 'description'>;
+}
+
+/** A new idea that inherits its sources' most common cluster and average map position. */
+function derive(
+  session: ThinkingSession,
+  sources: Idea[],
+  input: DerivedIdeaInput,
+  changeType: 'refine' | 'merge',
+  source: IdeaEvolution['source'],
+): ThinkingSession {
+  if (session.ideas.some((i) => i.id === input.id)) return session;
+  const stage = changeStage(session);
+  const clusters = sources.flatMap((s) => (s.clusterId ? [s.clusterId] : []));
+  const clusterId = [...clusters].sort(
+    (a, b) => clusters.filter((c) => c === b).length - clusters.filter((c) => c === a).length,
+  )[0];
+  const points = sources.flatMap((s) => (s.position ? [s.position] : []));
+  const position = points.length
+    ? { x: points.reduce((n, p) => n + p.x, 0) / points.length, y: points.reduce((n, p) => n + p.y, 0) / points.length }
+    : undefined;
+  const first = sources[0];
+  const idea: Idea = {
+    intendedUser: first.intendedUser,
+    problem: first.problem,
+    mechanism: first.mechanism,
+    originParticipantId: null,
+    // AI involvement is never lost: an AI rewrite, or any AI-touched source, stays marked.
+    originType: source === 'ai_rewrite' || sources.some((s) => s.originType !== 'human') ? 'ai_assisted' : 'human',
+    status: changeType === 'merge' ? 'merged' : 'modified',
+    preserved: false,
+    tags: [...new Set(sources.flatMap((s) => s.tags))],
+    clusterId,
+    position,
+    ...input.fields,
+    id: input.id,
+    introducedAt: stage,
+  };
+  const evolution: IdeaEvolution = {
+    id: input.evolutionId,
+    sourceIdeaIds: sources.map((s) => s.id),
+    resultingIdeaId: idea.id,
+    changeType,
+    source,
+    description: input.note,
+    stage,
+    timestamp: input.timestamp,
+  };
+  return applyEvolution(session, evolution, idea);
+}
+
+/** The ideas for `ids` that can still be changed, or null if any cannot. */
+function changeable(session: ThinkingSession, ids: string[]): Idea[] | null {
+  const found = [...new Set(ids)].map((id) => session.ideas.find((i) => i.id === id));
+  return found.every((i): i is Idea => i !== undefined && isActive(i, session.snapshotStage)) ? found : null;
+}
+
+export function mergeIdeas(session: ThinkingSession, sourceIds: string[], input: DerivedIdeaInput): ThinkingSession {
+  const sources = changeable(session, sourceIds);
+  return sources && sources.length > 1 ? derive(session, sources, input, 'merge', 'merge') : session;
+}
+
+export function refineIdea(
+  session: ThinkingSession,
+  sourceId: string,
+  input: DerivedIdeaInput & { source: 'human_edit' | 'ai_rewrite' | 'discussion' },
+): ThinkingSession {
+  const sources = changeable(session, [sourceId]);
+  return sources ? derive(session, sources, input, 'refine', input.source) : session;
+}
+
+/** Takes an idea out of the active set. Its record and lineage stay. */
+export function dropIdea(session: ThinkingSession, ideaId: string, input: ChangeInput): ThinkingSession {
+  if (!changeable(session, [ideaId])) return session;
+  return applyEvolution(session, {
+    id: input.evolutionId,
+    sourceIdeaIds: [ideaId],
+    resultingIdeaId: null,
+    changeType: 'drop',
+    source: 'discussion',
+    description: input.note,
+    stage: changeStage(session),
+    timestamp: input.timestamp,
+  });
+}
+
+export const setInterventionStatus = (
+  session: ThinkingSession,
+  interventionId: string,
+  status: InterventionStatus,
+): ThinkingSession => ({
+  ...session,
+  interventions: session.interventions.map((i) => (i.id === interventionId ? { ...i, status } : i)),
+});
+
+/**
+ * Marks the intervention completed, adds its prepared result if it has one, and opens
+ * `post_intervention` so later changes do not alter the `final` record.
+ */
+export function completeIntervention(session: ThinkingSession, interventionId: string): ThinkingSession {
+  const intervention = session.interventions.find((i) => i.id === interventionId);
+  if (!intervention) return session;
+  const done = setInterventionStatus(session, interventionId, 'completed');
+  const outcome = intervention.outcome;
+  const next = outcome ? applyEvolution(done, outcome.evolution, outcome.idea) : done;
+  return { ...next, snapshotStage: 'post_intervention' };
+}
+
+function guardChange(session: ThinkingSession, previewId: string, choice: 'rewrite' | 'divergent'): PreparedChange | null {
+  const preview = session.guardPreviews.find((p) => p.id === previewId);
+  if (!preview) return null;
+  const target = session.ideas.find((i) => i.id === preview.ideaId);
+  // Only an idea that is still active can be rewritten.
+  if (!target || target.retiredAt !== undefined) return null;
+  const { idea, evolution } = preview[choice];
+  const stage = session.snapshotStage;
+  return { idea: { ...idea, introducedAt: stage }, evolution: { ...evolution, stage } };
+}
+
+export function applyGuardChoice(
+  session: ThinkingSession,
+  previewId: string,
+  choice: 'rewrite' | 'divergent',
+): ThinkingSession {
+  const change = guardChange(session, previewId, choice);
+  return change ? applyEvolution(session, change.evolution, change.idea) : session;
+}
+
+/** What the analysis would look like if the choice were accepted. Nothing is changed. */
+export function previewGuardChoice(
+  session: ThinkingSession,
+  previewId: string,
+  choice: 'rewrite' | 'divergent',
+): { before: AnalysisSnapshot; after: AnalysisSnapshot } | null {
+  if (!guardChange(session, previewId, choice)) return null;
+  const next = applyGuardChoice(session, previewId, choice);
+  return { before: analyze(session, session.snapshotStage), after: analyze(next, next.snapshotStage) };
+}
+
+/** "Informed convergence": the team chooses to set a direction aside and says why. */
+export const parkDirection = (
+  session: ThinkingSession,
+  clusterId: string,
+  reason: string,
+  timestamp: string,
+): ThinkingSession => ({
+  ...session,
+  parkedDirections: [
+    ...session.parkedDirections.filter((p) => p.clusterId !== clusterId),
+    { clusterId, reason, timestamp },
+  ],
+});

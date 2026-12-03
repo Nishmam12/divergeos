@@ -86,6 +86,7 @@ Problem: "How might universities make research opportunities more accessible to 
 | Cluster sizes | 3/2/2/1 | 4/1 |
 | Normalized entropy | 0.953 | 0.722 |
 | Top-cluster concentration | 37.5% | 80% |
+| AI-default overlap | 25% | 80% |
 
 - **Retention:** 6/8 = 75% (lineage paths exist).
 - **Representation gaps:** open dataset challenges, and shadowing.
@@ -148,7 +149,7 @@ src/app/            /  /app  /app/new  /app/session/[id]  .../analysis  .../inte
    | Project | DivergeOS |
    | Task prefix | `DV` |
    | Deadline / freeze | TBD (left as `TBD`, stated once) |
-   | Protected paths | `src/types/**`, `src/data/demo/**`, `src/lib/metrics/**` |
+   | Protected paths | `src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`, `src/lib/session/**` |
    | Migrations | none in Round 1; `0001–0009` reserved for the lead in the build phase |
 4. **Scaffold Next.js**, then commit `team: workflow scaffold` and push.
 5. **Save project memory:** the Aethermind rule gate, the sharpened concept, and the corrected GPUs.

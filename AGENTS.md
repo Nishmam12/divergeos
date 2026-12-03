@@ -33,7 +33,7 @@ DivergeOS is an intelligence layer for collaborative thinking ("Think together. 
 - For a significant task, write or update an execution plan in `docs/plans/` with scope, acceptance criteria, tests, risks and rollback notes.
 
 ## Hard constraints
-- **Protected core paths:** `src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`. Only the lead changes these, or a member under a named exception with the lead's review **and** an Opus review before merge.
+- **Protected core paths:** `src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`, `src/lib/session/**`. Only the lead changes these, or a member under a named exception with the lead's review **and** an Opus review before merge.
 - Never edit an existing migration. Add a new one using a reserved number: none in Round 1; `0001`-`0009` are reserved for the lead in the build phase.
 - Treat model output and user input as untrusted. Validate them on the server, and render them as plain text in the UI.
 - Do not add infrastructure or dependencies without a shown need.
