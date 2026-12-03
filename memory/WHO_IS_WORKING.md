@@ -23,12 +23,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** If you pulled between b4abc79 and 3b7e0cc, pull again before `npm ci`
 
 ### Daniel (Member 2)
-- **Status:** ACTIVE
-- **Task ID:** DV-06 (workspace); DV-04 in review (PR #9), DV-05 in review (PR #10)
-- **Branch:** daniel/DV-06-workspace (stacked on daniel/DV-05-dashboard)
-- **Claimed areas (paths):** src/app/app/session/[id]/page.tsx, src/components/workspace/ (DV-04 and DV-05 paths still in review)
-- **Started / last update (UTC):** 2026-12-03 07:55
-- **Notes / blockers:** DV-06 is stacked on PR #10 because the independent stage is only reachable through the new-session form. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
+- **Status:** REVIEW
+- **Task ID:** DV-04 (PR #9), DV-05 (PR #10), DV-06 (PR #11, stacked on #10)
+- **Branch:** daniel/DV-04-landing, daniel/DV-05-dashboard, daniel/DV-06-workspace
+- **Claimed areas (paths):** src/app/page.tsx, src/components/{landing,dashboard,workspace}/, src/app/app/{page.tsx,new/}, src/app/app/session/[id]/page.tsx
+- **Started / last update (UTC):** 2026-12-03 07:32
+- **Notes / blockers:** Merge order #9, #10, #11; memory files will conflict between them (see PR bodies). Next for Daniel: DV-10 (deck and docs/claims.md) in a fresh session. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
 - **Status:** REVIEW
