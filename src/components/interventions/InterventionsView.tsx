@@ -1,0 +1,225 @@
+"use client";
+
+import Link from "next/link";
+import { useCurrentSession } from "@/components/shell/SessionFrame";
+import { Button, DemoDataBanner, EmptyState, OriginTag, Panel, Tag, buttonClass, clusterColor } from "@/components/ui";
+import { activeIdeas, analyze } from "@/lib/metrics";
+import { sessionHref } from "@/lib/routes";
+import { completeIntervention, setInterventionStatus, setSessionStage } from "@/lib/session";
+import type { Intervention, InterventionKind, InterventionStatus, ThinkingSession } from "@/types";
+
+const KIND_LABEL: Record<InterventionKind, string> = {
+  reverse_assumption: "Reverse an assumption",
+  constraint_inversion: "Invert a constraint",
+  cross_domain: "Borrow from another field",
+  underrepresented_direction: "Underrepresented direction",
+  opposing_perspective: "Opposing perspective",
+  extreme_constraint: "Extreme constraint",
+  alternative_user: "Alternative user",
+};
+
+const STATUS_LABEL: Record<InterventionStatus, string> = {
+  suggested: "Suggested",
+  accepted: "Accepted",
+  active: "In progress",
+  completed: "Completed",
+  dismissed: "Dismissed",
+};
+
+/** What the team has done with it so far. Interventions carry no timestamps, so only the outcome is dated. */
+function activity(session: ThinkingSession, intervention: Intervention): string[] {
+  const steps: Record<InterventionStatus, string[]> = {
+    suggested: ["Suggested from the analysis."],
+    accepted: ["Suggested from the analysis.", "Accepted by the team."],
+    active: ["Suggested from the analysis.", "Accepted by the team.", "Exploration started."],
+    completed: ["Suggested from the analysis.", "Accepted by the team.", "Completed."],
+    dismissed: ["Suggested from the analysis.", "Dismissed by the team."],
+  };
+  const lines = [...steps[intervention.status]];
+  const outcome = intervention.outcome;
+  const recorded = outcome && session.evolutions.find((e) => e.id === outcome.evolution.id);
+  if (recorded) lines.push(`${recorded.description} (${recorded.timestamp.slice(0, 16).replace("T", " ")} UTC)`);
+  return lines;
+}
+
+function Card({ session, intervention, update }: {
+  session: ThinkingSession;
+  intervention: Intervention;
+  update: (change: (s: ThinkingSession) => ThinkingSession) => void;
+}) {
+  const { id, status } = intervention;
+  const active = activeIdeas(session, session.snapshotStage);
+  const setStatus = (next: InterventionStatus) => update((s) => setInterventionStatus(s, id, next));
+  // Completing goes only through completeIntervention: it adds the result and opens post_intervention.
+  const complete = () => update((s) => completeIntervention(s, id));
+  const related = intervention.relatedIdeaIds.flatMap((ideaId) => session.ideas.filter((i) => i.id === ideaId));
+  const clusters = intervention.relatedClusterIds.flatMap((cid) => session.clusters.filter((c) => c.id === cid));
+  // A parked entry stays after its direction comes back, so show it only while the direction is empty.
+  const parked = session.parkedDirections.filter(
+    (p) => intervention.relatedClusterIds.includes(p.clusterId) && !active.some((i) => i.clusterId === p.clusterId),
+  );
+  const result = status === "completed" ? intervention.outcome?.idea : undefined;
+
+  return (
+    <Panel
+      title={intervention.title}
+      action={<Tag tone={status === "completed" ? "accent" : status === "dismissed" ? "neutral" : "coral"}>{STATUS_LABEL[status]}</Tag>}
+      className={status === "dismissed" ? "opacity-70" : undefined}
+    >
+      <p className="text-xs font-medium uppercase tracking-wide text-muted">{KIND_LABEL[intervention.kind]}</p>
+      <dl className="mt-2 space-y-2 text-sm">
+        <div>
+          <dt className="font-medium">Why it was chosen</dt>
+          <dd className="text-muted">{intervention.reason}</dd>
+        </div>
+        <div>
+          <dt className="font-medium">What to explore</dt>
+          <dd className="text-muted">{intervention.explore}</dd>
+        </div>
+        <div>
+          <dt className="font-medium">Steps</dt>
+          <dd>
+            <ol className="list-decimal space-y-0.5 pl-5 text-muted">
+              {intervention.instructions.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </dd>
+        </div>
+        {related.length > 0 && (
+          <div>
+            <dt className="font-medium">Related ideas</dt>
+            <dd>
+              <ul className="space-y-0.5">
+                {related.map((idea) => (
+                  <li key={idea.id} className="flex flex-wrap items-center gap-2">
+                    <span>{idea.title}</span>
+                    <OriginTag origin={idea.originType} />
+                    {!active.some((i) => i.id === idea.id) && <Tag>No longer active</Tag>}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {clusters.length > 0 && (
+          <div>
+            <dt className="font-medium">Related directions</dt>
+            <dd className="flex flex-wrap gap-3">
+              {clusters.map((c) => (
+                <span key={c.id} className="inline-flex items-center gap-1.5">
+                  <span aria-hidden className="size-2.5 rounded-sm" style={{ background: clusterColor(session.clusters, c.id) }} />
+                  {c.name}
+                </span>
+              ))}
+            </dd>
+          </div>
+        )}
+        {parked.map((p) => (
+          <div key={p.clusterId} className="rounded-md border border-line bg-paper px-3 py-2">
+            <dt className="font-medium">
+              {session.clusters.find((c) => c.id === p.clusterId)?.name ?? "This direction"} was set aside on purpose
+            </dt>
+            <dd className="text-muted">
+              Reason: {p.reason}{" "}
+              <Link href={sessionHref(session, "analysis")} className="underline">
+                Review it on the analysis tab
+              </Link>
+            </dd>
+          </div>
+        ))}
+        <div>
+          <dt className="font-medium">Activity</dt>
+          <dd>
+            <ul className="space-y-0.5 text-muted">
+              {activity(session, intervention).map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        {result && (
+          <div className="rounded-md border border-accent bg-accent-soft px-3 py-2">
+            <dt className="flex flex-wrap items-center gap-2 font-medium">
+              Added: {result.title} <OriginTag origin={result.originType} />
+            </dt>
+            <dd className="text-muted">{result.description}</dd>
+          </div>
+        )}
+      </dl>
+
+      <div className="no-print mt-4 flex flex-wrap gap-2">
+        {status === "suggested" && <Button variant="primary" onClick={() => setStatus("accepted")}>Accept</Button>}
+        {status === "accepted" && <Button onClick={() => setStatus("active")}>Start exploring</Button>}
+        {(status === "accepted" || status === "active") && (
+          <Button variant="primary" onClick={complete}>Complete</Button>
+        )}
+        {status !== "completed" && status !== "dismissed" && (
+          <Button variant="quiet" onClick={() => setStatus("dismissed")}>Dismiss</Button>
+        )}
+        {status === "dismissed" && <Button onClick={() => setStatus("suggested")}>Restore</Button>}
+      </div>
+    </Panel>
+  );
+}
+
+export function InterventionsView() {
+  const { session, update } = useCurrentSession();
+
+  if (session.interventions.length === 0) {
+    return (
+      <EmptyState
+        title="No interventions yet"
+        action={<Link href={sessionHref(session, "analysis")} className={buttonClass("primary")}>Open the analysis</Link>}
+      >
+        Interventions are suggested from the analysis. This prototype has them only for the demo session; the build
+        phase generates them for every session.
+      </EmptyState>
+    );
+  }
+
+  const { directions } = analyze(session, session.snapshotStage);
+  const anyCompleted = session.interventions.some((i) => i.status === "completed");
+
+  return (
+    <div className="space-y-5">
+      <DemoDataBanner isDemo={session.isDemo} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="max-w-2xl text-sm text-muted">
+          Suggestions to reopen directions the team moved away from. They are pre-written for this prototype, not
+          generated. {directions && `Starting directions represented now: ${directions.represented} of ${directions.total}.`}
+        </p>
+        <Link href={sessionHref(session, "analysis")} className={buttonClass("secondary", "no-print")}>
+          See the analysis
+        </Link>
+      </div>
+
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        {session.interventions.map((intervention) => (
+          <Card key={intervention.id} session={session} intervention={intervention} update={update} />
+        ))}
+      </div>
+
+      {anyCompleted && (
+        <Panel title="Keep going">
+          <p className="text-sm text-muted">
+            Take what the intervention reopened back to the team for another round. Changes are recorded after the
+            intervention, so the final record stays as it was.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link
+              href={sessionHref(session)}
+              onClick={() => update((s) => setSessionStage(s, "exploration"))}
+              className={buttonClass("primary")}
+            >
+              Start another exploration round
+            </Link>
+            <Link href={sessionHref(session, "report")} className={buttonClass("secondary")}>
+              Go to the report
+            </Link>
+          </div>
+        </Panel>
+      )}
+    </div>
+  );
+}
