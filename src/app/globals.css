@@ -58,3 +58,13 @@ h3 {
     background: white;
   }
 }
+
+/* Idea map: a new or rewritten idea travels from where its starting ideas were. */
+@keyframes drift-in {
+  from {
+    transform: translate(var(--drift-x), var(--drift-y));
+  }
+}
+.drift-in {
+  animation: drift-in 900ms ease-out;
+}

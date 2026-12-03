@@ -3,7 +3,7 @@ import { demoSession as demo, GUARD_PREVIEW_ID, HERO_INTERVENTION_ID } from '@/d
 import { analyze, availableStages, isActive } from '@/lib/metrics';
 import {
   addCluster, addIdea, applyEvolution, applyGuardChoice, assignCluster, completeIntervention, createSession, dropIdea,
-  mergeIdeas, parkDirection, previewGuardChoice, refineIdea, setInterventionStatus, setParticipationStatus, setSessionStage,
+  mergeIdeas, parkDirection, previewGuardChoice, unparkDirection, refineIdea, setInterventionStatus, setParticipationStatus, setSessionStage,
   snapshotForStage, updateIdea,
 } from '.';
 
@@ -152,5 +152,13 @@ describe('changes made in the app', () => {
 
   it('records who has submitted', () => {
     expect(setParticipationStatus(fresh(), 'p', 'submitted').participants[0].participationStatus).toBe('submitted');
+  });
+});
+
+describe('informed convergence', () => {
+  it('can take back a set-aside direction without touching the others', () => {
+    const parked = parkDirection(parkDirection(demo, 'c-peer', 'a', 't'), 'c-faculty', 'b', 't');
+    expect(unparkDirection(parked, 'c-peer').parkedDirections.map((p) => p.clusterId)).toEqual(['c-faculty']);
+    expect(unparkDirection(demo, 'c-peer').parkedDirections).toEqual([]);
   });
 });

@@ -8,7 +8,7 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 |---|---|---|---|---|
 | DV-01 | Types, demo fixture, metrics | DONE | Nishmam | Merged b25d0df (PR #1). Opus reviewed; F1-F7 fixed; test 34/34, typecheck, lint, build exit 0 |
 | DV-02 | Design system, store, app shell, demo banner | DONE | Nishmam | Merged 747038f (PR #2). Opus reviewed; F1-F6 fixed; test 43/43, typecheck, lint, build exit 0; browser pass at 1366 and 390 px |
-| DV-03 | Analysis dashboard | READY | Nishmam | Map with AI zone and stage switch, comparison, attribution, gaps; numbers come from `src/lib/metrics` |
+| DV-03 | Analysis dashboard | REVIEW | Nishmam | Map with AI zone, trails and stage switch, comparison, attribution, gaps, set-aside decision; test 51/51, typecheck, lint, build exit 0; browser pass at 1366 and 390 px |
 | DV-04 | Landing page | READY | Daniel | `/` has problem, workflow, features, analysis preview, use cases, demo link; 390 and 1366 px |
 | DV-05 | Dashboard and session creation | READY | Daniel | `/app`, `/app/new`; a created session appears and opens with empty states |
 | DV-06 | Session workspace | READY | Daniel | Stages, hidden submissions, add/edit/merge, search/filter, detail, lineage, status, Diversity Guard preview |

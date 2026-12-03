@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { demoSession as demo, HERO_INTERVENTION_ID } from '@/data/demo';
 import { completeIntervention, createSession } from '@/lib/session';
-import { analyze, attribution, descendantIds, normalizedEntropy, participation } from '.';
+import { analyze, attribution, descendantIds, directionChanges, normalizedEntropy, participation } from '.';
 
 const recovered = completeIntervention(demo, HERO_INTERVENTION_ID);
 const counts = (s: ReturnType<typeof analyze>) => s.clusterDistribution.map((c) => c.count);
@@ -36,6 +36,17 @@ describe('demo numbers', () => {
     expect(rows.find((r) => r.source === 'ai_rewrite')).toMatchObject({ moved: 2, dropped: 0 });
     expect(rows.find((r) => r.source === 'discussion')).toMatchObject({ moved: 0, dropped: 2 });
     expect(rows.filter((r) => r.source !== 'ai_rewrite').every((r) => r.moved === 0)).toBe(true);
+  });
+
+  it('lists each move and drop that the attribution counts', () => {
+    expect(directionChanges(demo, 'final').map((c) => [c.kind, c.ideaId, c.fromClusterId, c.toIdeaId, c.toClusterId, c.source])).toEqual([
+      ['moved', 'i-mentoring', 'c-peer', 'i-mentormatch', 'c-discovery', 'ai_rewrite'],
+      ['moved', 'i-officehours', 'c-faculty', 'i-booking', 'c-discovery', 'ai_rewrite'],
+      ['dropped', 'i-shadowing', 'c-peer', null, undefined, 'discussion'],
+      ['dropped', 'i-datasets', 'c-formats', null, undefined, 'discussion'],
+    ]);
+    expect(directionChanges(demo, 'explored')).toEqual([]);
+    expect(attribution(demo, 'explored')).toEqual([{ source: 'merge', moved: 0, dropped: 0 }]);
   });
 
   it('follows lineage over more than one step', () => {

@@ -6,8 +6,8 @@ import {
   type AnalysisSnapshot,
   type AttributionRow,
   type ClusterShare,
+  type DirectionChange,
   type DirectionCoverage,
-  type EvolutionSource,
   type Evenness,
   type Idea,
   type Retention,
@@ -146,25 +146,34 @@ export function analyze(session: ThinkingSession, stage: SnapshotStage): Analysi
   };
 }
 
-/** Counts cluster changes and drops by the source that caused them, up to `stage`. */
+const evolutionsUpTo = (session: ThinkingSession, stage: SnapshotStage) =>
+  session.evolutions.filter((e) => stageIndex(e.stage) <= stageIndex(stage));
+
+/** Every drop, and every change that moved an idea into another cluster, up to `stage`. */
+export function directionChanges(session: ThinkingSession, stage: SnapshotStage): DirectionChange[] {
+  const clusterOf = new Map(session.ideas.map((idea) => [idea.id, idea.clusterId]));
+  return evolutionsUpTo(session, stage).flatMap((evolution) =>
+    evolution.sourceIdeaIds.flatMap((ideaId): DirectionChange[] => {
+      const base = { evolutionId: evolution.id, source: evolution.source, ideaId, fromClusterId: clusterOf.get(ideaId) };
+      if (evolution.changeType === 'drop') return [{ ...base, kind: 'dropped', toIdeaId: null }];
+      const toIdeaId = evolution.resultingIdeaId;
+      if (toIdeaId === null) return [];
+      const toClusterId = clusterOf.get(toIdeaId);
+      const moved = base.fromClusterId !== undefined && toClusterId !== undefined && base.fromClusterId !== toClusterId;
+      return moved ? [{ ...base, kind: 'moved', toIdeaId, toClusterId }] : [];
+    }),
+  );
+}
+
+/** One row per source that changed anything up to `stage`, including rows with zero moves and drops. */
 export function attribution(session: ThinkingSession, stage: SnapshotStage): AttributionRow[] {
-  const byId = new Map(session.ideas.map((idea) => [idea.id, idea]));
-  const rows = new Map<EvolutionSource, AttributionRow>();
-  for (const evolution of session.evolutions) {
-    if (stageIndex(evolution.stage) > stageIndex(stage)) continue;
-    const row = rows.get(evolution.source) ?? { source: evolution.source, moved: 0, dropped: 0 };
-    if (evolution.changeType === 'drop') {
-      row.dropped += evolution.sourceIdeaIds.length;
-    } else if (evolution.resultingIdeaId !== null) {
-      const target = byId.get(evolution.resultingIdeaId)?.clusterId;
-      row.moved += evolution.sourceIdeaIds.filter((id) => {
-        const from = byId.get(id)?.clusterId;
-        return from !== undefined && target !== undefined && from !== target;
-      }).length;
-    }
-    rows.set(evolution.source, row);
-  }
-  return [...rows.values()];
+  const changes = directionChanges(session, stage);
+  const sources = new Set(evolutionsUpTo(session, stage).map((e) => e.source));
+  return [...sources].map((source) => ({
+    source,
+    moved: changes.filter((c) => c.source === source && c.kind === 'moved').length,
+    dropped: changes.filter((c) => c.source === source && c.kind === 'dropped').length,
+  }));
 }
 
 /** Original ideas per participant. For balance only: never rank or score people with it. */

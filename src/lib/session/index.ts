@@ -293,6 +293,11 @@ export const parkDirection = (
   ],
 });
 
+export const unparkDirection = (session: ThinkingSession, clusterId: string): ThinkingSession => ({
+  ...session,
+  parkedDirections: session.parkedDirections.filter((p) => p.clusterId !== clusterId),
+});
+
 /** While ideas are collected independently, a participant sees only their own. */
 export const visibleIdeas = (session: ThinkingSession, viewerId: string): Idea[] =>
   session.currentStage === 'independent'

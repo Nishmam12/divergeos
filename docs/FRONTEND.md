@@ -39,3 +39,8 @@ Always use `sessionHref(session, view)` from `@/lib/routes`. Sessions created in
 - Name a cluster in text wherever its color is used.
 - Analysis-type views carry `DemoDataBanner`.
 - Render user text as plain text; never `dangerouslySetInnerHTML`.
+
+## Pieces from the analysis screen
+- `<IdeaMap session={demoSession} stage="final" />` from `@/components/analysis/IdeaMap` draws the idea map. It needs no store, so the landing page can use it. Pass `onSelect` to make points selectable.
+- `DemoDataBanner` takes `isDemo={session.isDemo}`; `SNAPSHOT_LABEL` and `ORIGIN_LABEL` give the display names.
+- "Set aside on purpose" lives on the analysis tab and writes `session.parkedDirections`. A parked entry stays after its direction comes back, so show it only for directions with no current ideas.
