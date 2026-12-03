@@ -14,16 +14,19 @@ function emptyText(column: DeskColumn): string {
   return `Nothing here now. This direction started with ${column.startedWith}.`;
 }
 
-export function Desk({ session, columns, renderCard }: {
+export function Desk({ session, columns, aimedColumn, renderCard }: {
   session: ThinkingSession;
   columns: DeskColumn[];
+  /** The column a held card would move to. `null` is "Not grouped"; absent means none. */
+  aimedColumn?: string | null;
   renderCard: (idea: Idea) => ReactNode;
 }) {
   return (
     <div className={surface}>
-      <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Columns stretch, so the green space under a short one still takes a drop. */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {columns.map((column) => (
-          <div key={column.clusterId ?? "loose"} role="group" aria-label={`${column.name} column`} data-column={column.clusterId ?? ""} className="min-w-0">
+          <div key={column.clusterId ?? "loose"} role="group" aria-label={`${column.name} column`} data-column={column.clusterId ?? ""} className={`min-w-0 rounded-md ${aimedColumn === (column.clusterId ?? null) ? "outline-4 outline-offset-2 outline-white outline-dashed" : ""}`}>
             {/* Cluster colours only ever sit against white: they vanish into the desk. */}
             <h3
               className="mb-2 rounded-sm border-t-[6px] bg-surface px-2 py-1.5 text-sm text-ink"

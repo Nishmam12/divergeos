@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ButtonHTMLAttributes } from "react";
+import { useId, type ButtonHTMLAttributes, type CSSProperties, type PointerEvent } from "react";
 import { OriginTag, Tag, clusterColor } from "@/components/ui";
 import type { Idea, IdeaStatus, ThinkingSession } from "@/types";
 import { STATUS_LABEL } from "./labels";
@@ -19,7 +19,7 @@ function Action(props: ButtonHTMLAttributes<HTMLButtonElement>) {
   );
 }
 
-export function IdeaCard({ idea, session, authorName, canEdit, shared, selected, moving, onMoving, onSelect, onDetails, onEdit, onTheme, onMark, onKeep, onSetAside, onGuard }: {
+export function IdeaCard({ idea, session, authorName, canEdit, shared, selected, moving, onMoving, carried, aimedAt, onGrab, onSelect, onDetails, onEdit, onTheme, onMark, onKeep, onSetAside, onGuard }: {
   idea: Idea;
   session: ThinkingSession;
   authorName?: string;
@@ -30,6 +30,12 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
   /** Whether "Move or mark" is open. Held above, so it survives the card changing column. */
   moving: boolean;
   onMoving: (open: boolean) => void;
+  /** Set while this card is being dragged: how far it has come. */
+  carried?: { dx: number; dy: number };
+  /** A held card is over this one. */
+  aimedAt?: boolean;
+  /** Starts a drag from the strip. Absent where dragging is not offered. */
+  onGrab?: (event: PointerEvent<HTMLElement>) => void;
   onSelect: (selected: boolean) => void;
   onDetails: () => void;
   onEdit: () => void;
@@ -47,10 +53,21 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
   const marked = MARKABLE.includes(idea.status) ? idea.status : "";
 
   return (
-    <li data-card={idea.id} className="on-card min-w-0 overflow-hidden rounded-md border-2 border-ink bg-surface text-ink">
-      {/* No text on the strip: white fails contrast on two of the cluster colours. */}
-      <div aria-hidden data-grip className="flex h-6 items-center justify-center" style={{ background: clusterColor(session.clusters, idea.clusterId) }}>
-        <span className="h-1 w-8 bg-surface" />
+    <li
+      data-card={idea.id}
+      className={`on-card min-w-0 overflow-hidden rounded-md border-2 border-ink bg-surface text-ink ${carried ? "held-card" : ""} ${aimedAt ? "outline-4 outline-offset-2 outline-white outline-dashed" : ""}`}
+      style={carried ? ({ "--held-x": `${carried.dx}px`, "--held-y": `${carried.dy}px` } as CSSProperties) : undefined}
+    >
+      {/* No text on the strip: white fails contrast on two of the cluster colours.
+          Only the strip stops touch scrolling, so a swipe on the card still scrolls the page. */}
+      <div
+        aria-hidden
+        data-grip
+        onPointerDown={onGrab}
+        className={`flex items-center justify-center ${onGrab ? "h-7 cursor-grab touch-none select-none" : "h-2"}`}
+        style={{ background: clusterColor(session.clusters, idea.clusterId) }}
+      >
+        {onGrab && <span className="h-1 w-8 bg-surface" />}
       </div>
       <div className="p-3">
         <div className="flex items-start gap-2">

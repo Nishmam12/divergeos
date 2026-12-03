@@ -13,7 +13,7 @@ export function Tray({ session, ideas, onBringBack }: {
     session.evolutions.findLast((e) => e.changeType === "drop" && e.sourceIdeaIds.includes(idea.id))?.description;
 
   return (
-    <section aria-label="Set aside" data-tray className="on-desk mt-2 rounded-md bg-tray p-3 text-desk-ink sm:p-4 print:bg-white print:text-ink">
+    <section aria-label="Set aside" data-drop="tray" className="on-desk mt-2 rounded-md bg-tray p-3 text-desk-ink sm:p-4 print:bg-white print:text-ink">
       <h2 className="text-base">Set aside ({ideas.length})</h2>
       <p className="mt-0.5 text-sm">
         {ideas.length === 0 ? "Nothing has been set aside." : "Out of the active ideas, still in the history. Not rejected."}

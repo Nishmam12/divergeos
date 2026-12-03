@@ -1,3 +1,4 @@
+import type { Locator, Page } from '@playwright/test';
 import { DEMO, expect, test } from './fixtures';
 
 const PLATFORM = 'Interdisciplinary research collaboration platform';
@@ -69,4 +70,76 @@ test('moving a card by its theme keeps the keyboard where it was', async ({ page
   await expect(theme).toBeVisible();
   await expect(theme).toBeFocused();
   await expect(page.getByRole('button', { name: `Move or mark ${PLATFORM}` })).toHaveAttribute('aria-expanded', 'true');
+});
+
+test.describe('dragging a card by its strip', () => {
+  // Dragging is an extra for a pointer; phones are checked by touch emulation instead.
+  test.beforeEach(({}, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop-1366', 'mouse dragging is a desktop check');
+  });
+
+  const card = (page: Page, title: string) =>
+    page.locator('[data-card]').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+  const column = (page: Page, name: string) => page.getByRole('group', { name: `${name} column` });
+
+  /** Picks a card up and carries it to `to`, without letting go. */
+  async function carry(page: Page, title: string, to: () => Locator) {
+    const grip = card(page, title).locator('[data-grip]');
+    await grip.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().top - 150));
+    const from = (await grip.boundingBox())!;
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(from.x + from.width / 2 + 20, from.y + from.height / 2 + 20, { steps: 4 });
+    const box = (await to().boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + Math.min(box.height / 2, 40), { steps: 10 });
+  }
+  const bar = (page: Page) => page.getByText('Drop here to set aside');
+
+  test('onto a column, even below its last card, moves it there', async ({ page }) => {
+    await carry(page, MICRO, () => column(page, 'Faculty access'));
+    const box = (await column(page, 'Faculty access').boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + 200, { steps: 5 });
+    await page.mouse.up();
+    await expect(column(page, 'Faculty access')).toContainText(MICRO);
+    await expect(bar(page)).toBeHidden();
+  });
+
+  test('onto another card opens the merge form for those two', async ({ page }) => {
+    await carry(page, MICRO, () => card(page, PLATFORM));
+    await page.mouse.up();
+    const dialog = page.getByRole('dialog', { name: 'Merge ideas' });
+    await expect(dialog).toContainText('Merging 2 ideas');
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(2);
+    await expect(page.getByRole('checkbox', { name: `Select ${MICRO} to merge` })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: `Select ${PLATFORM} to merge` })).toBeChecked();
+  });
+
+  test('onto the bar asks before setting it aside', async ({ page }) => {
+    await carry(page, MICRO, () => bar(page));
+    // Docked: it reaches the bottom edge of the screen.
+    const docked = (await page.locator('[data-drop-bar]').boundingBox())!;
+    expect(docked.y + docked.height).toBe(page.viewportSize()!.height);
+    await page.mouse.up();
+    await page.getByRole('dialog').getByRole('button', { name: 'Set aside', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Set aside' })).toContainText(MICRO);
+  });
+
+  test('a kept idea is refused, and says why', async ({ page }) => {
+    await page.getByRole('button', { name: `Keep ${PLATFORM}`, exact: true }).click();
+    await carry(page, PLATFORM, () => bar(page));
+    await expect(page.getByText('Stop keeping this idea first.')).toBeVisible();
+    await page.mouse.up();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(page.getByText('Stop keeping this idea first.', { exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Ideas' })).toContainText(PLATFORM);
+  });
+
+  test('Escape puts it back', async ({ page }) => {
+    await carry(page, MICRO, () => column(page, 'Faculty access'));
+    await page.keyboard.press('Escape');
+    await expect(bar(page)).toBeHidden();
+    await page.mouse.up();
+    await expect(column(page, 'New project formats')).toContainText(MICRO);
+  });
 });

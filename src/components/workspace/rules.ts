@@ -72,12 +72,13 @@ export function editIdea(session: ThinkingSession, idea: Idea, fields: IdeaField
 }
 
 export const REASON_LIMIT = 200;
+export const KEPT_REASON = "Stop keeping this idea first.";
 
 export type SetAsideResult = { kind: "refused"; reason: string } | { kind: "changed"; session: ThinkingSession };
 
 /** Takes an idea out of the active set on purpose. Its record and lineage stay. */
 export function setAside(session: ThinkingSession, idea: Idea, reason: string, ids: Pick<ChangeIds, "evolutionId" | "timestamp">): SetAsideResult {
-  if (idea.preserved) return { kind: "refused", reason: "Stop keeping this idea first." };
+  if (idea.preserved) return { kind: "refused", reason: KEPT_REASON };
   const why = reason.trim().slice(0, REASON_LIMIT);
   const next = dropIdea(session, idea.id, {
     evolutionId: ids.evolutionId,
