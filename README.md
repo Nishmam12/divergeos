@@ -12,14 +12,14 @@ This is the **Round 1 static prototype**. It has no backend, database, accounts 
 
 | Screen | Route | Status |
 |---|---|---|
+| Landing | `/` | Working |
+| Sessions and new session | `/app/`, `/app/new/` | Working; sessions are saved in this browser |
+| Session workspace | `/app/session/demo-research-access/` | Working; keeping, setting aside and deleting ideas are not in the interface yet |
 | Analysis | `/app/session/demo-research-access/analysis/` | Working |
-| Landing | `/` | Headline and a link to the demo; full page in progress |
-| Sessions and new session | `/app/`, `/app/new/` | In progress |
-| Session workspace | `/app/session/demo-research-access/` | In progress |
-| Interventions | `/app/session/demo-research-access/interventions/` | In progress |
-| Final report | `/app/session/demo-research-access/report/` | In progress |
+| Interventions | `/app/session/demo-research-access/interventions/` | Working on the demo session |
+| Final report | `/app/session/demo-research-access/report/` | Working; print or save as PDF |
 
-Sessions created in the browser will use `/app/session/local/` with `?id=` in the address. There is no screen for creating one yet.
+Sessions created in the browser use `/app/session/local/` with `?id=` in the address. They have no map, AI default zone or interventions; those are part of the demo only.
 
 ## Try the demo
 
@@ -31,6 +31,8 @@ On the analysis screen, press **Step through stages**:
 - Rings mark ideas that are no longer represented.
 - "What changed" lists every move and drop with its source.
 - "Set aside on purpose" records why the team let a direction go, because narrowing can be the right call.
+
+Then open **Interventions**, accept "Revisit research shadowing" and complete it. The analysis shows that direction again (3 of 4), and the **Report** adds an "After intervention" column. In the workspace, "Preview an AI rewrite" shows what a rewrite would do before it is accepted.
 
 | Indicator | Independent | Final |
 |---|---|---|
@@ -77,6 +79,8 @@ Checks:
 npm run typecheck
 npm run lint
 npm test
+npm run rule-gate   # no server code, external calls or AI/database packages
+npm run test:e2e    # first time: npx playwright install chromium
 ```
 
 ## Limits to know about

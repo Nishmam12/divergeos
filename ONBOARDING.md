@@ -39,7 +39,7 @@ Round 1 needs no `.env`, keys or database.
 ## 3. What is already built
 | Area | Where | Notes |
 |---|---|---|
-| Next.js app, static export | `src/app/` | Landing, sessions, workspace, interventions and report are still placeholders |
+| Next.js app, static export | `src/app/` | Every Round 1 screen is built |
 | Team workflow and plan | `memory/`, `docs/` | |
 | Contract: types, demo data, metrics, state changes | `src/types`, `src/data/demo`, `src/lib` | Lead-owned |
 | Shell: store, UI pieces, routes | `src/store`, `src/components/{ui,shell}` | Read `docs/FRONTEND.md` |

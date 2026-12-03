@@ -13,6 +13,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "rule-gate": "node scripts/rule-gate.mjs && node --test scripts/rule-gate.test.mjs",
     "postbuild": "node scripts/fix-export.mjs"
   },
   "dependencies": {

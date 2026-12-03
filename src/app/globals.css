@@ -51,6 +51,11 @@ h3 {
 }
 
 @media print {
+  /* Legend dots and tags carry meaning through colour; browsers drop backgrounds by default. */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .drift-in {
     animation: none !important;
   }
