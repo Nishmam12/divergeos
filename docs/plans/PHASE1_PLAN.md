@@ -34,6 +34,14 @@ Lost originals: dataset challenges, shadowing. Mentoring and office hours moved 
 ## 4. Contract freeze
 The shape is `src/types`, the fixture, the metric function signatures, `src/components/ui` and the store as merged by DV-01 and DV-02, targeted for **2026-12-04 18:00 UTC**. Members start building after that merge. Later fields start optional.
 
+The contract must include everything members cannot add themselves:
+- **Store actions (Daniel):** create session; add, edit and merge ideas; set idea status; advance stage.
+- **Store actions (Afnan):** accept, start, complete and dismiss interventions; completing the hero intervention adds the shadowing idea with its parent lineage; park a direction with a reason.
+- **Fixture entries:** Diversity Guard preview data, evolution events for the report timeline, interventions, AI zone samples.
+- **Live metrics:** selectors run `src/lib/metrics` over the current store state, so post-intervention numbers are computed, not stored.
+- **Test scope (DV-01):** `vitest.config.ts` with `include: ['src/**/*.test.ts']` and the `@` alias. Playwright specs live in `tests/e2e/`.
+- **Rendering (DV-02):** decide before writing route stubs. Either fully static (`output: 'export'`, `generateStaticParams` for the demo id, client-side lookup for locally created sessions; every route builds as ○), or keep a dynamic session route and drop the "zero server code" wording.
+
 ## 5. Who does what
 **Nishmam (lead).** DV-01, 02, 03, 12. Owns the protected paths, `src/components/ui`, `src/components/analysis`, `src/store`, `src/app/layout.tsx`, `src/app/globals.css`, `src/app/app/session/[id]/analysis`, `package.json` and the lockfile.
 
