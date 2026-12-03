@@ -23,11 +23,11 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** If you pulled between b4abc79 and 3b7e0cc, pull again before `npm ci`
 
 ### Daniel (Member 2)
-- **Status:** ACTIVE
-- **Task ID:** DV-04 (landing); DV-05 and DV-06 follow
+- **Status:** REVIEW
+- **Task ID:** DV-04 (PR #9); DV-05 and DV-06 next
 - **Branch:** daniel/DV-04-landing
 - **Claimed areas (paths):** src/app/page.tsx, src/components/landing/
-- **Started / last update (UTC):** 2026-12-03 07:20
+- **Started / last update (UTC):** 2026-12-03 07:35
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
