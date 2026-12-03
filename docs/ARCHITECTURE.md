@@ -29,7 +29,7 @@ src/components, src/app     screens
 
 ### How history is kept
 
-An idea is never overwritten. A change retires the old idea and adds a record naming its source ideas, the resulting idea, the kind of change (refine, merge, drop, revive) and where it came from (human edit, AI rewrite, merge, discussion, intervention). Lineage, retention, attribution and "what disappeared" are all read from those records.
+Refining, merging, dropping and reviving never overwrite an idea. The old idea is retired and a record is added naming its source ideas, the resulting idea (none for a drop), the kind of change and where it came from (human edit, AI rewrite, merge, discussion, intervention). Lineage, retention, attribution and "what disappeared" are all read from those records. Editing an idea's text, status or group is different: it updates the idea in place, and a change of group applies at every stage.
 
 ### What the numbers mean
 
