@@ -24,11 +24,11 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 
 ### Daniel (Member 2)
 - **Status:** ACTIVE
-- **Task ID:** DV-05 (dashboard, creation); DV-04 in review (PR #9); DV-06 next
-- **Branch:** daniel/DV-05-dashboard
-- **Claimed areas (paths):** src/app/app/page.tsx, src/app/app/new/, src/components/dashboard/ (DV-04 paths still in review)
-- **Started / last update (UTC):** 2026-12-03 07:38
-- **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
+- **Task ID:** DV-06 (workspace); DV-04 in review (PR #9), DV-05 in review (PR #10)
+- **Branch:** daniel/DV-06-workspace (stacked on daniel/DV-05-dashboard)
+- **Claimed areas (paths):** src/app/app/session/[id]/page.tsx, src/components/workspace/ (DV-04 and DV-05 paths still in review)
+- **Started / last update (UTC):** 2026-12-03 07:55
+- **Notes / blockers:** DV-06 is stacked on PR #10 because the independent stage is only reachable through the new-session form. Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
 - **Status:** REVIEW
