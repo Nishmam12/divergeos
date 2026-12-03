@@ -116,7 +116,7 @@ function Card({ session, intervention, update }: {
           </div>
         )}
         {parked.map((p) => (
-          <div key={p.clusterId} className="rounded-md border border-line bg-paper px-3 py-2">
+          <div key={p.clusterId} className="rounded-md border border-line bg-wash px-3 py-2">
             <dt className="font-medium">
               {session.clusters.find((c) => c.id === p.clusterId)?.name ?? "This direction"} was set aside on purpose
             </dt>

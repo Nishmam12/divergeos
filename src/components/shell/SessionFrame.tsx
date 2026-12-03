@@ -70,9 +70,9 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
       }}
     >
       <header className="mb-5">
-        <h1 className="text-2xl font-semibold sm:text-3xl">{session.title}</h1>
+        <h1 className="text-[1.625rem] sm:text-[2.5rem] sm:leading-tight">{session.title}</h1>
         <p className="mt-1 max-w-3xl text-muted">{session.problemStatement}</p>
-        <nav aria-label="Session" className="no-print mt-4 flex flex-wrap gap-x-5 border-b border-line">
+        <nav aria-label="Session" className="no-print mt-4 flex flex-wrap gap-x-5 border-b-2 border-line">
           {VIEWS.map(({ view, label }) => {
             const current = view === activeView;
             return (
@@ -80,7 +80,7 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
                 key={label}
                 href={sessionHref(session, view)}
                 aria-current={current ? "page" : undefined}
-                className={`-mb-px border-b-2 py-2 text-sm font-medium ${current ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}
+                className={`-mb-0.5 border-b-4 py-2 text-sm font-semibold ${current ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
               >
                 {label}
               </Link>

@@ -28,7 +28,7 @@ function Dialog({ open, onClose, title, children, className }: {
       onClose={onClose}
       // The content fills the dialog, so only a backdrop click targets the dialog itself.
       onClick={(event) => event.target === ref.current && ref.current.close()}
-      className={`bg-surface p-0 text-ink backdrop:bg-ink/40 ${className}`}
+      className={`border-2 border-ink bg-surface p-0 text-ink backdrop:bg-ink/50 ${className}`}
     >
       {open && (
         <div className="min-h-full p-5">
@@ -50,5 +50,5 @@ export const Modal = (props: Props) => (
 );
 
 export const Drawer = (props: Props) => (
-  <Dialog {...props} className="my-0 mr-0 ml-auto h-dvh max-h-none w-[min(28rem,100vw)] border-l border-line" />
+  <Dialog {...props} className="my-0 mr-0 ml-auto h-dvh max-h-none w-[min(28rem,100vw)] border-y-0 border-r-0" />
 );

@@ -27,13 +27,13 @@ export function AnalysisPreview() {
             <dl className="mt-5 grid gap-3 sm:grid-cols-2">
               <div className="rounded-lg border border-line p-3">
                 <dt className="text-sm text-muted">Starting directions represented, independent stage</dt>
-                <dd className="mt-1 font-serif text-2xl font-semibold">
+                <dd className="mt-1 text-2xl font-extrabold">
                   {start.directions.represented} of {start.directions.total}
                 </dd>
               </div>
               <div className="rounded-lg border border-line p-3">
                 <dt className="text-sm text-muted">Starting directions represented, final stage</dt>
-                <dd className="mt-1 font-serif text-2xl font-semibold">
+                <dd className="mt-1 text-2xl font-extrabold">
                   {end.directions.represented} of {end.directions.total}
                 </dd>
               </div>
