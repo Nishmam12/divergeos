@@ -102,7 +102,7 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
               aria-label={`Keep ${idea.title}`}
               onClick={onKeep}
             >
-              {idea.preserved ? "Kept" : "Keep"}
+              Keep
             </Button>
             <Button
               variant="quiet"
