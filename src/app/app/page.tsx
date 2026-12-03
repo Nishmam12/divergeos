@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SampleAnalytics } from "@/components/dashboard/SampleAnalytics";
 import { SessionList } from "@/components/dashboard/SessionList";
+import { TeamActivity } from "@/components/dashboard/TeamActivity";
 import { buttonClass } from "@/components/ui";
 import { demoSession } from "@/data/demo";
 import { sessionHref } from "@/lib/routes";
@@ -22,6 +23,7 @@ export default function Page() {
         </div>
       </div>
       <SessionList />
+      <TeamActivity />
       <SampleAnalytics />
     </div>
   );
