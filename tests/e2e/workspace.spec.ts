@@ -143,3 +143,12 @@ test.describe('dragging a card by its strip', () => {
     await expect(column(page, 'New project formats')).toContainText(MICRO);
   });
 });
+
+test('setting aside and bringing back keep the keyboard next to the idea', async ({ page }) => {
+  await page.getByRole('button', { name: `Set aside ${MICRO}`, exact: true }).press('Enter');
+  await page.getByRole('dialog').getByRole('button', { name: 'Set aside', exact: true }).press('Enter');
+  const back = page.getByRole('button', { name: `Bring back ${MICRO}` });
+  await expect(back).toBeFocused();
+  await back.press('Enter');
+  await expect(page.getByRole('button', { name: `Details of ${MICRO}` })).toBeFocused();
+});
