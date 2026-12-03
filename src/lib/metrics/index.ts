@@ -1,0 +1,171 @@
+// Deterministic arithmetic over hand-labelled clusters and hand-placed map points.
+// No embeddings, no AI. These describe distribution, not creativity or quality.
+
+import {
+  SNAPSHOT_STAGES,
+  type AnalysisSnapshot,
+  type AttributionRow,
+  type ClusterShare,
+  type DirectionCoverage,
+  type EvolutionSource,
+  type Evenness,
+  type Idea,
+  type Retention,
+  type SnapshotStage,
+  type ThinkingSession,
+} from '@/types';
+
+export const stageIndex = (stage: SnapshotStage): number => SNAPSHOT_STAGES.indexOf(stage);
+
+export function isActive(idea: Idea, stage: SnapshotStage): boolean {
+  const at = stageIndex(stage);
+  return stageIndex(idea.introducedAt) <= at && (idea.retiredAt === undefined || stageIndex(idea.retiredAt) > at);
+}
+
+export const activeIdeas = (session: ThinkingSession, stage: SnapshotStage): Idea[] =>
+  session.ideas.filter((idea) => isActive(idea, stage));
+
+/** Stages worth showing: up to the latest one the session has reached. */
+export const availableStages = (session: ThinkingSession): SnapshotStage[] =>
+  SNAPSHOT_STAGES.slice(0, stageIndex(session.snapshotStage) + 1);
+
+export const originalIdeas = (session: ThinkingSession): Idea[] =>
+  session.ideas.filter((idea) => idea.introducedAt === 'baseline');
+
+export const parentIds = (session: ThinkingSession, ideaId: string): string[] =>
+  session.evolutions.filter((e) => e.resultingIdeaId === ideaId).flatMap((e) => e.sourceIdeaIds);
+
+export const ideaHistory = (session: ThinkingSession, ideaId: string) =>
+  session.evolutions.filter((e) => e.resultingIdeaId === ideaId || e.sourceIdeaIds.includes(ideaId));
+
+/** Every idea descended from `ideaId`, following lineage over any number of steps. */
+export function descendantIds(session: ThinkingSession, ideaId: string): string[] {
+  const seen = new Set<string>([ideaId]);
+  const queue = [ideaId];
+  while (queue.length > 0) {
+    const current = queue.shift()!;
+    for (const evolution of session.evolutions) {
+      const next = evolution.resultingIdeaId;
+      if (next !== null && !seen.has(next) && evolution.sourceIdeaIds.includes(current)) {
+        seen.add(next);
+        queue.push(next);
+      }
+    }
+  }
+  seen.delete(ideaId);
+  return [...seen];
+}
+
+export function clusterDistribution(session: ThinkingSession, stage: SnapshotStage): ClusterShare[] {
+  const active = activeIdeas(session, stage);
+  const counts = session.clusters.map((cluster) => ({
+    clusterId: cluster.id,
+    count: active.filter((idea) => idea.clusterId === cluster.id).length,
+  }));
+  const total = counts.reduce((sum, c) => sum + c.count, 0);
+  return counts.map((c) => ({ ...c, share: total === 0 ? 0 : c.count / total }));
+}
+
+/** H / log(k) over the k non-empty clusters. */
+export function normalizedEntropy(counts: number[]): Evenness {
+  const filled = counts.filter((n) => n > 0);
+  if (filled.length === 0) return { kind: 'none' };
+  if (filled.length === 1) return { kind: 'single' };
+  const total = filled.reduce((sum, n) => sum + n, 0);
+  const entropy = filled.reduce((sum, n) => sum - (n / total) * Math.log(n / total), 0);
+  return { kind: 'value', value: entropy / Math.log(filled.length) };
+}
+
+/** Of the clusters the original ideas occupied, how many still hold an active idea. */
+export function directionCoverage(session: ThinkingSession, stage: SnapshotStage): DirectionCoverage | null {
+  const baseline = new Set(originalIdeas(session).flatMap((idea) => (idea.clusterId ? [idea.clusterId] : [])));
+  if (baseline.size === 0) return null;
+  const active = new Set(activeIdeas(session, stage).map((idea) => idea.clusterId));
+  return { represented: [...baseline].filter((id) => active.has(id)).length, total: baseline.size };
+}
+
+export function topClusterShare(distribution: ClusterShare[]): number | null {
+  const top = Math.max(0, ...distribution.map((c) => c.share));
+  return top === 0 ? null : top;
+}
+
+/** The idea itself and its descendants that are active at `stage`. */
+function survivors(session: ThinkingSession, idea: Idea, stage: SnapshotStage): Idea[] {
+  const lineage = new Set([idea.id, ...descendantIds(session, idea.id)]);
+  return activeIdeas(session, stage).filter((candidate) => lineage.has(candidate.id));
+}
+
+export function retention(session: ThinkingSession, stage: SnapshotStage): Retention | null {
+  const originals = originalIdeas(session);
+  if (originals.length === 0) return null;
+  const retained = originals.filter((idea) => survivors(session, idea, stage).length > 0).length;
+  return { retained, total: originals.length, rate: retained / originals.length };
+}
+
+export const gapIdeaIds = (session: ThinkingSession, stage: SnapshotStage): string[] =>
+  originalIdeas(session)
+    .filter((idea) => survivors(session, idea, stage).length === 0)
+    .map((idea) => idea.id);
+
+export const absorbedIdeaIds = (session: ThinkingSession, stage: SnapshotStage): string[] =>
+  originalIdeas(session)
+    .filter((idea) => {
+      const alive = survivors(session, idea, stage);
+      return idea.clusterId !== undefined && alive.length > 0 && alive.every((s) => s.clusterId !== idea.clusterId);
+    })
+    .map((idea) => idea.id);
+
+/** Share of active, placed ideas that sit inside the illustrative AI Default Zone. */
+export function aiOverlap(session: ThinkingSession, stage: SnapshotStage): number | null {
+  const zone = session.aiZone;
+  if (!zone) return null;
+  const placed = activeIdeas(session, stage).flatMap((idea) => (idea.position ? [idea.position] : []));
+  if (placed.length === 0) return null;
+  const inside = placed.filter((p) => Math.hypot(p.x - zone.center.x, p.y - zone.center.y) <= zone.radius);
+  return inside.length / placed.length;
+}
+
+export function analyze(session: ThinkingSession, stage: SnapshotStage): AnalysisSnapshot {
+  const distribution = clusterDistribution(session, stage);
+  return {
+    stage,
+    activeCount: activeIdeas(session, stage).length,
+    clusterDistribution: distribution,
+    evenness: normalizedEntropy(distribution.map((c) => c.count)),
+    directions: directionCoverage(session, stage),
+    topClusterShare: topClusterShare(distribution),
+    retention: retention(session, stage),
+    gapIdeaIds: gapIdeaIds(session, stage),
+    absorbedIdeaIds: absorbedIdeaIds(session, stage),
+    aiOverlap: aiOverlap(session, stage),
+    illustrativeSpread: session.illustrativeSpread?.[stage] ?? null,
+  };
+}
+
+/** Counts cluster changes and drops by the source that caused them, up to `stage`. */
+export function attribution(session: ThinkingSession, stage: SnapshotStage): AttributionRow[] {
+  const byId = new Map(session.ideas.map((idea) => [idea.id, idea]));
+  const rows = new Map<EvolutionSource, AttributionRow>();
+  for (const evolution of session.evolutions) {
+    if (stageIndex(evolution.stage) > stageIndex(stage)) continue;
+    const row = rows.get(evolution.source) ?? { source: evolution.source, moved: 0, dropped: 0 };
+    if (evolution.changeType === 'drop') {
+      row.dropped += evolution.sourceIdeaIds.length;
+    } else if (evolution.resultingIdeaId !== null) {
+      const target = byId.get(evolution.resultingIdeaId)?.clusterId;
+      row.moved += evolution.sourceIdeaIds.filter((id) => {
+        const from = byId.get(id)?.clusterId;
+        return from !== undefined && target !== undefined && from !== target;
+      }).length;
+    }
+    rows.set(evolution.source, row);
+  }
+  return [...rows.values()];
+}
+
+/** Original ideas per participant. For balance only: never rank or score people with it. */
+export const participation = (session: ThinkingSession): { participantId: string; count: number }[] =>
+  session.participants.map((p) => ({
+    participantId: p.id,
+    count: originalIdeas(session).filter((idea) => idea.originParticipantId === p.id).length,
+  }));

@@ -30,7 +30,7 @@ Round 1 needs no `.env`, keys or database.
 4. When your acceptance criteria are met, open a PR **with the check output pasted in**. The lead reviews and merges.
 5. When you stop, set your status to IDLE, PAUSED, REVIEW or DONE and push it (`release: <name> <task-id>`).
 
-**Hands off without lead review:** `src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`. Never edit an existing migration; reserved numbers: none in Round 1; `0001`-`0009` are reserved for the lead in the build phase.
+**Hands off without lead review:** `src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`, `src/lib/session/**`. Never edit an existing migration; reserved numbers: none in Round 1; `0001`-`0009` are reserved for the lead in the build phase.
 
 **Briefs from the lead** arrive as `docs/handover/<YOURNAME>_<TOPIC>.md`. Pull, then paste the part below the line into a fresh Claude Code session in the repo root.
 

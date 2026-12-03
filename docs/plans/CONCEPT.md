@@ -148,7 +148,7 @@ src/app/            /  /app  /app/new  /app/session/[id]  .../analysis  .../inte
    | Project | DivergeOS |
    | Task prefix | `DV` |
    | Deadline / freeze | TBD (left as `TBD`, stated once) |
-   | Protected paths | `src/types/**`, `src/data/demo/**`, `src/lib/metrics/**` |
+   | Protected paths | `src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`, `src/lib/session/**` |
    | Migrations | none in Round 1; `0001–0009` reserved for the lead in the build phase |
 4. **Scaffold Next.js**, then commit `team: workflow scaffold` and push.
 5. **Save project memory:** the Aethermind rule gate, the sharpened concept, and the corrected GPUs.

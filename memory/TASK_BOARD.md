@@ -6,7 +6,7 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 
 | ID | Task | Status | Owner | Acceptance criteria / evidence |
 |---|---|---|---|---|
-| DV-01 | Types, demo fixture, metrics | READY | Nishmam | Vitest asserts every number in the plan's fixture table; `vitest.config.ts` scoped to `src/`; fixture holds the entries listed in PHASE1_PLAN §4 |
+| DV-01 | Types, demo fixture, metrics | REVIEW | Nishmam | Vitest asserts every number in the plan's fixture table; `vitest.config.mts` scoped to `src/`; fixture holds the entries listed in PHASE1_PLAN §4 |
 | DV-02 | Design system, store, app shell, demo banner | READY | Nishmam | All routes resolve; store actions in PHASE1_PLAN §4 exist; metric selectors read live state; rendering choice recorded; typecheck, lint, build clean |
 | DV-03 | Analysis dashboard | BLOCKED (DV-01, 02) | Nishmam | Map with AI zone and stage switch, comparison, attribution, gaps; numbers come from `src/lib/metrics` |
 | DV-04 | Landing page | BLOCKED (DV-02) | Daniel | `/` has problem, workflow, features, analysis preview, use cases, demo link; 390 and 1366 px |

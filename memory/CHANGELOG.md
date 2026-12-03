@@ -2,5 +2,6 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-03 · lead · DV-01 contract on `nishmam/DV-01-contract`: types, demo fixture, metrics, state transitions; test 25/25, typecheck, lint, build exit 0. In review.
 - 2026-12-03 · lead · private repo `Nishmam12/divergeos` created and `main` pushed (9a2a60a); presence hook hardened and LF endings enforced.
 - 2026-12-03 · lead · team workflow scaffolded on a Next.js 16 app; concept and Phase 1 plan written (`team: workflow scaffold`); typecheck, lint, build exit 0; no tests yet.

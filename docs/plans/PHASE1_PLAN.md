@@ -5,7 +5,7 @@ Round 1 needs a deployed, interactive static prototype that shows in 90 seconds 
 
 ## 2. Rules that still apply
 - **Rule gate:** static frontend only until 2026-12-11 12:00 (assumed Dhaka = 06:00 UTC). See `AGENTS.md`.
-- Protected paths (`src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`): lead only.
+- Protected paths (`src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`, `src/lib/session/**`): lead only.
 - Branch + PR; nothing is done without pasted check output.
 - **Build cutoff (proposed):** 2026-12-10 18:00 UTC. After that, submission work only.
 
@@ -28,18 +28,27 @@ Clusters: Discovery & matching (portal, lab map, matching system), Peer pathways
 | Directions represented | 4/4 | 2/4 | 3/4 |
 | Top-cluster share | 37.5% | 80% | 66.7% |
 | Original ideas represented | 8/8 | 6/8 | 7/8 |
+| AI-default overlap | 25% | 80% | 66.7% |
+
+The timeline also has `explored` (2/2/2/1, 4/4, overlap 14.3%) and `refined` (4/1/2, 3/4, overlap 57.1%).
 
 Lost originals: dataset challenges, shadowing. Mentoring and office hours moved into Discovery & matching by `ai_rewrite`. Hero intervention: revisit shadowing, adding "Cross-department shadowing weeks".
 
 ## 4. Contract freeze
 The shape is `src/types`, the fixture, the metric function signatures, `src/components/ui` and the store as merged by DV-01 and DV-02, targeted for **2026-12-04 18:00 UTC**. Members start building after that merge. Later fields start optional.
 
+**As built in DV-01:**
+- Lineage lives only in `session.evolutions`; ideas have no `parentIdeaIds` or `evolutionHistory`. Use `parentIds` and `ideaHistory` from `@/lib/metrics`.
+- Metrics: `analyze(session, stage)`, `attribution`, `participation`, `availableStages`. State changes: pure functions in `@/lib/session`; they take ids and timestamps from the caller.
+- `illustrativeSpread` is hand-written; label it illustrative wherever it is shown.
+- The DV-02 store persists only user-created sessions, or keys the demo by `DEMO_VERSION`, so a stale demo cannot contradict an updated fixture.
+
 The contract must include everything members cannot add themselves:
 - **Store actions (Daniel):** create session; add, edit and merge ideas; set idea status; advance stage.
 - **Store actions (Afnan):** accept, start, complete and dismiss interventions; completing the hero intervention adds the shadowing idea with its parent lineage; park a direction with a reason.
 - **Fixture entries:** Diversity Guard preview data, evolution events for the report timeline, interventions, AI zone samples.
 - **Live metrics:** selectors run `src/lib/metrics` over the current store state, so post-intervention numbers are computed, not stored.
-- **Test scope (DV-01):** `vitest.config.ts` with `include: ['src/**/*.test.ts']` and the `@` alias. Playwright specs live in `tests/e2e/`.
+- **Test scope (DV-01):** `vitest.config.mts` with `include: ['src/**/*.test.ts']` and the `@` alias. Playwright specs live in `tests/e2e/`.
 - **Rendering (DV-02):** decide before writing route stubs. Either fully static (`output: 'export'`, `generateStaticParams` for the demo id, client-side lookup for locally created sessions; every route builds as ○), or keep a dynamic session route and drop the "zero server code" wording.
 
 ## 5. Who does what

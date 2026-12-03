@@ -18,7 +18,7 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Status:** ACTIVE
 - **Task ID:** DV-01
 - **Branch:** nishmam/DV-01-contract
-- **Claimed areas (paths):** src/types/**, src/data/demo/**, src/lib/metrics/**, src/lib/session/**, vitest.config.ts, package.json
+- **Claimed areas (paths):** src/types/**, src/data/demo/**, src/lib/metrics/**, src/lib/session/**, vitest.config.mts, package.json
 - **Started / last update (UTC):** 2026-12-03 04:05
 - **Notes / blockers:** members wait for DV-01 and DV-02 on main
 
@@ -54,7 +54,7 @@ Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (wai
 5. **Stale claims:** if a claim has had no update for 12 h and the owner can't be reached, the lead may release it and must note that here.
 
 ## Ownership rules
-- **Protected core** (`src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`): one claimant at a time. Changes need the lead's review, plus an Opus review, before merge.
+- **Protected core** (`src/types/**`, `src/data/demo/**`, `src/lib/metrics/**`, `src/lib/session/**`): one claimant at a time. Changes need the lead's review, plus an Opus review, before merge.
 - **Canonical memory** (CURRENT_STATE, TASK_BOARD, ADRs, DECISION_REGISTER): members change it through their PR. The lead resolves conflicts at merge.
 - **This file:** you may push your own section directly to `main`. It is the only exception to "no direct commits to main".
 - Each member's AI session follows [[AGENT_HANDOFF]] and AGENTS.md, and works only inside its member's claimed areas.

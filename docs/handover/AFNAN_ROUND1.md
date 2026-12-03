@@ -15,7 +15,7 @@ You are working with Afnan, Member 3 of a 3-person team, on **DivergeOS**. Build
 ## Rules that are not negotiable
 - Claim first: edit only your board section, commit `claim: afnan <task-id>`, push to `main`.
 - One branch per task: `afnan/<task-id>-<slug>`. PR with check output pasted. The lead merges.
-- Hands off: `src/types`, `src/data/demo`, `src/lib/metrics`, `src/components/{ui,analysis}`, `src/store`, `layout.tsx`, `globals.css`, `package.json` (ask the lead for new packages or scripts).
+- Hands off: `src/types`, `src/data/demo`, `src/lib/{metrics,session}`, `src/components/{ui,analysis}`, `src/store`, `layout.tsx`, `globals.css`, `package.json` (ask the lead for new packages or scripts).
 - Static frontend only: no `route.ts`, no `"use server"`, no `fetch` to outside services.
 - Numbers come from `src/lib/metrics`. Never type a metric by hand.
 - Next.js 16 differs from older versions: read `node_modules/next/dist/docs/` before writing routing code.
