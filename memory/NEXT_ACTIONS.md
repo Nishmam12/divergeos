@@ -1,6 +1,6 @@
 # Next Actions
 
-1. **[Lead]** Create the private GitHub repo `Nishmam12/divergeos` and push `main`; invite Daniel and Afnan.
+1. **[Lead]** Invite Daniel and Afnan to `Nishmam12/divergeos` (confirm their GitHub usernames) and send them `ONBOARDING.md`.
 2. **[Lead · Opus plan, Sonnet build]** DV-01: types, demo fixture, metrics and tests.
 3. **[Lead · Sonnet]** DV-02: design system, store, app shell; merge, then tell members to start.
 4. **[Daniel · Sonnet]** Follow `docs/handover/DANIEL_ROUND1.md` after DV-02 is on `main`.
