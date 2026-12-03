@@ -2,7 +2,7 @@
 
 Short, verified snapshot. Detail lives in linked notes. Last updated: 2026-12-03 by Nishmam.
 
-- **Phase / milestone:** Round 1 (static prototype). Setup done; product code not started.
+- **Phase / milestone:** Round 1 (static prototype). Contract and shell merged; screens (DV-03 to DV-08) not built.
 - **Deadline:** TBD (check the rulebook) · **Freeze:** 2026-12-10 18:00 UTC (proposed)
 - **On `main`:** DV-01 contract and DV-02 shell (merged 747038f). Static export; screens are stubs.
 - **In review:** none
