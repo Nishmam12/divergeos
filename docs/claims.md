@@ -47,4 +47,4 @@ All product figures in the deck come from the hand-written demo session and are 
 ## Other claims in the deck (not checked in this pass)
 - Slide 9 names existing approaches only: Brainwriting and the Nominal Group Technique, Miro AI and FigJam AI clustering, Directed Diversity (CHI 2021) and "research frameworks" for diversity measures. Nothing is quoted from them. Check each before the build-phase pitch.
 - Claim 1 (Meincke et al.) rests on the publisher's listing and press coverage; the Nature full text was behind a login and was not read. The deck uses the cautious wording above.
-- "150+ unit tests and 67 browser tests" (slide 10): observed 2026-12-04 on DV-21: 159 of 160 unit tests pass (the known `src/store/remove.test.ts` Node 26 failure), e2e 67 passed, 5 skipped.
+- "150+ unit tests and 69 browser tests" (slide 10): observed 2026-12-04 on e8ad2a3 (live on Vercel): 159 of 160 unit tests pass (the known `src/store/remove.test.ts` Node 26 failure), e2e 69 passed, 5 skipped.
