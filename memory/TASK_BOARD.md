@@ -15,7 +15,7 @@ Evidence means real output: a test count, a commit sha, a screenshot path. "Look
 | DV-07 | Interventions | DONE | Afnan | Merged a5c7696 (PR #6). Opus reviewed; judge path passes at both widths |
 | DV-08 | Final report | DONE | Afnan | Merged c83a0f3 (PR #7). Opus reviewed; A4 PDF generated and read, 6 pages |
 | DV-09 | Smoke tests and rule-gate script | DONE | Afnan | Merged d505ae9 (PR #8). Opus reviewed; e2e 24 passed, 2 skipped (landing step, DV-15); rule gate OK |
-| DV-10 | Pitch deck and `docs/claims.md` | BACKLOG | Daniel | Every claim has a source read directly, or is labelled illustrative |
+| DV-10 | Pitch deck and `docs/claims.md` | REVIEW | Afnan (taken over from Daniel, 2026-12-04) | 12-slide deck `docs/deck/DivergeOS-pitch.pptx` + PDF; validator passed; every slide rendered and checked. Research claims checked against the papers (Nature full text not read; "37 of 45" dropped); product figures labelled illustrative. Generator script kept outside the repo (pptxgenjs is not a project dependency) |
 | DV-11 | 90-second demo video | BACKLOG | Afnan | Shows the judge path end to end. Unblocked: DV-17 is live |
 | DV-12 | Reviews, merges, compliance pass, submission | IN_PROGRESS | Nishmam | PRs #1 to #24 merged; dd2c39e published 2026-12-03; submission open |
 | DV-13 | README, architecture note, site icon, 404, print safety | DONE | Nishmam | Merged b4abc79 (PR #4, Opus reviewed); lockfile repaired in 3b7e0cc (PR #5); `npm ci` and build pass on a fresh clone; test 53/53 |
