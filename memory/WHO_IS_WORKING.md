@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** REVIEW
-- **Task ID:** DV-11 (PR #26)
-- **Branch:** afnan/DV-11-demo-video
-- **Claimed areas (paths):** docs/video/**, scripts/video/**
-- **Started / last update (UTC):** 2026-12-03 19:35
-- **Notes / blockers:** silent 75 s take recorded; voiceover still to record. `src/store/remove.test.ts` fails under Node v26 on main too (see PR).
+- **Status:** IN_PROGRESS
+- **Task ID:** DV-18 UX guidance (acting lead while Nishmam and Daniel travel); DV-11 still in REVIEW (PR #26)
+- **Branch:** afnan/DV-18-ux-guidance
+- **Claimed areas (paths):** src/components/**, src/app/**, tests/e2e/**, docs/plans/UX_GUIDANCE.md, docs/video/**, scripts/video/**
+- **Started / last update (UTC):** 2026-12-04 11:55
+- **Notes / blockers:** first-time-user walkthrough found the app hard to navigate; adding next-step guidance and fixing misleading empty states before submission. No label renames.
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
