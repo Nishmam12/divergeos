@@ -1,6 +1,6 @@
 # 3-minute pitch video: recording script
 
-Rulebook 3.3 time plan. The visuals are a silent Remotion render (1920×1080, 30 fps, 179.5 s, composition `Pitch`), kept outside the repository at `~/Videos/divergeos-pitch/`. Its on-screen captions use this same text (`narration.json`).
+Rulebook 3.3 time plan. The visuals are a silent Remotion render, `docs/video/divergeos-pitch-silent.mp4` (1920×1080, 30 fps, 179.5 s, composition `Pitch`). Its source is `scripts/video/pitch/`. The on-screen captions use this same text, from `docs/video/narration.json`.
 
 ## Record the voiceover
 1. Play the silent render and read each line when its caption appears. Aim for about 2.5 words a second. Keep the whole take under 3:00.
@@ -8,7 +8,7 @@ Rulebook 3.3 time plan. The visuals are a silent Remotion render (1920×1080, 30
 3. Mux it in:
 
 ```bash
-ffmpeg -i divergeos-pitch.mp4 -i voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest divergeos-pitch-voiced.mp4
+ffmpeg -i docs/video/divergeos-pitch-silent.mp4 -i voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest docs/video/divergeos-pitch.mp4
 ```
 
 4. Upload to YouTube as unlisted or public. Check that it is 3:00 or shorter.

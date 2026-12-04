@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Deck and pitch-video tools have their own package.json and lint setup.
+    "scripts/deck/**",
+    "scripts/video/pitch/**",
   ]),
 ]);
 

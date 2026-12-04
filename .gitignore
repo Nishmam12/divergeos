@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .env
+
+# deck and pitch-video tools (own package.json)
+scripts/deck/node_modules
+scripts/video/pitch/node_modules
+scripts/video/pitch/out
