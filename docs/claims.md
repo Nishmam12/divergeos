@@ -12,7 +12,7 @@ Method note: pages were read through a fetch tool that summarises pages, so full
 - Found: across five experiments, ChatGPT-assisted brainstorming produced narrower idea sets than unassisted brainstorming or web search. The authors re-analysed existing experiment data (Lee and Chung).
 - Quote (Wharton Mack Institute summary of the paper, not the Nature abstract): "In 37 of 45 statistical comparisons, this drop in diversity was significant."
 - Checked: the Nature page redirected to a login and could not be read. The Wharton Mack Institute page (https://mackinstitute.wharton.upenn.edu/2025/new-in-nature-chatgpt-decreases-idea-diversity-in-brainstorming/) and Axios coverage were read. The "37 of 45" figure is NOT confirmed from the paper text.
-- Deck wording: "Across five experiments, ChatGPT-assisted brainstorming produced a narrower set of ideas than working without it (Meincke, Nave and Terwiesch, Nature Human Behaviour, 2025)."
+- Deck wording (used, shortened: "across five experiments" dropped because one experiment showed no clear drop and the full text was not read): "ChatGPT-assisted brainstorming produced a narrower set of ideas than working without it (Meincke, Nave and Terwiesch, Nature Human Behaviour, 2025)."
 - Status: NEEDS REWORDING. The finding is accurate; drop the "37 of 45" number unless someone checks it in the paper. It is accurate to the secondary summary only. One experiment showed no clear drop.
 
 ### 2. Kumar et al. (CHI 2025)
@@ -21,7 +21,7 @@ Method note: pages were read through a fetch tool that summarises pages, so full
 - Found: two pre-registered experiments, about 1,100 participants. LLM help gave short-term creativity boosts, but may undermine later unassisted performance. In the divergent-thinking experiment (section 3.2.4 of the arXiv HTML), people who received LLM-generated "strategies" produced more similar ideas, both during and after LLM use. People who received a list of ideas did not show the lasting effect.
 - Quote (abstract): "short-term boosts in creativity during assisted tasks" ... may undermine "independent creative performance when users work without assistance." The abstract does not mention diversity. The homogenization result is in the body (the paper's own word: "homogenization").
 - Caveat: group-level diversity was simulated by sampling ideas across participants, and did not differ across conditions during exposure.
-- Deck wording: "In a CHI 2025 experiment, people who got LLM-generated strategies produced more similar ideas, and kept doing so after the LLM was removed (Kumar et al., 2025)."
+- Deck wording (used): "People given LLM-generated strategies went on to produce more similar ideas to each other." The clause about the effect lasting after the LLM was removed is cut: it rests on a partial, summarised read, with no quote.
 - Status: NEEDS REWORDING. The note was too vague and the effect depends on the kind of LLM help. Authors are Kumar, Vincentius, Jordan, Anderson (not Kreminski). Part of the paper read (first ~100k characters of the HTML), not all.
 
 ### 3. Anderson, Shah and Kreminski (2024)
