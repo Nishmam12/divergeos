@@ -15,7 +15,7 @@ export default defineConfig({
   timeout: 180_000,
   use: {
     ...devices['Desktop Chrome'],
-    baseURL: process.env.VIDEO_BASE_URL ?? 'https://divergeos.nabilishmam3.workers.dev',
+    baseURL: process.env.VIDEO_BASE_URL ?? 'https://divergeos.vercel.app',
     viewport: SIZE,
     deviceScaleFactor: 1,
     video: { mode: 'on', size: SIZE },
