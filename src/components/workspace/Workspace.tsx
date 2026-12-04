@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useCurrentSession } from "@/components/shell/SessionFrame";
-import { Button, EmptyState, Field, StageBar, inputClass } from "@/components/ui";
+import { Button, EmptyState, Field, StageBar, buttonClass, inputClass } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
 import { isActive } from "@/lib/metrics";
+import { sessionHref } from "@/lib/routes";
 import {
   addCluster,
   addIdea,
@@ -95,6 +97,7 @@ export function Workspace() {
   // Nothing set aside is listed while ideas are still private.
   const aside = independent ? [] : setAsideIdeas(session);
   const selection = mergeIds.filter((id) => ideas.some((i) => i.id === id));
+  const ungrouped = ideas.some((i) => !session.clusters.some((c) => c.id === i.clusterId));
   const close = () => { setFormError(undefined); setEditing(null); };
 
   function moveTo(stage: SessionStage) {
@@ -228,6 +231,43 @@ export function Workspace() {
     />
   );
 
+  function nextStep(): { text: string; action?: React.ReactNode } {
+    const open = (view: "analysis" | "interventions" | "report", label: string) => (
+      <Link href={sessionHref(session, view)} className={buttonClass("secondary")}>{label}</Link>
+    );
+    switch (session.currentStage) {
+      case "independent":
+        return {
+          text: pendingSubmitters(session).length === 0
+            ? "Everyone has submitted. End independent thinking to share the ideas."
+            : "Write your ideas, then press Submit. To play a teammate, pick them in Viewing as and add their ideas.",
+        };
+      case "exploration":
+      case "refinement":
+        if (ungrouped) {
+          return {
+            text:
+              "Group ideas into themes. The analysis compares themes, so ungrouped ideas don't count as a direction yet." +
+              (session.clusters.length > 0 ? " Use Move or mark on a card, or drag it by its coloured strip, to put it in a theme." : ""),
+            action: <Button variant="primary" onClick={() => setThemeOpen(true)}>Create a theme</Button>,
+          };
+        }
+        return session.currentStage === "exploration"
+          ? { text: "Merge, edit, keep or set aside ideas, then move to 3. AI refinement or 4. Analysis." }
+          : { text: "Refine ideas by hand with Edit, then open the analysis.", action: open("analysis", "Open the analysis") };
+      case "analysis":
+        return { text: "See what the team kept and lost.", action: open("analysis", "Open the analysis") };
+      case "intervention":
+        return {
+          text: session.isDemo ? "Review the suggested interventions." : "Interventions are pre-written for the demo only in this prototype.",
+          action: open("interventions", "Open interventions"),
+        };
+      default:
+        return { text: "The session is ready to summarise.", action: open("report", "Open the report") };
+    }
+  }
+  const next = nextStep();
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -236,13 +276,25 @@ export function Workspace() {
           <StageBar current={session.currentStage} onSelect={moveTo} />
           <p aria-live="polite" className="min-h-5 text-sm text-muted">{notice}</p>
         </div>
+        <div>
         <label className="text-sm font-medium">
           Viewing as
           <select value={viewerId} onChange={(event) => setViewer(event.target.value)} className={selectClass}>
             {session.participants.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         </label>
+        {viewerId !== session.participants[0]?.id && (
+            <span className="mt-1 block text-sm font-normal text-muted">
+              You&apos;re writing as {viewer?.name}. Switch back to {session.participants[0]?.name} when done.
+            </span>
+          )}
+        </div>
       </div>
+
+      <section aria-label="Next step" className="flex flex-wrap items-center gap-3 border-l-4 border-ink bg-wash px-3 py-2 text-sm">
+        <p className="min-w-0 flex-1"><strong>Next step:</strong> {next.text}</p>
+        {next.action}
+      </section>
 
       {independent && (
         <section aria-label="Independent thinking" className="border-t-2 border-ink pt-3">

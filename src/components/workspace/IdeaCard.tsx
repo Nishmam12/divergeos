@@ -95,9 +95,9 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
           {canEdit && <Action aria-label={`Edit ${idea.title}`} onClick={onEdit}>Edit</Action>}
           {shared && (
             <>
-              <Action aria-pressed={idea.preserved} aria-label={`Keep ${idea.title}`} onClick={onKeep}>Keep</Action>
-              <Action disabled={idea.preserved} aria-label={`Set aside ${idea.title}`} onClick={onSetAside}>Set aside</Action>
-              <Action aria-expanded={moving} aria-controls={movePanel} aria-label={`Move or mark ${idea.title}`} onClick={() => onMoving(!moving)}>
+              <Action title="Protect this idea so it can't be set aside by accident." aria-pressed={idea.preserved} aria-label={`Keep ${idea.title}`} onClick={onKeep}>Keep</Action>
+              <Action title="Take it out of the active ideas. It stays in the history and can be brought back." disabled={idea.preserved} aria-label={`Set aside ${idea.title}`} onClick={onSetAside}>Set aside</Action>
+              <Action title="Put it in a theme, or mark it parked or underexplored." aria-expanded={moving} aria-controls={movePanel} aria-label={`Move or mark ${idea.title}`} onClick={() => onMoving(!moving)}>
                 Move or mark
               </Action>
             </>
