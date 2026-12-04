@@ -48,3 +48,24 @@ All product figures in the deck come from the hand-written demo session and are 
 - Slide 9 names existing approaches only: Brainwriting and the Nominal Group Technique, Miro AI and FigJam AI clustering, Directed Diversity (CHI 2021) and "research frameworks" for diversity measures. Nothing is quoted from them. Check each before the build-phase pitch.
 - Claim 1 (Meincke et al.) rests on the publisher's listing and press coverage; the Nature full text was behind a login and was not read. The deck uses the cautious wording above.
 - "150+ unit tests and 69 browser tests" (slide 10): observed 2026-12-04 on e8ad2a3 (live on Vercel): 159 of 160 unit tests pass (the known `src/store/remove.test.ts` Node 26 failure), e2e 69 passed, 5 skipped.
+
+## Bangladesh, market and SDG figures (7-page deck, 2026-12-04)
+
+Gathered by web search on 2026-12-04. The UGC annual report PDF itself was not opened, so UGC figures are second-hand via news coverage that cites it.
+
+| Deck claim | Source | Status |
+|---|---|---|
+| 4.82 million university-level students (2023), including National University affiliated colleges (about 70%) | Prothom Alo, "University teachers: Over half have no higher education degrees", citing the UGC annual report. https://en.prothomalo.com/youth/education/6pij7mhk3g | Second-hand. Always say "university-level, including affiliated colleges" |
+| 53 public universities in operation | Same Prothom Alo article (UGC, 2023 data) | Second-hand |
+| About 110 private universities | Ittefaq, citing UGC. https://en.ittefaq.com.bd/10663/why-are-there-so-many-private-universities-in . Other outlets give 107 (Dhaka Tribune, Nov 2026) and 116 (Daily Sun, May 2025) | Count varies by date; the deck says "about" |
+| 906,000 unemployed graduates (2023), up from 799,000 (2022) | Dhaka Tribune, citing the BBS Labour Force Survey 2023. https://www.dhakatribune.com/bangladesh/415371/graduate-unemployment-reaches-906-000-amid-skills | Second-hand |
+| Bangladesh 67th of 81, employer alignment, QS World Future Skills Index 2025 | Same Dhaka Tribune article | Not checked at QS |
+| BAETE favours a final-year capstone project | BAETE Accreditation Manual v2.1 (June 2022). https://baetebangladesh.org/v.2.1_07.06.2022-Final-2.pdf | "Preferred", not "required"; exact wording not checked |
+| UGC chair called for institutional AI guidelines (2026) | The Financial Express, BRAC University integrity conclave. https://thefinancialexpress.com.bd/article/brac-university-conclave-calls-for-ethical-ai-use-and-stronger-academic-integrity-frameworks | Reported |
+| Padlet for Schools from $1,000 a year | https://padlet.com/site/education | Checked on the vendor page |
+| About Tk 123 per US dollar (Sept 2026) | Bank data reported by bdnews24 and The Financial Express | Check the rate on the pitch date |
+| SDG Target 4.7 wording, and that indicator 4.7.1 is measured at national policy level | UN Statistics Division metadata 4.7.1 (updated 2026-03-27). https://unstats.un.org/sdgs/metadata/files/Metadata-04-07-01.pdf | Verified from the PDF text |
+
+Our own estimates, shown as estimates on the slides: about 5 departments with group-project courses per university (so about 800 departments), the Tk 120M serviceable market, the planned prices (Tk 6,000 per course-term, Tk 150,000 per department-year), and the cost per session (under Tk 10). Test these in the 2027 pilot.
+
+Not used, because they are unverified or conflicting: any percentage of students using AI, any "collaboration skills gap" statistic, and private-university enrolment.
