@@ -5,7 +5,8 @@ import { Button, Field, inputClass } from "@/components/ui";
 import { THEME_LIMITS, parseTheme } from "./rules";
 
 /** Rendered only while its modal is open, so each opening starts empty. */
-export function ThemeForm({ onSubmit, onCancel }: {
+export function ThemeForm({ onSubmit, onCancel, taken = [] }: {
+  taken?: string[];
   onSubmit: (name: string, description: string) => void;
   onCancel: () => void;
 }) {
@@ -15,7 +16,7 @@ export function ThemeForm({ onSubmit, onCancel }: {
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    const parsed = parseTheme(name, description);
+    const parsed = parseTheme(name, description, taken);
     if (!parsed.ok) return setError(parsed.error);
     onSubmit(parsed.name, parsed.description);
   }

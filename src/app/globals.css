@@ -130,6 +130,10 @@ h3 {
   box-shadow: 8px 8px 0 rgb(16 17 20 / 0.45);
 }
 
+:root.dark .held-card {
+  box-shadow: 8px 8px 0 rgb(0 0 0 / 0.7);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .held-card {
     rotate: none;

@@ -67,6 +67,7 @@ export function AnalysisView() {
     return (
       <>
         {Icon && <Icon aria-hidden className="mr-1 inline size-4 align-text-bottom" />}
+        {Icon && <span className="sr-only">{delta > 0 ? "Higher" : "Lower"} than at the start. </span>}
         Start: {text}.
       </>
     );

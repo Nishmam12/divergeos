@@ -126,6 +126,8 @@ describe("filterIdeas", () => {
 describe("parseTheme", () => {
   it("requires a name and caps lengths", () => {
     expect(parseTheme("  ", "")).toMatchObject({ ok: false });
+    expect(parseTheme(" alpha ", "", ["Alpha"])).toMatchObject({ ok: false });
+    expect(parseTheme("Beta", "", ["Alpha"])).toMatchObject({ ok: true });
     const ok = parseTheme(` ${"n".repeat(200)} `, "d".repeat(500));
     expect(ok.ok && ok.name).toHaveLength(THEME_LIMITS.name);
     expect(ok.ok && ok.description).toHaveLength(THEME_LIMITS.description);
