@@ -118,8 +118,10 @@ Open-source tools used, from `package.json`:
 
 Tools outside the project dependencies:
 
-- pptxgenjs: pitch deck generation
-- ffmpeg: video trimming
+- pptxgenjs, sharp, lucide-react: pitch deck generation (`scripts/deck`, its own package.json)
+- Remotion: the 3-minute pitch video (`scripts/video/pitch`, its own package.json)
+- ffmpeg: video trimming and adding the voiceover
+- LibreOffice: deck PDF export
 
 The prototype makes no external API calls. `npm run rule-gate` checks the source for this.
 

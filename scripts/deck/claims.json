@@ -1,0 +1,19 @@
+[
+ {
+  "finding": "ChatGPT-assisted brainstorming produced a narrower set of ideas than working without it.",
+  "source": "Meincke, Nave & Terwiesch, Nature Human Behaviour, 2025"
+ },
+ {
+  "finding": "People given LLM-generated strategies went on to produce more similar ideas to each other.",
+  "source": "Kumar, Vincentius, Jordan & Anderson, CHI 2025"
+ },
+ {
+  "finding": "ChatGPT users' ideas were less distinct from each other than ideas from users of a non-AI tool (36-person study).",
+  "source": "Anderson, Shah & Kreminski, Creativity & Cognition 2024"
+ },
+ {
+  "finding": "Showing people many AI-generated ideas raised the group's idea diversity, without raising individual creativity.",
+  "source": "Ashkinaze et al., ACM Collective Intelligence 2025",
+  "counter": true
+ }
+]
