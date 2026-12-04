@@ -12,7 +12,7 @@ ffmpeg -ss 0.3 -i ~/Videos/divergeos-dv11/judge-path.video.ts-judge-path/video.w
 - The script clicks "Reset demo" first, so the numbers are the same on every take.
 - The first 0.3 s shows that reset and is trimmed off.
 - `VIDEO_BASE_URL=http://localhost:3000` records a local build instead (`npm run build && npm start`).
-- The video stays out of Git.
+- The current silent take is committed as `docs/video/divergeos-demo-dv11.mp4`; copy a new take over it. Every committed version stays in Git history, so commit only takes worth keeping.
 
 ## Beats and narration
 Times are in the trimmed mp4. They come from the recorder's `beat` log lines minus the 0.3 s trim, and they match ffmpeg scene detection within 0.2 s. Each line was counted against its beat and needs at most 2.5 words a second.
