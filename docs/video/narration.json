@@ -1,0 +1,48 @@
+{
+  "fps": 30,
+  "totalSeconds": 179.5,
+  "scenes": [
+    { "id": "title", "section": "Introduction", "start": 0, "end": 8,
+      "lines": [
+        { "at": 0, "text": "We are team DivergeOS: Nabil Ishmam, Quazi Unjurn Daniel and Afnan Mojumder." },
+        { "at": 4.5, "text": "Our product is DivergeOS. Think together. Don't think alike." }
+      ] },
+    { "id": "problem", "section": "Introduction", "start": 8, "end": 30,
+      "lines": [
+        { "at": 8, "text": "Bangladesh has 4.8 million university-level students, and more than 900,000 unemployed graduates." },
+        { "at": 14, "text": "Group projects are where students learn to solve problems together. Now those groups brainstorm with AI." },
+        { "at": 21, "text": "Studies find AI pulls a team's ideas toward the same answer, and nobody records the directions that quietly disappear." }
+      ] },
+    { "id": "demo", "section": "How it works", "start": 30, "end": 114, "video": "divergeos-demo-dv11.mp4",
+      "lines": [
+        { "at": 30, "text": "Eight ideas went in. Where did they go? DivergeOS follows a team's ideas from the moment each person writes them alone, through AI-assisted rewrites, to the final concepts." },
+        { "at": 39.5, "text": "Everything you'll see is illustrative demo data." },
+        { "at": 45.5, "text": "This is a fictional student team. Their ideas sit in themes, and two have been set aside: research shadowing, and open dataset challenges." },
+        { "at": 55.8, "text": "The analysis replays the session. The team started with four directions. By the end, only two are still represented, and 80% of the grouped ideas sit in one of them." },
+        { "at": 68.8, "text": "On the map, the final ideas cluster inside the AI default zone, marked by hand-written samples of generic AI answers." },
+        { "at": 77, "text": "Here is what disappeared, and where. Not represented isn't the same as rejected. It's a prompt to check the choice." },
+        { "at": 86.2, "text": "DivergeOS suggests ways back. The team accepts one: revisit research shadowing. Completing it adds a new idea, cross-department shadowing weeks." },
+        { "at": 96.5, "text": "The analysis updates. Three of the four starting directions are represented again." },
+        { "at": 102.6, "text": "The report records it: where the team started, where it ended, and what changed after the intervention." }
+      ] },
+    { "id": "architecture", "section": "Architecture and tech", "start": 114, "end": 145,
+      "lines": [
+        { "at": 114, "text": "What you saw is our Round 1 prototype: a static Next.js web app on demo data, checked by more than 200 automated tests." },
+        { "at": 121.5, "text": "In the ten-day build phase we add three parts. Supabase, with Postgres and pgvector, keeps sessions in sync across devices." },
+        { "at": 129, "text": "A Python service embeds each idea with small CPU models and clusters them. Several language models sample the AI default zone." },
+        { "at": 137.5, "text": "The numbers stay deterministic. Language models only write explanations and divergent rewrites." }
+      ] },
+    { "id": "sdg", "section": "UN SDG Target 4.7", "start": 145, "end": 165,
+      "lines": [
+        { "at": 145, "text": "DivergeOS supports UN SDG Target 4.7: the skills learners need for sustainable development, including appreciation of diversity." },
+        { "at": 152.5, "text": "Every student's own idea stays visible, so quieter voices are not lost when a team converges." },
+        { "at": 158, "text": "Per course, we report directions kept, ideas in the AI default zone, and lost directions revisited." }
+      ] },
+    { "id": "future", "section": "Future plan", "start": 165, "end": 179.5,
+      "lines": [
+        { "at": 165, "text": "Students use DivergeOS free. Universities pay per course or per department." },
+        { "at": 169.5, "text": "We start with free pilots in three courses in 2027, then private universities in Dhaka, then across Bangladesh." },
+        { "at": 176, "text": "Think together. Don't think alike." }
+      ] }
+  ]
+}
