@@ -1,6 +1,7 @@
 "use client";
 
 // The green desk: one column per theme, cards sitting on it.
+import { TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { clusterColor } from "@/components/ui";
 import type { Idea, ThinkingSession } from "@/types";
@@ -29,11 +30,15 @@ export function Desk({ session, columns, aimedColumn, renderCard }: {
           <div key={column.clusterId ?? "loose"} role="group" aria-label={`${column.name} column`} data-column={column.clusterId ?? ""} className={`min-w-0 rounded-md ${aimedColumn === (column.clusterId ?? null) ? "outline-4 outline-offset-2 outline-white outline-dashed" : ""}`}>
             {/* Cluster colours only ever sit against white: they vanish into the desk. */}
             <h3
-              className="mb-2 rounded-sm border-t-[6px] bg-surface px-2 py-1.5 text-sm text-ink"
-              style={{ borderTopColor: clusterColor(session.clusters, column.clusterId) }}
+              className={`mb-2 flex items-center gap-1.5 rounded-sm border-t-[6px] bg-surface px-2 py-1.5 text-sm text-ink ${column.clusterId ? "" : "border-coral"}`}
+              style={column.clusterId ? { borderTopColor: clusterColor(session.clusters, column.clusterId) } : undefined}
             >
+              {!column.clusterId && <TriangleAlert aria-hidden className="size-4 shrink-0 text-coral" />}
               {column.name} ({column.ideas.length})
             </h3>
+            {!column.clusterId && column.ideas.length > 0 && (
+              <p className="mb-2 text-sm font-medium">Put these in a theme: drag by the strip, or use Move or mark.</p>
+            )}
             {column.ideas.length > 0 ? (
               <ul className="space-y-3">{column.ideas.map(renderCard)}</ul>
             ) : (

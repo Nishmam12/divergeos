@@ -1,6 +1,7 @@
 "use client";
 
 // Legend, bar chart and table in one: every direction, its share and its ideas.
+import { TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { Button, Field, OriginTag, clusterColor, inputClass } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
@@ -63,10 +64,11 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
           const lost = count === 0 && started.has(cluster.id);
           const parked = session.parkedDirections.find((p) => p.clusterId === cluster.id);
           return (
-            <li key={cluster.id}>
+            <li key={cluster.id} className={lost ? "border-l-2 border-dashed border-coral pl-3" : undefined}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <h3 className="font-semibold">{cluster.name}</h3>
-                <p className={`text-sm ${lost ? "font-semibold text-ink" : "text-muted"}`}>
+                <p className={`flex items-center gap-1.5 text-sm ${lost ? "font-semibold text-ink" : "text-muted"}`}>
+                  {lost && <TriangleAlert aria-hidden className="size-4 shrink-0 text-coral" />}
                   {count > 0
                     ? `${count} ${count === 1 ? "idea" : "ideas"}, ${percent(row?.share ?? 0)}`
                     : lost

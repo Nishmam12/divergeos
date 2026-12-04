@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUp } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useCurrentSession } from "@/components/shell/SessionFrame";
 import {
   Button, DemoDataBanner, EmptyState, MetricTile, OriginTag, Panel, SNAPSHOT_LABEL, Segmented, buttonClass,
 } from "@/components/ui";
+import { NextStep } from "@/components/ui/NextStep";
 import { Drawer } from "@/components/ui/dialog";
 import { analyze, availableStages } from "@/lib/metrics";
 import { sessionHref } from "@/lib/routes";
@@ -58,7 +60,20 @@ export function AnalysisView() {
   const shownSelected =
     selected && (map.points.some((p) => p.idea.id === selected.id) || !hasMap) ? selected : undefined;
 
-  const was = (text: string) => (compare ? `Start: ${text}.` : "The starting point.");
+  // Neutral change marker against the start: direction of the number only, no good/bad wording.
+  const was = (text: string, delta = 0): ReactNode => {
+    if (!compare) return "The starting point.";
+    const Icon = delta > 0 ? ArrowUp : delta < 0 ? ArrowDown : null;
+    return (
+      <>
+        {Icon && <Icon aria-hidden className="mr-1 inline size-4 align-text-bottom" />}
+        Start: {text}.
+      </>
+    );
+  };
+  const diff = (now: number | null, then: number | null) => (now === null || then === null ? 0 : now - then);
+
+  const evenVal = (s: typeof snapshot) => (s.evenness.kind === "value" ? s.evenness.value : null);
   const directions = (s: typeof snapshot) => (s.directions ? `${s.directions.represented} of ${s.directions.total}` : "—");
   const share = (n: number | null) => (n === null ? "—" : percent(n));
 
@@ -71,12 +86,9 @@ export function AnalysisView() {
           {headline(session, snapshot)}
         </h2>
         {!snapshot.directions && (
-          <div aria-label="Next step" role="region" className="space-y-2 border-l-4 border-ink bg-wash px-3 py-2 text-sm">
-            <p><strong>Next step:</strong> group ideas into themes in the workspace. Directions, shares and what disappeared are counted from themes.</p>
-            <Link href={sessionHref(session)} className={buttonClass("primary", "no-print")}>
-              Group ideas in the workspace
-            </Link>
-          </div>
+          <NextStep action={<Link href={sessionHref(session)} className={buttonClass("primary")}>Group ideas in the workspace</Link>}>
+            group ideas into themes in the workspace. Directions, shares and what disappeared are counted from themes.
+          </NextStep>
         )}
         <div className="no-print flex flex-wrap items-center gap-2">
           {stages.length > 1 ? (
@@ -107,9 +119,17 @@ export function AnalysisView() {
           </Button>
         </div>
         {snapshot.directions && (
-          <p className="no-print text-sm text-muted">
-            How to read this: start with the headline, follow each starting idea in the threads below, then check What disappeared at the bottom.
-          </p>
+          <div className="no-print text-sm text-muted">
+            <p className="font-semibold text-ink">How to read this</p>
+            <ol className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+              {["Start with the headline", "Follow each starting idea in the threads", "Check What disappeared at the bottom"].map((text, i) => (
+                <li key={text} className="flex items-center gap-2">
+                  <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">{i + 1}</span>
+                  {text}
+                </li>
+              ))}
+            </ol>
+          </div>
         )}
       </div>
 
@@ -155,12 +175,12 @@ export function AnalysisView() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <MetricTile label="Starting directions represented" value={directions(snapshot)} detail={was(directions(start))} />
-        <MetricTile label="Largest direction" value={share(snapshot.topClusterShare)} detail={was(share(start.topClusterShare))} />
+        <MetricTile label="Starting directions represented" value={directions(snapshot)} detail={was(directions(start), diff(snapshot.directions?.represented ?? null, start.directions?.represented ?? null))} />
+        <MetricTile label="Largest direction" value={share(snapshot.topClusterShare)} detail={was(share(start.topClusterShare), diff(snapshot.topClusterShare, start.topClusterShare))} />
         <MetricTile
           label="Evenness across remaining directions"
           value={evennessText(snapshot.evenness)}
-          detail={`${was(evennessText(start.evenness))} Ignores directions that are gone.`}
+          detail={<>{was(evennessText(start.evenness), diff(evenVal(snapshot), evenVal(start)))} Ignores directions that are gone.</>}
         />
         <MetricTile
           label="Starting ideas retained"
@@ -171,7 +191,7 @@ export function AnalysisView() {
           <MetricTile
             label="Ideas inside the AI default zone"
             value={share(snapshot.aiOverlap)}
-            detail={`${was(share(start.aiOverlap))} The zone is illustrative.`}
+            detail={<>{was(share(start.aiOverlap), diff(snapshot.aiOverlap, start.aiOverlap))} The zone is illustrative.</>}
           />
         )}
       </div>

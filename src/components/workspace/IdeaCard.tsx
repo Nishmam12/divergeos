@@ -1,5 +1,6 @@
 "use client";
 
+import { Archive, Info, Pencil, Pin, Sparkles, Tag as TagIcon } from "lucide-react";
 import { useId, type ButtonHTMLAttributes, type CSSProperties, type PointerEvent } from "react";
 import { OriginTag, Tag, clusterColor } from "@/components/ui";
 import type { Idea, IdeaStatus, ThinkingSession } from "@/types";
@@ -13,7 +14,7 @@ function Action(props: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type="button"
-      className="min-h-9 rounded-sm px-1.5 text-sm font-semibold underline underline-offset-4 aria-pressed:bg-ink aria-pressed:text-white aria-pressed:no-underline aria-expanded:bg-wash disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex min-h-9 items-center gap-1 rounded-md border-2 border-line px-2 text-sm font-semibold hover:bg-wash aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white aria-expanded:border-ink aria-expanded:bg-wash disabled:cursor-not-allowed disabled:opacity-50"
       {...props}
     />
   );
@@ -90,19 +91,19 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
         {authorName && shared && <p className="mt-1 text-sm text-muted">{authorName}</p>}
         <p className="mt-2 line-clamp-2 text-sm text-muted">{idea.description}</p>
 
-        <div className="mt-2 flex flex-wrap gap-x-1">
-          <Action aria-label={`Details of ${idea.title}`} onClick={onDetails}>Details</Action>
-          {canEdit && <Action aria-label={`Edit ${idea.title}`} onClick={onEdit}>Edit</Action>}
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          <Action aria-label={`Details of ${idea.title}`} onClick={onDetails}><Info aria-hidden className="size-4" />Details</Action>
+          {canEdit && <Action aria-label={`Edit ${idea.title}`} onClick={onEdit}><Pencil aria-hidden className="size-4" />Edit</Action>}
           {shared && (
             <>
-              <Action title="Protect this idea so it can't be set aside by accident." aria-pressed={idea.preserved} aria-label={`Keep ${idea.title}`} onClick={onKeep}>Keep</Action>
-              <Action title="Take it out of the active ideas. It stays in the history and can be brought back." disabled={idea.preserved} aria-label={`Set aside ${idea.title}`} onClick={onSetAside}>Set aside</Action>
+              <Action title="Protect this idea so it can't be set aside by accident." aria-pressed={idea.preserved} aria-label={`Keep ${idea.title}`} onClick={onKeep}><Pin aria-hidden className="size-4" />Keep</Action>
+              <Action title="Take it out of the active ideas. It stays in the history and can be brought back." disabled={idea.preserved} aria-label={`Set aside ${idea.title}`} onClick={onSetAside}><Archive aria-hidden className="size-4" />Set aside</Action>
               <Action title="Put it in a theme, or mark it parked or underexplored." aria-expanded={moving} aria-controls={movePanel} aria-label={`Move or mark ${idea.title}`} onClick={() => onMoving(!moving)}>
-                Move or mark
+                <TagIcon aria-hidden className="size-4" />Move or mark
               </Action>
             </>
           )}
-          {onGuard && <Action aria-label={`Preview an AI rewrite of ${idea.title}`} onClick={onGuard}>Preview an AI rewrite</Action>}
+          {onGuard && <Action aria-label={`Preview an AI rewrite of ${idea.title}`} onClick={onGuard}><Sparkles aria-hidden className="size-4" />Preview an AI rewrite</Action>}
         </div>
         {shared && idea.preserved && <p className="text-sm text-muted">Stop keeping this idea before you set it aside.</p>}
 

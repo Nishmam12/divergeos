@@ -1,5 +1,6 @@
 "use client";
 
+import { FileText, LayoutGrid, Lightbulb, Lock, ChartScatter, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { createContext, useContext, type ReactNode } from "react";
@@ -26,11 +27,11 @@ export function useCurrentSession(): CurrentSession {
   return current;
 }
 
-const VIEWS: { view: SessionView; label: string }[] = [
-  { view: "", label: "Workspace" },
-  { view: "analysis", label: "Analysis" },
-  { view: "interventions", label: "Interventions" },
-  { view: "report", label: "Report" },
+const VIEWS: { view: SessionView; label: string; Icon: LucideIcon }[] = [
+  { view: "", label: "Workspace", Icon: LayoutGrid },
+  { view: "analysis", label: "Analysis", Icon: ChartScatter },
+  { view: "interventions", label: "Interventions", Icon: Lightbulb },
+  { view: "report", label: "Report", Icon: FileText },
 ];
 
 export function SessionFrame({ routeId, children }: { routeId: string; children: ReactNode }) {
@@ -73,16 +74,20 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
         <h1 className="text-[1.625rem] sm:text-[2.5rem] sm:leading-tight print:text-2xl">{session.title}</h1>
         <p className="mt-1 max-w-3xl text-muted">{session.problemStatement}</p>
         <nav aria-label="Session" className="no-print mt-4 flex flex-wrap gap-x-5 border-b-2 border-line">
-          {VIEWS.map(({ view, label }) => {
+          {VIEWS.map(({ view, label, Icon }) => {
             const current = view === activeView;
+            const locked = view !== "" && session.currentStage === "independent";
             return (
               <Link
                 key={label}
                 href={sessionHref(session, view)}
                 aria-current={current ? "page" : undefined}
-                className={`-mb-0.5 border-b-4 py-2 text-sm font-semibold ${current ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}
+                title={locked ? "Opens when independent thinking ends" : undefined}
+                className={`-mb-0.5 inline-flex items-center gap-1.5 border-b-4 py-2 text-sm font-semibold ${current ? "border-ink text-ink" : locked ? "border-transparent text-muted/70 hover:text-ink" : "border-transparent text-muted hover:text-ink"}`}
               >
+                <Icon aria-hidden className="size-4" />
                 {label}
+                {locked && <Lock aria-hidden className="size-4" />}
               </Link>
             );
           })}

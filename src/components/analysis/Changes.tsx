@@ -1,4 +1,5 @@
 // "What changed" and "what disappeared", read from the idea lineage.
+import { CircleOff, GitMerge, Lightbulb } from "lucide-react";
 import Link from "next/link";
 import { OriginTag, Panel, buttonClass } from "@/components/ui";
 import { activeIdeas, attribution, descendantIds, directionChanges } from "@/lib/metrics";
@@ -99,7 +100,10 @@ export function WhatDisappeared({ session, snapshot }: { session: ThinkingSessio
         <div className="space-y-4 text-sm">
           {gapIdeaIds.length > 0 && (
             <div>
-              <h3 className="font-semibold">No longer represented</h3>
+              <h3 className="flex items-center gap-1.5 font-semibold">
+                <CircleOff aria-hidden className="size-4 text-coral" />
+                No longer represented
+              </h3>
               <ul className="mt-1.5 space-y-2.5">
                 {ideas(gapIdeaIds).map((idea) => (
                   <li key={idea.id}>
@@ -119,7 +123,10 @@ export function WhatDisappeared({ session, snapshot }: { session: ThinkingSessio
           )}
           {absorbedIdeaIds.length > 0 && (
             <div>
-              <h3 className="font-semibold">Survives only inside another direction</h3>
+              <h3 className="flex items-center gap-1.5 font-semibold">
+                <GitMerge aria-hidden className="size-4" />
+                Survives only inside another direction
+              </h3>
               <ul className="mt-1.5 space-y-2.5">
                 {ideas(absorbedIdeaIds).map((idea) => (
                   <li key={idea.id}>
@@ -137,6 +144,7 @@ export function WhatDisappeared({ session, snapshot }: { session: ThinkingSessio
           )}
           <p className="text-muted">Not represented is not the same as rejected or weak. It is a prompt to check the choice.</p>
           <Link href={sessionHref(session, "interventions")} className={buttonClass("primary", "no-print")}>
+            <Lightbulb aria-hidden className="size-4" />
             See ways to revisit these
           </Link>
         </div>
