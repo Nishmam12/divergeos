@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** REVIEW
-- **Task ID:** DV-18 UX guidance (PR #27), DV-10 pitch deck (PR #28, stacked on #27), DV-11 video (PR #26). Acting lead while Nishmam and Daniel travel
-- **Branch:** afnan/DV-18-ux-guidance, afnan/DV-10-pitch-deck
-- **Claimed areas (paths):** src/components/**, src/app/**, tests/e2e/**, docs/plans/UX_GUIDANCE.md, docs/deck/**, docs/claims.md, docs/video/**, scripts/video/**
-- **Started / last update (UTC):** 2026-12-04 12:10
-- **Notes / blockers:** waiting on Afnan to merge #28 into the DV-18 branch, then #27 into main. Live site still serves dd2c39e; Nishmam publishes on return.
+- **Status:** PAUSED
+- **Task ID:** DV-18, DV-10 and the DV-11 recorder merged 2026-12-04 (#27, #28, #26). Next: DV-11 voiceover (and maybe a re-take showing the DV-18 guidance), on hold. Acting lead while Nishmam and Daniel travel
+- **Branch:**
+- **Claimed areas (paths):** docs/video/**, scripts/video/**
+- **Started / last update (UTC):** 2026-12-04 12:12
+- **Notes / blockers:** live site still serves dd2c39e; Nishmam publishes `main` on return.
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
