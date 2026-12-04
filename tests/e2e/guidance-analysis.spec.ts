@@ -26,3 +26,9 @@ test('demo analysis shows the reading guide', async ({ page }) => {
   await page.goto(`${DEMO}/analysis/`);
   await expect(page.getByText('How to read this')).toBeVisible();
 });
+
+test('analysis leads on to the interventions', async ({ page }) => {
+  await page.goto(`${DEMO}/analysis/`);
+  await page.getByRole('region', { name: 'Next step' }).getByRole('link', { name: 'Go to the interventions' }).click();
+  await expect(page).toHaveURL(/\/interventions\/$/);
+});
