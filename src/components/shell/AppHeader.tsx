@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { RotateCcw } from "lucide-react";
 import { Button, buttonClass } from "@/components/ui";
 import { demoSession } from "@/data/demo";
@@ -8,6 +9,7 @@ import { sessionHref } from "@/lib/routes";
 import { useAppStore } from "@/store";
 
 export function AppHeader() {
+  const pathname = usePathname() ?? "";
   const hydrated = useAppStore((s) => s.hydrated);
   const resetDemo = useAppStore((s) => s.resetDemo);
 
@@ -18,10 +20,12 @@ export function AppHeader() {
         <Link href="/app/" className={buttonClass("quiet", "max-sm:px-2")}>Sessions</Link>
         <Link href="/app/new/" className={buttonClass("quiet", "max-sm:px-2")}>New session</Link>
         <Link href={sessionHref(demoSession)} className={buttonClass("quiet", "max-sm:px-2")}>Demo</Link>
-        <Button variant="quiet" className="ml-auto" disabled={!hydrated} onClick={resetDemo}>
-          <RotateCcw aria-hidden className="size-4" />
-          Reset demo
-        </Button>
+        {!pathname.startsWith("/app/session/local") && (
+          <Button variant="quiet" className="ml-auto" disabled={!hydrated} onClick={resetDemo}>
+            <RotateCcw aria-hidden className="size-4" />
+            Reset demo
+          </Button>
+        )}
       </nav>
     </header>
   );

@@ -90,7 +90,11 @@ export function WhatDisappeared({ session, snapshot }: { session: ThinkingSessio
   return (
     <Panel title="What disappeared">
       {gapIdeaIds.length === 0 && absorbedIdeaIds.length === 0 ? (
-        <p className="text-sm text-muted">Every starting idea is still represented at this stage, in its own direction.</p>
+        <p className="text-sm text-muted">
+          {snapshot.directions
+            ? "Every starting idea is still represented at this stage, in its own direction."
+            : "Nothing to compare yet: no ideas are grouped into themes."}
+        </p>
       ) : (
         <div className="space-y-4 text-sm">
           {gapIdeaIds.length > 0 && (

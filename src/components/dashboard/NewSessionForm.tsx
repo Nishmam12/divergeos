@@ -14,7 +14,7 @@ const EMPTY: RawNewSession = {
   objective: "",
   duration: "",
   constraints: "",
-  teamSize: "5",
+  teamSize: "3",
 };
 
 function FieldError({ id, message }: { id: string; message?: string }) {

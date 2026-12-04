@@ -70,6 +70,14 @@ export function AnalysisView() {
         <h2 aria-live="polite" className="max-w-3xl text-[1.625rem] font-extrabold leading-tight sm:text-[2.5rem]">
           {headline(session, snapshot)}
         </h2>
+        {!snapshot.directions && (
+          <div aria-label="Next step" role="region" className="space-y-2 border-l-4 border-ink bg-wash px-3 py-2 text-sm">
+            <p><strong>Next step:</strong> group ideas into themes in the workspace. Directions, shares and what disappeared are counted from themes.</p>
+            <Link href={sessionHref(session)} className={buttonClass("primary", "no-print")}>
+              Group ideas in the workspace
+            </Link>
+          </div>
+        )}
         <div className="no-print flex flex-wrap items-center gap-2">
           {stages.length > 1 ? (
             <>
@@ -98,6 +106,11 @@ export function AnalysisView() {
             How this is computed
           </Button>
         </div>
+        {snapshot.directions && (
+          <p className="no-print text-sm text-muted">
+            How to read this: start with the headline, follow each starting idea in the threads below, then check What disappeared at the bottom.
+          </p>
+        )}
       </div>
 
       <Panel title="Where each starting idea went">
