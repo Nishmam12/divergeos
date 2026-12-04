@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { demoSession } from "@/data/demo";
 import { useCurrentSession } from "@/components/shell/SessionFrame";
 import { Button, DemoDataBanner, EmptyState, OriginTag, Panel, Tag, buttonClass, clusterColor } from "@/components/ui";
 import { activeIdeas, analyze } from "@/lib/metrics";
@@ -183,7 +184,12 @@ export function InterventionsView() {
     return (
       <EmptyState
         title="No interventions yet"
-        action={<Link href={sessionHref(session, "analysis")} className={buttonClass("primary")}>Open the analysis</Link>}
+        action={
+          <div className="flex flex-wrap justify-center gap-2">
+            <Link href={sessionHref(session, "analysis")} className={buttonClass("primary")}>Open the analysis</Link>
+            <Link href={sessionHref(demoSession, "interventions")} className={buttonClass("secondary")}>See them in the demo</Link>
+          </div>
+        }
       >
         Interventions are suggested from the analysis. This prototype has them only for the demo session; the build
         phase generates them for every session.
