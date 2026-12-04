@@ -1,6 +1,7 @@
 "use client";
 
 // Ideas that were set aside, kept in sight so they can come back.
+import { Archive, Undo2 } from "lucide-react";
 import { clusterColor } from "@/components/ui";
 import type { Idea, ThinkingSession } from "@/types";
 
@@ -14,7 +15,7 @@ export function Tray({ session, ideas, onBringBack }: {
 
   return (
     <section aria-label="Set aside" data-drop="tray" className="on-desk mt-2 rounded-md bg-tray p-3 text-desk-ink sm:p-4 print:bg-white print:text-ink">
-      <h2 className="text-base">Set aside ({ideas.length})</h2>
+      <h2 className="flex items-center gap-1.5 text-base"><Archive aria-hidden className="size-4" />Set aside ({ideas.length})</h2>
       <p className="mt-0.5 text-sm">
         {ideas.length === 0 ? "Nothing has been set aside." : "Out of the active ideas, still in the history. Not rejected."}
       </p>
@@ -31,9 +32,9 @@ export function Tray({ session, ideas, onBringBack }: {
                   data-bring-back={idea.id}
                   aria-label={`Bring back ${idea.title}`}
                   onClick={() => onBringBack(idea)}
-                  className="mt-2 min-h-9 rounded-md border-2 border-ink px-3 text-sm font-semibold hover:bg-wash"
+                  className="mt-2 inline-flex min-h-9 items-center gap-1 rounded-md border-2 border-ink px-3 text-sm font-semibold hover:bg-wash"
                 >
-                  Bring back
+                  <Undo2 aria-hidden className="size-4" />Bring back
                 </button>
               </div>
             </li>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, CheckCheck, Compass, X } from "lucide-react";
 import Link from "next/link";
 import { demoSession } from "@/data/demo";
 import { useCurrentSession } from "@/components/shell/SessionFrame";
@@ -19,6 +20,40 @@ const KIND_LABEL: Record<InterventionKind, string> = {
   extreme_constraint: "Extreme constraint",
   alternative_user: "Alternative user",
 };
+
+const TRACK: { status: InterventionStatus; label: string }[] = [
+  { status: "suggested", label: "Proposed" },
+  { status: "accepted", label: "Agreed" },
+  { status: "completed", label: "Done" },
+];
+
+/** Suggested, Accepted, Completed as joined dots. "In progress" sits on the Accepted dot; dismissed greys the track. */
+function ProgressTrack({ status }: { status: InterventionStatus }) {
+  const dismissed = status === "dismissed";
+  const current = status === "suggested" ? 0 : status === "completed" ? 2 : 1;
+  return (
+    <ol aria-label={`Progress: ${STATUS_LABEL[status]}`} className={`mt-2 flex items-center text-xs font-semibold ${dismissed ? "text-muted opacity-60" : ""}`}>
+      {TRACK.map((step, i) => {
+        const done = !dismissed && (i < current || (i === current && status === "completed"));
+        const here = !dismissed && !done && i === current;
+        return (
+          <li key={step.status} className="flex items-center">
+            {i > 0 && <span aria-hidden className={`h-0.5 w-8 ${!dismissed && i <= current ? "bg-ink" : "bg-line"}`} />}
+            <span
+              aria-hidden
+              className={`flex size-5 items-center justify-center rounded-full border-2 ${
+                done ? "border-ink bg-ink text-white" : here ? "border-coral bg-coral text-white" : "border-line bg-surface"
+              }`}
+            >
+              {done ? <Check className="size-3" /> : dismissed && i === 1 ? <X className="size-3" /> : null}
+            </span>
+            <span className="ml-1.5">{step.label}</span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 const STATUS_LABEL: Record<InterventionStatus, string> = {
   suggested: "Suggested",
@@ -70,6 +105,7 @@ function Card({ session, intervention, update }: {
       action={<Tag tone={status === "completed" ? "accent" : status === "dismissed" ? "neutral" : "coral"}>{STATUS_LABEL[status]}</Tag>}
     >
       <p className="text-sm font-semibold text-muted">{KIND_LABEL[intervention.kind]}</p>
+      <ProgressTrack status={status} />
       <div className="mt-2 grid gap-x-10 gap-y-2 text-sm lg:grid-cols-2">
       <dl className="space-y-2">
         <div>
@@ -163,13 +199,13 @@ function Card({ session, intervention, update }: {
       </div>
 
       <div className="no-print mt-4 flex flex-wrap gap-2">
-        {status === "suggested" && <Button variant="primary" onClick={() => setStatus("accepted")}>Accept</Button>}
-        {status === "accepted" && <Button onClick={() => setStatus("active")}>Start exploring</Button>}
+        {status === "suggested" && <Button variant="primary" onClick={() => setStatus("accepted")}><Check aria-hidden className="size-4" />Accept</Button>}
+        {status === "accepted" && <Button onClick={() => setStatus("active")}><Compass aria-hidden className="size-4" />Start exploring</Button>}
         {(status === "accepted" || status === "active") && (
-          <Button variant="primary" onClick={complete}>Complete</Button>
+          <Button variant="primary" onClick={complete}><CheckCheck aria-hidden className="size-4" />Complete</Button>
         )}
         {status !== "completed" && status !== "dismissed" && (
-          <Button variant="quiet" onClick={() => setStatus("dismissed")}>Dismiss</Button>
+          <Button variant="quiet" onClick={() => setStatus("dismissed")}><X aria-hidden className="size-4" />Dismiss</Button>
         )}
         {status === "dismissed" && <Button onClick={() => setStatus("suggested")}>Restore</Button>}
       </div>

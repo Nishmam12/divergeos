@@ -1,15 +1,43 @@
 "use client";
 
+import { ChartScatter, Lightbulb, Shapes, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button, EmptyState, STAGE_LABEL, Tag, buttonClass } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
 import { sessionHref } from "@/lib/routes";
 import { useAppStore } from "@/store";
-import type { ThinkingSession } from "@/types";
+import { SESSION_STAGES, type ThinkingSession } from "@/types";
 import { activeIdeaCount, canDeleteSession } from "./sessions";
 
+const HOW_STEPS: { icon: LucideIcon; text: string }[] = [
+  { icon: Users, text: "Everyone writes ideas alone" },
+  { icon: Shapes, text: "Group them into themes" },
+  { icon: ChartScatter, text: "See which directions survived" },
+  { icon: Lightbulb, text: "Bring back what was lost" },
+];
+
+function HowItWorks() {
+  return (
+    <section aria-label="How a session works" className="border-2 border-ink bg-surface p-3">
+      <h2 className="text-sm font-semibold">How a session works</h2>
+      <ol className="mt-2 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        {HOW_STEPS.map(({ icon: Icon, text }, i) => (
+          <li key={text} className="flex items-center gap-2">
+            <span aria-hidden className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+              <Icon className="size-4" />
+              <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-coral text-[10px] font-bold">{i + 1}</span>
+            </span>
+            {text}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete: () => void }) {
+  const step = SESSION_STAGES.indexOf(session.currentStage) + 1;
   const submitted = session.participants.filter((p) => p.participationStatus === "submitted").length;
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-4">
@@ -19,7 +47,14 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
         </h3>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
           <Tag tone={session.isDemo ? "coral" : "accent"}>{session.isDemo ? "Demo data" : "Created here"}</Tag>
-          <span>{STAGE_LABEL[session.currentStage]}</span>
+          <span className="inline-flex items-center gap-2">
+            Step {step} of {SESSION_STAGES.length} · {STAGE_LABEL[session.currentStage]}
+            <span aria-hidden className="flex gap-0.5">
+              {SESSION_STAGES.map((stage, i) => (
+                <span key={stage} className={`h-1.5 w-4 ${i < step ? "bg-ink" : "bg-line"}`} />
+              ))}
+            </span>
+          </span>
           <span>{submitted} of {session.participants.length} submitted</span>
           <span>{activeIdeaCount(session)} {activeIdeaCount(session) === 1 ? "idea" : "ideas"}</span>
           <span>Started {session.createdAt.slice(0, 10)}</span>
@@ -63,6 +98,7 @@ export function SessionList() {
 
   return (
     <div className="space-y-8">
+      <HowItWorks />
       {sessions.every((s) => s.isDemo) && (
         <EmptyState
           title="No sessions of your own yet"

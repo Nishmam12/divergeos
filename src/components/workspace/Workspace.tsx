@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { CheckCircle2, Clock, FolderPlus, Merge, Plus } from "lucide-react";
+import { NextStep } from "@/components/ui/NextStep";
 import { useEffect, useRef, useState } from "react";
 import { useCurrentSession } from "@/components/shell/SessionFrame";
 import { Button, EmptyState, Field, StageBar, buttonClass, inputClass } from "@/components/ui";
@@ -271,10 +273,10 @@ export function Workspace() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-2">
+        <div className="min-w-0 max-w-full space-y-2">
           <p className="text-sm font-medium">Session step</p>
-          <StageBar current={session.currentStage} onSelect={moveTo} />
-          <p aria-live="polite" className="min-h-5 text-sm text-muted">{notice}</p>
+          <StageBar current={session.currentStage} onSelect={moveTo} locked={session.currentStage === "independent" ? [] : ["independent"]} />
+          <p aria-live="polite" className="text-sm text-muted">{notice}</p>
         </div>
         <div>
         <label className="text-sm font-medium">
@@ -291,10 +293,7 @@ export function Workspace() {
         </div>
       </div>
 
-      <section aria-label="Next step" className="flex flex-wrap items-center gap-3 border-l-4 border-ink bg-wash px-3 py-2 text-sm">
-        <p className="min-w-0 flex-1"><strong>Next step:</strong> {next.text}</p>
-        {next.action}
-      </section>
+      <NextStep action={next.action}>{next.text}</NextStep>
 
       {independent && (
         <section aria-label="Independent thinking" className="border-t-2 border-ink pt-3">
@@ -304,6 +303,20 @@ export function Workspace() {
             In this prototype the teammates are simulated: use &ldquo;Viewing as&rdquo; to write for them.
           </p>
           <p className="mt-3 font-medium">{submittedCount} of {session.participants.length} submitted</p>
+          <ul role="list" aria-label="Who has submitted" className="mt-2 flex flex-wrap gap-2">
+            {session.participants.map((p) => {
+              const done = p.participationStatus === "submitted";
+              return (
+                <li
+                  key={p.id}
+                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border-2 px-3 text-sm font-semibold ${done ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink"} ${p.id === viewerId ? "outline-2 outline-offset-2 outline-coral" : ""}`}
+                >
+                  {done ? <CheckCircle2 aria-hidden className="size-4" /> : <Clock aria-hidden className="size-4" />}
+                  {p.name}: {done ? "Submitted" : "Writing"}
+                </li>
+              );
+            })}
+          </ul>
           <div className="mt-3 flex flex-wrap gap-3">
             <Button
               variant="primary"
@@ -326,14 +339,14 @@ export function Workspace() {
           <div className="flex flex-wrap gap-3">
             {!independent && (
               <>
-                <Button onClick={() => setThemeOpen(true)}>New theme</Button>
+                <Button onClick={() => setThemeOpen(true)}><FolderPlus aria-hidden className="size-4" />New theme</Button>
                 <Button disabled={selection.length < 2} onClick={() => { setFormError(undefined); setEditing({ mode: "merge" }); }}>
-                  Merge selected ({selection.length})
+                  <Merge aria-hidden className="size-4" />Merge selected ({selection.length})
                 </Button>
               </>
             )}
             <Button variant="primary" disabled={locked} onClick={() => { setFormError(undefined); setEditing({ mode: "add" }); }}>
-              Add an idea
+              <Plus aria-hidden className="size-4" />Add an idea
             </Button>
           </div>
         </div>

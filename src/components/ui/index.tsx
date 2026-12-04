@@ -1,4 +1,5 @@
 // Shared design-system pieces. Lead-owned: ask before changing.
+import { Bot, Check, Lock, Sparkles, User } from "lucide-react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { SESSION_STAGES, type OriginType, type SessionStage, type SnapshotStage } from "@/types";
 
@@ -73,7 +74,13 @@ export const ORIGIN_LABEL: Record<OriginType, string> = {
 
 /** Every idea shows where it came from. */
 export function OriginTag({ origin }: { origin: OriginType }) {
-  return <Tag tone={origin === "human" ? "neutral" : "ai"}>{ORIGIN_LABEL[origin]}</Tag>;
+  const Icon = origin === "human" ? User : origin === "ai_assisted" ? Sparkles : Bot;
+  return (
+    <Tag tone={origin === "human" ? "neutral" : "ai"}>
+      <Icon aria-hidden className="mr-1 inline size-4 align-text-bottom" />
+      {ORIGIN_LABEL[origin]}
+    </Tag>
+  );
 }
 
 export function Segmented<T extends string>({ label, options, value, onChange }: {
@@ -157,25 +164,58 @@ export const STAGE_LABEL: Record<SessionStage, string> = {
   synthesis: "Synthesis",
 };
 
-/** The workflow steps in order. They are a real sequence, so they are numbered. */
-export function StageBar({ current, onSelect }: { current: SessionStage; onSelect: (stage: SessionStage) => void }) {
+const STAGE_HINT: Record<SessionStage, string> = {
+  independent: "Write alone",
+  exploration: "Share and group",
+  refinement: "Refine together",
+  analysis: "See what changed",
+  intervention: "Revisit lost ideas",
+  synthesis: "Wrap up",
+};
+
+/** The workflow steps in order, as a stepper. Locked steps stay clickable so the caller can explain why. */
+export function StageBar({ current, onSelect, locked = [] }: {
+  current: SessionStage;
+  onSelect: (stage: SessionStage) => void;
+  locked?: SessionStage[];
+}) {
+  const currentIndex = SESSION_STAGES.indexOf(current);
   return (
-    <ol aria-label="Session stage" className="flex flex-wrap gap-1">
-      {SESSION_STAGES.map((stage, index) => (
-        <li key={stage}>
-          <button
-            type="button"
-            aria-current={stage === current ? "step" : undefined}
-            onClick={() => onSelect(stage)}
-            className={cx(
-              "min-h-9 border-b-[6px] px-2 text-sm font-semibold",
-              stage === current ? "border-ink text-ink" : "border-line text-muted hover:text-ink",
-            )}
-          >
-            {index + 1}. {STAGE_LABEL[stage]}
-          </button>
-        </li>
-      ))}
+    <ol aria-label="Session stage" className="flex items-start overflow-x-auto pb-1">
+      {SESSION_STAGES.map((stage, index) => {
+        const done = index < currentIndex;
+        const isCurrent = stage === current;
+        const isLocked = locked.includes(stage);
+        return (
+          <li key={stage} className="flex shrink-0 items-start">
+            {index > 0 && <span aria-hidden className={cx("mt-4 h-0.5 w-4 sm:w-6", done || isCurrent ? "bg-ink" : "bg-line")} />}
+            <button
+              type="button"
+              aria-current={isCurrent ? "step" : undefined}
+              title={isLocked ? "Independent thinking has ended and can't be reopened." : undefined}
+              onClick={() => onSelect(stage)}
+              className="flex min-h-11 items-start gap-2 text-left"
+            >
+              <span
+                aria-hidden
+                className={cx(
+                  "flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold",
+                  isCurrent ? "border-coral bg-coral text-white" : done ? "border-ink bg-ink text-white" : "border-line bg-surface text-muted",
+                  isLocked && !isCurrent && "text-muted",
+                )}
+              >
+                {isLocked ? <Lock className="size-4" /> : done ? <Check className="size-4" /> : index + 1}
+              </span>
+              <span className="block pr-1">
+                <span className={cx("block text-sm", isCurrent ? "font-extrabold text-ink" : "font-semibold text-muted")}>
+                  {index + 1}. {STAGE_LABEL[stage]}
+                </span>
+                <span className="block text-xs text-muted">{STAGE_HINT[stage]}</span>
+              </span>
+            </button>
+          </li>
+        );
+      })}
     </ol>
   );
 }
