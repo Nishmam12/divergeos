@@ -83,7 +83,7 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
                 href={sessionHref(session, view)}
                 aria-current={current ? "page" : undefined}
                 title={locked ? "Opens when independent thinking ends" : undefined}
-                className={`-mb-0.5 inline-flex items-center gap-1.5 border-b-4 py-2 text-sm font-semibold ${current ? "border-ink text-ink" : locked ? "border-transparent text-muted/70 hover:text-ink" : "border-transparent text-muted hover:text-ink"}`}
+                className={`-mb-0.5 inline-flex items-center gap-1.5 border-b-4 py-2 text-sm font-semibold ${current ? "border-ink text-ink" : locked ? "border-transparent text-muted hover:text-ink" : "border-transparent text-muted hover:text-ink"}`}
               >
                 <Icon aria-hidden className="size-4" />
                 {label}

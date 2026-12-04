@@ -178,9 +178,10 @@ export const MARKABLE: IdeaStatus[] = ["parked", "underexplored"];
 
 export const THEME_LIMITS = { name: 60, description: 200 } as const;
 
-export function parseTheme(name: string, description: string): { ok: true; name: string; description: string } | { ok: false; error: string } {
+export function parseTheme(name: string, description: string, taken: string[] = []): { ok: true; name: string; description: string } | { ok: false; error: string } {
   const trimmed = name.trim().slice(0, THEME_LIMITS.name);
   if (!trimmed) return { ok: false, error: "Give the theme a name." };
+  if (taken.some((t) => t.trim().toLowerCase() === trimmed.toLowerCase())) return { ok: false, error: "A theme with that name already exists." };
   return { ok: true, name: trimmed, description: description.trim().slice(0, THEME_LIMITS.description) };
 }
 

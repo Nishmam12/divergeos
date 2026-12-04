@@ -251,7 +251,7 @@ export function Workspace() {
             text:
               "Group ideas into themes. The analysis compares themes, so ungrouped ideas don't count as a direction yet." +
               (session.clusters.length > 0 ? " Use Move or mark on a card, or drag it by its coloured strip, to put it in a theme." : ""),
-            action: <Button variant="primary" onClick={() => setThemeOpen(true)}>Create a theme</Button>,
+            action: session.clusters.length > 0 ? undefined : <Button variant="primary" onClick={() => setThemeOpen(true)}>Create a theme</Button>,
           };
         }
         return session.currentStage === "exploration"
@@ -491,6 +491,7 @@ export function Workspace() {
       <Modal open={themeOpen} onClose={() => setThemeOpen(false)} title="New theme">
         {themeOpen && (
           <ThemeForm
+            taken={session.clusters.map((c) => c.name)}
             onCancel={() => setThemeOpen(false)}
             onSubmit={(name, description) => {
               update((s) => addCluster(s, { id: newId("c"), name, description }));

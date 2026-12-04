@@ -227,7 +227,7 @@ export function Threads({ session, stage, onSelect }: {
       {picture(true)}
 
       <p className="mt-2 text-sm text-muted">
-        Circle: written by a person. Black square: AI had a part in it. Bar: nothing continues it. Dashed: brought back.
+        Circle: written by a person. Square: AI had a part in it. Bar: nothing continues it. Dashed: brought back.
       </p>
 
       <ol className="mt-3 grid gap-1 text-sm min-[700px]:hidden">

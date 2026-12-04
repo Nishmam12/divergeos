@@ -122,7 +122,7 @@ export function ReportView() {
         </dl>
         {start.directions && end.directions && (
           <p className="mt-3 text-sm">
-            The team started with {start.directions.total} directions and ends with {end.directions.represented} of them
+            The team started with {start.directions.total} {start.directions.total === 1 ? "direction" : "directions"} and ends with {end.directions.represented} of them
             represented. {start.retention && end.retention && `${end.retention.retained} of ${end.retention.total} starting ideas live on, unchanged or in a changed form.`}
           </p>
         )}

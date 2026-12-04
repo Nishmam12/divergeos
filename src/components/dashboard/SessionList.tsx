@@ -37,7 +37,7 @@ function HowItWorks() {
 }
 
 function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete: () => void }) {
-  const step = SESSION_STAGES.indexOf(session.currentStage) + 1;
+  const step = Math.max(1, SESSION_STAGES.indexOf(session.currentStage) + 1);
   const submitted = session.participants.filter((p) => p.participationStatus === "submitted").length;
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-4">
@@ -48,7 +48,7 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
           <Tag tone={session.isDemo ? "coral" : "accent"}>{session.isDemo ? "Demo data" : "Created here"}</Tag>
           <span className="inline-flex items-center gap-2">
-            Step {step} of {SESSION_STAGES.length} · {STAGE_LABEL[session.currentStage]}
+            Step {step} of {SESSION_STAGES.length} · {STAGE_LABEL[session.currentStage] ?? "Unknown step"}
             <span aria-hidden className="flex gap-0.5">
               {SESSION_STAGES.map((stage, i) => (
                 <span key={stage} className={`h-1.5 w-4 ${i < step ? "bg-ink" : "bg-line"}`} />
