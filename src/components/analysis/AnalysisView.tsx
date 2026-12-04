@@ -124,7 +124,7 @@ export function AnalysisView() {
             <ol className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
               {["Start with the headline", "Follow each starting idea in the threads", "Check What disappeared at the bottom"].map((text, i) => (
                 <li key={text} className="flex items-center gap-2">
-                  <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">{i + 1}</span>
+                  <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-surface">{i + 1}</span>
                   {text}
                 </li>
               ))}

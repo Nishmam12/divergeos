@@ -14,7 +14,7 @@ export const buttonClass = (variant: ButtonVariant = "secondary", className?: st
   cx(
     "inline-flex min-h-10 items-center justify-center gap-2 rounded-md border-2 px-4 text-sm font-semibold",
     "disabled:cursor-not-allowed disabled:opacity-50",
-    variant === "primary" && "border-ink bg-ink text-white hover:bg-muted",
+    variant === "primary" && "border-ink bg-ink text-surface hover:bg-muted",
     variant === "secondary" && "border-ink bg-surface text-ink hover:bg-wash",
     variant === "quiet" && "border-transparent text-ink underline-offset-4 hover:underline",
     className,
@@ -58,7 +58,7 @@ export function Tag({ tone = "neutral", children }: {
         tone === "neutral" && "border-transparent bg-wash text-muted",
         tone === "accent" && "border-ink bg-surface text-ink",
         tone === "coral" && "border-dashed border-ink bg-surface text-ink",
-        tone === "ai" && "border-ink bg-ink text-white",
+        tone === "ai" && "border-ink bg-ink text-surface",
       )}
     >
       {children}
@@ -99,7 +99,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
           onClick={() => onChange(option.value)}
           className={cx(
             "min-h-9 rounded-sm px-2 text-sm font-semibold sm:px-3",
-            option.value === value ? "bg-ink text-white" : "text-ink hover:bg-wash",
+            option.value === value ? "bg-ink text-surface" : "text-ink hover:bg-wash",
           )}
         >
           {option.label}
@@ -200,7 +200,7 @@ export function StageBar({ current, onSelect, locked = [] }: {
                 aria-hidden
                 className={cx(
                   "flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold",
-                  isCurrent ? "border-coral bg-coral text-white" : done ? "border-ink bg-ink text-white" : "border-line bg-surface text-muted",
+                  isCurrent ? "border-coral bg-coral text-surface" : done ? "border-ink bg-ink text-surface" : "border-line bg-surface text-muted",
                   isLocked && !isCurrent && "text-muted",
                 )}
               >

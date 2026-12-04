@@ -36,7 +36,7 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
             type="button"
             aria-pressed={idea.id === selectedId}
             onClick={() => onSelect(idea.id)}
-            className={`flex-1 rounded-sm px-1 py-1 text-left text-sm ${idea.id === selectedId ? "bg-ink text-white" : "hover:bg-wash"}`}
+            className={`flex-1 rounded-sm px-1 py-1 text-left text-sm ${idea.id === selectedId ? "bg-ink text-surface" : "hover:bg-wash"}`}
           >
             <span className="mr-1.5 font-semibold">{ideaNumber(session, idea.id)}</span>
             {idea.title}

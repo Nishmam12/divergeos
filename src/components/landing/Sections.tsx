@@ -4,6 +4,7 @@ import Link from "next/link";
 import { buttonClass } from "@/components/ui";
 import { demoSession } from "@/data/demo";
 import { sessionHref } from "@/lib/routes";
+import { ThemeToggle } from "@/components/shell/ThemeToggle";
 
 const container = "mx-auto max-w-6xl px-4";
 
@@ -12,6 +13,7 @@ export function LandingHeader() {
     <header className="border-b-[3px] border-ink bg-surface">
       <nav aria-label="Main" className={`${container} flex items-center gap-2 py-2`}>
         <Link href="/" className="mr-auto text-xl font-extrabold">DivergeOS</Link>
+        <ThemeToggle />
         <Link href="/app/" className={buttonClass("quiet")}>Sessions</Link>
         <Link href={sessionHref(demoSession)} className={buttonClass("secondary")}>Demo</Link>
       </nav>
@@ -144,10 +146,10 @@ export function UseCases() {
 
 export function ClosingCta() {
   return (
-    <section aria-labelledby="cta-heading" className="bg-ink text-white">
+    <section aria-labelledby="cta-heading" className="bg-ink text-surface">
       <div className={`${container} flex flex-wrap items-center justify-between gap-4 py-10`}>
         <h2 id="cta-heading" className="max-w-xl text-[1.625rem]">See it on a fictional team before you try your own.</h2>
-        <Link href={sessionHref(demoSession)} className={buttonClass("secondary", "border-white")}>Open the demo session</Link>
+        <Link href={sessionHref(demoSession)} className={buttonClass("secondary", "border-surface")}>Open the demo session</Link>
       </div>
     </section>
   );

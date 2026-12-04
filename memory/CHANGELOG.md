@@ -2,6 +2,7 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-04 · afnan · DV-20 dark mode: colour variables with a dark palette, header toggle (saved, follows system by default), print stays light; contrast test covers both themes and caught a desk focus ring that would vanish in dark. test 159/160 (known); e2e 67 passed, 5 skipped (new dark-mode spec); every screen checked by eye in dark at 1366 px.
 - 2026-12-04 · afnan · Published main (a77fbba) as static files to Afnan's Vercel account: https://divergeos.vercel.app (uploaded from `out/`, no Vercel add-ons). Live: /, /app/, demo workspace and analysis return 200; demo workspace loads with 0 console errors at 1366 px. Cloudflare still serves dd2c39e.
 - 2026-12-04 · afnan · DV-19 visual cues: numbered stage stepper (done, current, locked), coral Next step box, icons on tabs, card actions, origin tags and buttons; submitted chips; warnings on Not grouped ideas and lost directions; intervention progress dots; session step bars. Fixed a 33 px mobile overflow from the stepper. typecheck, lint, build, rule gate OK; test 151/152 (known); e2e 65 passed, 5 skipped. Screens checked by eye at 1366 and 390 px. Not published. Deck screenshots and the DV-11 take predate it.
 - 2026-12-04 · afnan · DV-10 pitch deck (12 slides, PPTX + PDF) from fresh 2x screenshots of the demo; `docs/claims.md` with four studies checked at their sources (two reworded, Meincke "37 of 45" dropped as unconfirmed). Validator passed; all slides rendered and checked by eye.

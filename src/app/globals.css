@@ -1,31 +1,66 @@
 @import "tailwindcss";
 
+/* Colour values live here so dark mode can swap them; @theme below points the utilities at them. */
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --paper: #ffffff;
+  --ink: #101114;
+  --muted: #4c5058;
+  --wash: #f3f4f6;
+  --line: #c9ccd2;
+  --coral: #a32d1f;
+  --desk: #2d4740;
+  --tray: #21352f;
+  --desk-line: #8fb0a5;
+  --desk-ink: #f3f6f2;
+  --cluster-4: #4a3aa7;
+}
+
+/* Screen only: print always uses the light colours. */
+@media screen {
+  :root.dark {
+    color-scheme: dark;
+    --surface: #121417;
+    --paper: #1a1d21;
+    --ink: #eceef1;
+    --muted: #a4a9b2;
+    --wash: #23272c;
+    --line: #444a52;
+    --coral: #f08a78;
+    --desk: #1d302a;
+    --tray: #15241f;
+    --desk-line: #6f9488;
+    --cluster-4: #8577e0;
+  }
+}
+
 @theme inline {
-  --color-surface: #ffffff;
-  --color-paper: #ffffff;
-  --color-ink: #101114;
-  --color-muted: #4c5058;
-  --color-wash: #f3f4f6;
-  --color-rule: #c9ccd2;
-  --color-line: #c9ccd2;
-  --color-accent: #101114;
-  --color-accent-soft: #f3f4f6;
-  /* Errors only. */
-  --color-coral: #a32d1f;
-  --color-coral-soft: #f3f4f6;
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-wash: var(--wash);
+  --color-rule: var(--line);
+  --color-line: var(--line);
+  --color-accent: var(--ink);
+  --color-accent-soft: var(--wash);
+  /* Errors and the "next step" cue. */
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--wash);
 
   /* The workspace desk. */
-  --color-desk: #2d4740;
-  --color-tray: #21352f;
-  --color-desk-line: #8fb0a5;
-  --color-desk-ink: #f3f6f2;
+  --color-desk: var(--desk);
+  --color-tray: var(--tray);
+  --color-desk-line: var(--desk-line);
+  --color-desk-ink: var(--desk-ink);
 
   /* Cluster colors, validated for color-vision deficiency. Never put text on them,
      and always name the cluster in text as well. */
   --color-cluster-1: #2a78d6;
   --color-cluster-2: #eb6834;
   --color-cluster-3: #1baf7a;
-  --color-cluster-4: #4a3aa7;
+  --color-cluster-4: var(--cluster-4);
   --color-cluster-other: #6b6f76;
 
   --font-sans: var(--font-schibsted), system-ui, sans-serif;
@@ -77,7 +112,7 @@ h3 {
 
 /* On the desk the ring is white; white cards on it keep the ink ring. */
 .on-desk :focus-visible {
-  outline-color: var(--color-surface);
+  outline-color: var(--color-desk-ink);
 }
 
 .on-desk .on-card :focus-visible {

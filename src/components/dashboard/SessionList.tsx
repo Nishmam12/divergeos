@@ -24,7 +24,7 @@ function HowItWorks() {
       <ol className="mt-2 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
         {HOW_STEPS.map(({ icon: Icon, text }, i) => (
           <li key={text} className="flex items-center gap-2">
-            <span aria-hidden className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+            <span aria-hidden className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-surface">
               <Icon className="size-4" />
               <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-coral text-[10px] font-bold">{i + 1}</span>
             </span>

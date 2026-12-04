@@ -309,7 +309,7 @@ export function Workspace() {
               return (
                 <li
                   key={p.id}
-                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border-2 px-3 text-sm font-semibold ${done ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink"} ${p.id === viewerId ? "outline-2 outline-offset-2 outline-coral" : ""}`}
+                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border-2 px-3 text-sm font-semibold ${done ? "border-ink bg-ink text-surface" : "border-line bg-surface text-ink"} ${p.id === viewerId ? "outline-2 outline-offset-2 outline-coral" : ""}`}
                 >
                   {done ? <CheckCircle2 aria-hidden className="size-4" /> : <Clock aria-hidden className="size-4" />}
                   {p.name}: {done ? "Submitted" : "Writing"}
