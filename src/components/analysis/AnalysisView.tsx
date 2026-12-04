@@ -209,6 +209,14 @@ export function AnalysisView() {
         <WhatDisappeared session={session} snapshot={snapshot} />
       </div>
 
+      {snapshot.directions && (
+        <NextStep
+          action={<Link href={sessionHref(session, "interventions")} className={buttonClass("primary")}>Go to the interventions</Link>}
+        >
+          see how the team could reopen the directions it moved away from.
+        </NextStep>
+      )}
+
       <Drawer open={methodOpen} onClose={() => setMethodOpen(false)} title="How this is computed">
         <Method session={session} />
       </Drawer>

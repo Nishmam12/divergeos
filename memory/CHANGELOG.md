@@ -2,6 +2,7 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-04 · daniel, merged by afnan · Analysis ends with a Next step button to the interventions (when themes exist), with an e2e test. typecheck, build, rule gate OK; lint 0 errors; test 159/160 (known remove.test.ts); e2e 69 passed, 5 skipped. Not published.
 - 2026-12-04 · afnan · DV-10 deck refresh: threads, map and intervention screenshots retaken from https://divergeos.vercel.app (DV-19 to DV-21 visuals); demo link now divergeos.vercel.app; build-phase slide adds multi-device sessions; test counts 67 browser tests. Validator passed; all 12 slides rendered and checked by eye.
 - 2026-12-04 · afnan · DV-21 final audit (3 parallel audits) and 9 fixes: report plural, duplicate theme names, Next-step button, dark threads legend, arrow screen-reader text, intervention progress label, unknown-stage guard, locked-tab contrast, dark drag shadow. test 159/160 (known); e2e 67 passed, 5 skipped.
 - 2026-12-04 · afnan · DV-20 dark mode: colour variables with a dark palette, header toggle (saved, follows system by default), print stays light; contrast test covers both themes and caught a desk focus ring that would vanish in dark. test 159/160 (known); e2e 67 passed, 5 skipped (new dark-mode spec); every screen checked by eye in dark at 1366 px.
