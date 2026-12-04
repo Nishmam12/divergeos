@@ -32,10 +32,10 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 
 ### Afnan (Member 3)
 - **Status:** PAUSED
-- **Task ID:** DV-18, DV-10 and the DV-11 recorder merged 2026-12-04 (#27, #28, #26). Next: DV-11 voiceover (and maybe a re-take showing the DV-18 guidance), on hold. Acting lead while Nishmam and Daniel travel
+- **Task ID:** DV-19 visual cues merged 2026-12-04 (#29), after DV-18, DV-10 and the DV-11 recorder (#27, #28, #26). Next: DV-11 voiceover and maybe a re-take showing the new visuals, on hold. Acting lead while Nishmam and Daniel travel
 - **Branch:**
 - **Claimed areas (paths):** docs/video/**, scripts/video/**
-- **Started / last update (UTC):** 2026-12-04 12:12
+- **Started / last update (UTC):** 2026-12-04 12:24
 - **Notes / blockers:** live site still serves dd2c39e; Nishmam publishes `main` on return.
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
