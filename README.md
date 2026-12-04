@@ -92,6 +92,37 @@ npm run test:e2e    # first time: npx playwright install chromium
 - Direction counts depend on how ideas were grouped. With few ideas, one regrouping changes the figures noticeably.
 - Diversity of ideas is not creativity, originality, quality or usefulness. DivergeOS does not score or rank people.
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## AI and third-party tools
+
+AI coding assistants helped write the code, tests, documentation and pitch deck. The tool is Claude Code (Anthropic). Commit trailers name Claude Opus 5.5 and Claude Sonnet 5.5. No other AI tool appears in the commit history.
+
+The demo data in `src/data/demo` is fictional and hand-labelled. It is not real participant data.
+
+Open-source tools used, from `package.json`:
+
+- Next.js: framework
+- React and React DOM: user interface
+- Framer Motion: animation
+- Lucide React: icons
+- Zustand: state
+- Tailwind CSS and @tailwindcss/turbopack: styling and build
+- TypeScript, with @types/node, @types/react and @types/react-dom: language and types
+- ESLint and eslint-config-next: linting
+- Vitest: unit tests
+- Playwright: browser tests
+- serve: static preview server
+
+Tools outside the project dependencies:
+
+- pptxgenjs: pitch deck generation
+- ffmpeg: video trimming
+
+The prototype makes no external API calls. `npm run rule-gate` checks the source for this.
+
 ## More
 
 - [Architecture and build-phase plan](docs/ARCHITECTURE.md)
