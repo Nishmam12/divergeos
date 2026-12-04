@@ -28,9 +28,9 @@ Times are in the trimmed mp4. They come from the recorder's `beat` log lines min
 | 1:06–1:12 | Analysis after the intervention, 3 of 4 | "The analysis updates. Three of the four starting directions are represented again." |
 | 1:12–1:24 | Report: summary, diversity comparison with the after-intervention column, interventions | "Then the report records it: where the team started, where it ended, and what changed after the intervention. Think together. Don't think alike." |
 
-## Checked on the take (2026-12-03 UTC, live site at dd2c39e)
-- ffprobe: H.264, 1366×768, yuv420p, 83.56 s.
+## Checked on the take (2026-12-04 UTC, https://divergeos.vercel.app at e8ad2a3)
+- ffprobe: H.264, 1366×768, yuv420p, 83.96 s.
 - The script passes: every expected number appears where the e2e judge path expects it.
-- A contact sheet with one frame every 5 s shows each beat framed as listed.
-- The "Illustrative demo data" banner is in frame on the landing page, on the analysis page before scrolling and after the intervention, and on the report. The narration says so in its first line.
-- The text is legible at 1366×768. Playwright's encoder makes it a little soft. If a sharper take is wanted, run the script headed and capture the window with `gpu-screen-recorder`.
+- Beat starts from the recorder log, minus the trim, are within 1 s of the table: 0:15.5, 0:25.8, 0:38.8, 0:47.0, 0:56.2, 1:06.5, 1:12.6, end 1:24.
+- A contact sheet with one frame every 5 s shows the current design (light mode) and each beat. Not watched in real time.
+- Playwright's encoder makes the text a little soft. If a sharper take is wanted, run the script headed and capture the window with `gpu-screen-recorder`.
