@@ -7,6 +7,7 @@ import { Button, buttonClass } from "@/components/ui";
 import { demoSession } from "@/data/demo";
 import { sessionHref } from "@/lib/routes";
 import { useAppStore } from "@/store";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function AppHeader() {
   const pathname = usePathname() ?? "";
@@ -20,12 +21,15 @@ export function AppHeader() {
         <Link href="/app/" className={buttonClass("quiet", "max-sm:px-2")}>Sessions</Link>
         <Link href="/app/new/" className={buttonClass("quiet", "max-sm:px-2")}>New session</Link>
         <Link href={sessionHref(demoSession)} className={buttonClass("quiet", "max-sm:px-2")}>Demo</Link>
-        {!pathname.startsWith("/app/session/local") && (
-          <Button variant="quiet" className="ml-auto" disabled={!hydrated} onClick={resetDemo}>
-            <RotateCcw aria-hidden className="size-4" />
-            Reset demo
-          </Button>
-        )}
+        <div className="ml-auto flex items-center gap-1">
+          {!pathname.startsWith("/app/session/local") && (
+            <Button variant="quiet" disabled={!hydrated} onClick={resetDemo}>
+              <RotateCcw aria-hidden className="size-4" />
+              Reset demo
+            </Button>
+          )}
+          <ThemeToggle />
+        </div>
       </nav>
     </header>
   );

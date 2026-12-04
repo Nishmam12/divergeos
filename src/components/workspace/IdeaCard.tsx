@@ -14,7 +14,7 @@ function Action(props: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type="button"
-      className="inline-flex min-h-9 items-center gap-1 rounded-md border-2 border-line px-2 text-sm font-semibold hover:bg-wash aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white aria-expanded:border-ink aria-expanded:bg-wash disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex min-h-9 items-center gap-1 rounded-md border-2 border-line px-2 text-sm font-semibold hover:bg-wash aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface aria-expanded:border-ink aria-expanded:bg-wash disabled:cursor-not-allowed disabled:opacity-50"
       {...props}
     />
   );

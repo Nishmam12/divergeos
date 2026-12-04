@@ -42,7 +42,7 @@ function ProgressTrack({ status }: { status: InterventionStatus }) {
             <span
               aria-hidden
               className={`flex size-5 items-center justify-center rounded-full border-2 ${
-                done ? "border-ink bg-ink text-white" : here ? "border-coral bg-coral text-white" : "border-line bg-surface"
+                done ? "border-ink bg-ink text-surface" : here ? "border-coral bg-coral text-surface" : "border-line bg-surface"
               }`}
             >
               {done ? <Check className="size-3" /> : dismissed && i === 1 ? <X className="size-3" /> : null}
