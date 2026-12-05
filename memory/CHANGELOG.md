@@ -4,6 +4,7 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-05 · afnan · README visual refresh: banner (YouTube thumbnail), badges, links to demo/video/deck, Mermaid stage flow, 7-screenshot gallery (`docs/readme/`, 0.9 MB JPEG copies of `scripts/deck/images`), demo-data note; live link now https://divergeos.vercel.app (Cloudflare build is stale). Rendered through GitHub's markdown API and checked as a screenshot.
 - 2026-12-05 · afnan · Team registered; Round 1 deadline moved to 2026-12-06 11:59 Dhaka (05:59 UTC), as reported by Afnan.
 - 2026-12-05 · afnan · DV-34 pitch video sped up 1.0755× (picture and voice; atempo keeps pitch) from 192.5 s to 179.0 s to fit the 3:00 limit. ffprobe: h264 1920×1080 30 fps 179.03 s, aac 178.98 s. Command recorded in `scripts/video/pitch/README.md`.
 - 2026-12-05 · afnan · DV-33 pitch video re-timed to the recorded voiceover (`docs/video/divergeos-voiceover.aac`): `Pitch.tsx`, `narration.json`, PITCH_SCRIPT and README updated; render `docs/video/divergeos-pitch.mp4` replaces the silent take (ffprobe: h264 1920×1080 + aac, 192.512 s). tsc + eslint pass. Website code unchanged since the 2230e92 publish, so https://divergeos.vercel.app already matches main.

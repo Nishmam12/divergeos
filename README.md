@@ -1,10 +1,59 @@
+<p align="center">
+  <img src="docs/readme/banner.jpg" alt="DivergeOS: Think together. Don't think alike." width="100%">
+</p>
+
+<p align="center">
+  <a href="https://divergeos.vercel.app"><img alt="Live demo" src="https://img.shields.io/badge/live_demo-divergeos.vercel.app-c9d3a8?style=flat-square&labelColor=2a2f26"></a>
+  <img alt="Aethermind 2026" src="https://img.shields.io/badge/Aethermind-2026-a9c9c2?style=flat-square&labelColor=2a2f26">
+  <img alt="SDG Target 4.4" src="https://img.shields.io/badge/SDG-Target_4.4-9fd1a4?style=flat-square&labelColor=2a2f26">
+  <img alt="Static prototype" src="https://img.shields.io/badge/Round_1-static_prototype-bdbbd8?style=flat-square&labelColor=2a2f26">
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-e3a58a?style=flat-square&labelColor=2a2f26"></a>
+</p>
+
+<p align="center">
+  <a href="https://divergeos.vercel.app"><b>Open the demo</b></a> ·
+  <a href="docs/video/divergeos-pitch.mp4"><b>Pitch video (3 min)</b></a> ·
+  <a href="docs/deck/DivergeOS-pitch.pdf"><b>Pitch deck (PDF)</b></a>
+</p>
+
 # DivergeOS
 
 **Think together. Don't think alike.**
 
 When a team refines its ideas with the same AI tools, those ideas can drift toward each other, and the unusual ones can quietly drop out. DivergeOS keeps the ideas people had on their own, records how each one changes, shows where the team has narrowed and what disappeared, and suggests ways to go back to it.
 
-Built for Aethermind 2026.
+Built for Aethermind 2026 by team **men-in-the-middle** (Nabil Ishmam, Quazi Unjurn Daniel, Afnan Mojumder), under SDG Target 4.4.
+
+## How a session runs
+
+```mermaid
+flowchart LR
+    A["1 · Independent thinking<br/>each person writes alone"] --> B["2 · Exploration<br/>share and group"]
+    B --> C["3 · AI refinement<br/>refine together"]
+    C --> D["4 · Analysis<br/>see what changed"]
+    D --> E["5 · Intervention<br/>revisit lost ideas"]
+    E --> F["6 · Synthesis<br/>wrap up and report"]
+    D -. "a direction disappeared" .-> E
+```
+
+## A look inside
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/readme/landing.jpg" alt="Landing page with the forest scene"><br><b>Landing.</b> Keep what people thought alone.</td>
+    <td width="50%"><img src="docs/readme/workspace.jpg" alt="Session workspace with the six stages"><br><b>Workspace.</b> Ideas move through six stages; each change is recorded.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/readme/map.jpg" alt="Idea map with the AI default zone"><br><b>Idea map.</b> Ideas drift into the grey AI default zone; rings mark directions that are gone.</td>
+    <td><img src="docs/readme/threads.jpg" alt="Threads view tracing each starting idea"><br><b>Threads.</b> Follow every starting idea to what it became.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/readme/guard.jpg" alt="Diversity Guard previewing an AI rewrite"><br><b>Diversity Guard.</b> See what an AI rewrite would do before accepting it.</td>
+    <td><img src="docs/readme/disappeared.jpg" alt="What disappeared list"><br><b>What disappeared.</b> Not represented is not the same as rejected.<br><br><img src="docs/readme/report-top.jpg" alt="Final session report"><br><b>Report.</b> A printable summary, before and after an intervention.</td>
+  </tr>
+</table>
+
+<sub>All screens show illustrative, hand-written demo data. Nothing here is live analysis.</sub>
 
 ## Where the project stands
 
@@ -23,7 +72,7 @@ Sessions created in the browser use `/app/session/local/` with `?id=` in the add
 
 ## Try the demo
 
-Live: https://divergeos.nabilishmam3.workers.dev
+Live: https://divergeos.vercel.app
 
 The sample session asks: *how might universities make research opportunities more accessible to undergraduates across departments?* Five fictional participants submit eight ideas, which the team then narrows to five concepts.
 
