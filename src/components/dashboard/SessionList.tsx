@@ -56,7 +56,9 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
             </span>
           </span>
           <span>{submitted} of {session.participants.length} submitted</span>
-          <span>{activeIdeaCount(session)} {activeIdeaCount(session) === 1 ? "idea" : "ideas"}</span>
+          {session.currentStage !== "independent" && (
+            <span>{activeIdeaCount(session)} {activeIdeaCount(session) === 1 ? "idea" : "ideas"}</span>
+          )}
           <span>Started {session.createdAt.slice(0, 10)}</span>
         </p>
       </div>
@@ -104,7 +106,7 @@ export function SessionList() {
           value={sessions.length}
           detail={`${sessions.filter((s) => s.isDemo).length} demo, ${sessions.filter((s) => !s.isDemo).length} of yours`}
         />
-        <MetricTile label="Ideas recorded" value={sessions.reduce((n, s) => n + s.ideas.length, 0)} detail="Across all sessions" />
+        <MetricTile label="Ideas recorded" value={sessions.reduce((n, s) => n + activeIdeaCount(s), 0)} detail="Across all sessions" />
         <MetricTile label="In progress" value={active.length} detail="Not yet finished" />
       </div>
       {sessions.every((s) => s.isDemo) && (

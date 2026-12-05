@@ -1,5 +1,5 @@
 import { DEMO_SESSION_ID, demoSession } from "@/data/demo";
-import type { ThinkingSession } from "@/types";
+import type { InterventionStatus, ThinkingSession } from "@/types";
 
 export interface SavedState {
   sessions: Record<string, ThinkingSession>;
@@ -20,14 +20,33 @@ export const freshState = (): SavedState => ({
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-const isSession = (value: unknown): value is ThinkingSession =>
-  isRecord(value) &&
-  typeof value.id === "string" &&
-  ["participants", "ideas", "evolutions", "clusters", "comments", "interventions", "guardPreviews", "parkedDirections"]
-    .every((key) => {
-      const list = value[key];
-      return Array.isArray(list) && list.every(isRecord);
-    });
+const isString = (value: unknown): value is string => typeof value === "string";
+const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every(isString);
+
+/** What screens read from each kind of record. A record missing these is dropped, not the session. */
+const RECORD_CHECKS: Record<string, (r: Record<string, unknown>) => boolean> = {
+  participants: (r) => isString(r.id) && isString(r.name),
+  ideas: (r) => isString(r.id) && isString(r.title) && strings(r.tags),
+  evolutions: (r) => strings(r.sourceIdeaIds) && isString(r.timestamp),
+  clusters: (r) => isString(r.id) && isString(r.name),
+  interventions: (r) => (INTERVENTION_STATUSES as readonly unknown[]).includes(r.status),
+  comments: () => true,
+  guardPreviews: () => true,
+  parkedDirections: () => true,
+};
+const INTERVENTION_STATUSES: readonly InterventionStatus[] = ["suggested", "accepted", "active", "completed", "dismissed"];
+
+/** Keeps a session whose own fields are sound, with only its sound records; undefined when it is not one. */
+function cleanSession(value: unknown): ThinkingSession | undefined {
+  if (!isRecord(value) || !["id", "title", "createdAt", "currentStage", "snapshotStage"].every((k) => isString(value[k]))) return;
+  const session = { ...value };
+  for (const [key, ok] of Object.entries(RECORD_CHECKS)) {
+    const list = value[key];
+    if (!Array.isArray(list)) return;
+    session[key] = list.filter((r) => isRecord(r) && ok(r));
+  }
+  return session as unknown as ThinkingSession;
+}
 
 /**
  * Browser storage is untrusted: keep only what still looks like a session, and
@@ -38,9 +57,10 @@ export function restore(saved: unknown): SavedState {
   if (!isRecord(saved) || !isRecord(saved.sessions)) return base;
   const sessions: SavedState["sessions"] = { ...base.sessions };
   for (const [id, session] of Object.entries(saved.sessions)) {
-    if (!isSession(session) || session.id !== id) continue;
+    const clean = cleanSession(session);
+    if (!clean || clean.id !== id) continue;
     if (id === DEMO_SESSION_ID && saved.demoHash !== DEMO_HASH) continue;
-    sessions[id] = session;
+    sessions[id] = clean;
   }
   const viewers = isRecord(saved.viewers)
     ? Object.fromEntries(Object.entries(saved.viewers).filter((e): e is [string, string] => typeof e[1] === "string"))

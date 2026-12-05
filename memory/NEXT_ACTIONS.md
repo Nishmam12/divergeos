@@ -1,6 +1,6 @@
 # Next Actions
 
-**DV-29 (2026-12-05):** **[Lead]** review and merge the DV-29 PR (protected paths, Opus-reviewed). It fixes the three findings in `docs/handover/DV-28_PROTECTED_FINDINGS.md` (on the DV-28 branch).
+**DV-28 and DV-29 (2026-12-05):** merged to `main` by Afnan (acting lead), not published. **[Nishmam on return]** look over PR #52 (protected paths, Opus-reviewed); publish `main` (`docs/DEPLOY.md`).
 
 **DV-27 (2026-12-05):** merged to `main`, not published (`docs/DEPLOY.md`). Open question: the page behind a dialog still scrolls with the wheel (browser behaviour, also without Lenis).
 

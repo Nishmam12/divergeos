@@ -17,3 +17,7 @@ Merged to `main` (PR #48). The live site is unchanged until published.
 
 ## DV-27 (2026-12-05)
 - DV-27 smooth scroll (Lenis wheel glide, in-page links glide, off under reduced motion) and light mode removed (always dark on screen; light palette kept for print). Merged to `main` (PR #50); the live site is unchanged until published.
+
+## DV-28 (2026-12-05)
+- Webpage fixes from Afnan's audit, in review (`afnan/DV-28-web-fixes`). Checked 2026-12-05: Cloudflare (workers.dev) serves the `39dedc9` build (DV-26 and DV-27 are live there), which supersedes the "serves dd2c39e" lines above; Vercel still serves the pre-Sylva build. Open protected-path defects for the lead: `docs/handover/DV-28_PROTECTED_FINDINGS.md`.
+- DV-28 and DV-29 merged to `main` (PRs #51, #52) by Afnan as acting lead; not published. Combined tree (DV-28 + DV-29 on main): npm ci; typecheck, lint, rule gate OK; unit 179/179 on Node 24.23; e2e 87 passed, 5 skipped.

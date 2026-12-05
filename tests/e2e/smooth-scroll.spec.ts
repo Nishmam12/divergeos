@@ -69,6 +69,19 @@ test('a tall dialog scrolls its own content', async ({ page }) => {
   expect(await scrollY(page)).toBe(before);
 });
 
+test('the page behind an open dialog does not scroll', async ({ page }) => {
+  await page.goto(`${DEMO}/`);
+  await expect.poll(() => smooth(page)).toBe(true);
+  await page.getByRole('button', { name: 'Add an idea' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  // Clicking the button may itself have scrolled the page: measure from here.
+  const before = await scrollY(page);
+  await page.mouse.move(2, 2);
+  await page.mouse.wheel(0, 800);
+  await page.waitForTimeout(600);
+  expect(await scrollY(page)).toBe(before);
+});
+
 test('reduced motion keeps ordinary scrolling', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');

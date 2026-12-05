@@ -18,7 +18,7 @@ export function SmoothScroll() {
       const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
       if (!target) return;
       event.preventDefault();
-      history.pushState(null, "", link.hash);
+      if (link.hash !== location.hash) history.pushState(null, "", link.hash);
       target.dataset.glideTarget = "";
       // Keyboard users carry on from the section, as they would after a jump.
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");

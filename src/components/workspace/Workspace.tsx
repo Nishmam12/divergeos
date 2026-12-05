@@ -100,7 +100,14 @@ export function Workspace() {
   const aside = independent ? [] : setAsideIdeas(session);
   const selection = mergeIds.filter((id) => ideas.some((i) => i.id === id));
   const ungrouped = ideas.some((i) => !session.clusters.some((c) => c.id === i.clusterId));
-  const close = () => { setFormError(undefined); setEditing(null); };
+  /** The selection before a drop opened the merge form; put back if the form is cancelled. */
+  const beforeDrop = useRef<string[] | null>(null);
+  const close = () => {
+    if (beforeDrop.current) setMergeIds(beforeDrop.current);
+    beforeDrop.current = null;
+    setFormError(undefined);
+    setEditing(null);
+  };
 
   function moveTo(stage: SessionStage) {
     const move = stageMove(session, stage);
@@ -140,6 +147,7 @@ export function Workspace() {
       if (next === session) return setFormError("These ideas can't be merged. Pick two or more that are still active.");
       update(() => next);
       setMergeIds([]);
+      beforeDrop.current = null;
     }
     close();
   }
@@ -183,6 +191,7 @@ export function Workspace() {
     const action = dropAction(session, ideaId, target);
     if (action.kind === "move") update((s) => assignCluster(s, ideaId, action.clusterId));
     else if (action.kind === "merge") {
+      beforeDrop.current = selection;
       setMergeIds(action.ids);
       setFormError(undefined);
       setEditing({ mode: "merge" });
@@ -440,7 +449,7 @@ export function Workspace() {
 
       <Modal
         open={editing !== null}
-        onClose={() => setEditing(null)}
+        onClose={close}
         title={editing?.mode === "edit" ? "Edit idea" : editing?.mode === "merge" ? "Merge ideas" : "Add an idea"}
       >
         {editing && (

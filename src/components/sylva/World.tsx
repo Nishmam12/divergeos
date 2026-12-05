@@ -3,6 +3,7 @@
 // The world behind every page: scene colour and light, three guides, the forest floor and drifting pollen.
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { useStill } from "./motion";
 
 export function World() {
   // The workspace stays still, so nothing moves behind the cards being dragged.
@@ -21,10 +22,11 @@ export function World() {
 /** A few dozen motes on a canvas, about 30 frames a second. Off under reduced motion. */
 function Motes() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const still = useStill();
   useEffect(() => {
     const canvas = ref.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!canvas || !ctx || still) return;
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -77,9 +79,10 @@ function Motes() {
     document.addEventListener("visibilitychange", visibility);
     return () => {
       cancelAnimationFrame(frame);
+      ctx.clearRect(0, 0, width, height);
       removeEventListener("resize", size);
       document.removeEventListener("visibilitychange", visibility);
     };
-  }, []);
+  }, [still]);
   return <canvas ref={ref} className="world-motes" />;
 }
