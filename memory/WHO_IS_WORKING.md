@@ -15,11 +15,11 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** DONE
-- **Task ID:** DV-26 merged to main (PR #48)
-- **Branch:**
-- **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-05 07:38
+- **Status:** ACTIVE
+- **Task ID:** DV-27 smooth scrolling (Lenis)
+- **Branch:** nishmam/DV-27-smooth-scroll
+- **Claimed areas (paths):** package.json, package-lock.json, src/app/**, src/components/**, tests/**, memory/**, docs/**
+- **Started / last update (UTC):** 2026-12-05 07:58
 - **Notes / blockers:** not published yet; video, deck screenshots and pitch render to be redone.
 
 ### Daniel (Member 2)
