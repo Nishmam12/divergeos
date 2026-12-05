@@ -24,7 +24,7 @@ Merged to `main` (PR #48). The live site is unchanged until published.
 
 ## DV-31 (2026-12-05)
 - DV-32: deck and video restyled to Sylva with fresh screenshots and a new demo take (branch `afnan/DV-32-sylva-pitch`).
-- Pitch deck (`docs/deck/`, 7 pages) and Remotion video (`docs/video/divergeos-pitch.mp4`, 192.5 s, voiced; DV-33) now use SDG Target 4.4 (skills for employment) and team name men-in-the-middle. Voiceover done (DV-33); YouTube and Drive uploads pending.
+- Pitch deck (`docs/deck/`, 7 pages) and Remotion video (`docs/video/divergeos-pitch.mp4`, 179.0 s, voiced; DV-33/34) now use SDG Target 4.4 (skills for employment) and team name men-in-the-middle. Voiceover done (DV-33); YouTube and Drive uploads pending.
 
 ## DV-30 (2026-12-05)
 - Fixed the remaining known defects listed above (draft delete, drag on window blur, thread picture same-stage return, narrow tab stops and text, stale Brought back notice, field border contrast, 12 px tags, Move or mark wording, held-card ring). typecheck, lint (0 errors), rule gate OK; unit 182/182 on Node 24.23; e2e 93 passed, 7 skipped. Each new test (3 unit, 4 browser) failed without its fix. Merged to `main` and published to Vercel by Afnan (acting lead). Still open: real-phone check; print checked in headless Chromium only; Cloudflare (workers.dev) not republished.
