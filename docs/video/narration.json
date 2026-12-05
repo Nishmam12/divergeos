@@ -15,15 +15,16 @@
       ] },
     { "id": "demo", "section": "How it works", "start": 30, "end": 114, "video": "divergeos-demo-dv11.mp4",
       "lines": [
-        { "at": 30, "text": "Eight ideas went in. Where did they go? DivergeOS follows a team's ideas from the moment each person writes them alone, through AI-assisted rewrites, to the final concepts." },
-        { "at": 39.5, "text": "Everything you'll see is illustrative demo data." },
-        { "at": 45.5, "text": "This is a fictional student team. Their ideas sit in themes, and two have been set aside: research shadowing, and open dataset challenges." },
-        { "at": 55.8, "text": "The analysis replays the session. The team started with four directions. By the end, only two are still represented, and 80% of the grouped ideas sit in one of them." },
-        { "at": 68.8, "text": "On the map, the final ideas cluster inside the AI default zone, marked by hand-written samples of generic AI answers." },
-        { "at": 77, "text": "Here is what disappeared, and where. Not represented isn't the same as rejected. It's a prompt to check the choice." },
-        { "at": 86.2, "text": "DivergeOS suggests ways back. The team accepts one: revisit research shadowing. Completing it adds a new idea, cross-department shadowing weeks." },
-        { "at": 96.5, "text": "The analysis updates. Three of the four starting directions are represented again." },
-        { "at": 102.6, "text": "The report records it: where the team started, where it ended, and what changed after the intervention." }
+        { "at": 30, "text": "Eight ideas went in. Where did they go? Everything you'll see is illustrative demo data." },
+        { "at": 36.2, "text": "DivergeOS follows a team's ideas from the moment each person writes them alone, through AI-assisted rewrites, to the final concepts." },
+        { "at": 45.1, "text": "This is a fictional student team. Their ideas sit in themes, and two are set aside: research shadowing, and open dataset challenges." },
+        { "at": 54.4, "text": "The analysis replays the session. The team started with four directions. By the end, only two are still represented, and 80% of the grouped ideas sit in one of them." },
+        { "at": 67.6, "text": "On the map, the final ideas cluster inside the AI default zone, marked by hand-written samples of generic AI answers." },
+        { "at": 75.8, "text": "Here is what disappeared, and where. Not represented isn't the same as rejected. It's a prompt to check the choice." },
+        { "at": 85, "text": "DivergeOS suggests ways back. The team accepts one: revisit research shadowing." },
+        { "at": 90.3, "text": "Completing it adds a new idea, cross-department shadowing weeks." },
+        { "at": 95.4, "text": "The analysis updates. Three of the four starting directions are represented again." },
+        { "at": 101.4, "text": "The report records it: where the team started, where it ended, and what changed after the intervention." }
       ] },
     { "id": "architecture", "section": "Architecture and tech", "start": 114, "end": 145,
       "lines": [

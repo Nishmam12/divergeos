@@ -34,15 +34,16 @@ The voice is a team member, not AI, so rule 7.2 asks for no label. If an AI voic
 
 | Starts | Line |
 |---|---|
-| 0:30 | Eight ideas went in. Where did they go? DivergeOS follows a team's ideas from the moment each person writes them alone, through AI-assisted rewrites, to the final concepts. |
-| 0:39 | Everything you'll see is illustrative demo data. |
-| 0:45 | This is a fictional student team. Their ideas sit in themes, and two have been set aside: research shadowing, and open dataset challenges. |
-| 0:55 | The analysis replays the session. The team started with four directions. By the end, only two are still represented, and 80% of the grouped ideas sit in one of them. |
-| 1:08 | On the map, the final ideas cluster inside the AI default zone, marked by hand-written samples of generic AI answers. |
-| 1:17 | Here is what disappeared, and where. Not represented isn't the same as rejected. It's a prompt to check the choice. |
-| 1:26 | DivergeOS suggests ways back. The team accepts one: revisit research shadowing. Completing it adds a new idea, cross-department shadowing weeks. |
-| 1:36 | The analysis updates. Three of the four starting directions are represented again. |
-| 1:42 | The report records it: where the team started, where it ended, and what changed after the intervention. |
+| 0:30 | Eight ideas went in. Where did they go? Everything you'll see is illustrative demo data. |
+| 0:36 | DivergeOS follows a team's ideas from the moment each person writes them alone, through AI-assisted rewrites, to the final concepts. |
+| 0:45 | This is a fictional student team. Their ideas sit in themes, and two are set aside: research shadowing, and open dataset challenges. |
+| 0:54 | The analysis replays the session. The team started with four directions. By the end, only two are still represented, and 80% of the grouped ideas sit in one of them. |
+| 1:07 | On the map, the final ideas cluster inside the AI default zone, marked by hand-written samples of generic AI answers. |
+| 1:15 | Here is what disappeared, and where. Not represented isn't the same as rejected. It's a prompt to check the choice. |
+| 1:25 | DivergeOS suggests ways back. The team accepts one: revisit research shadowing. |
+| 1:30 | Completing it adds a new idea, cross-department shadowing weeks. |
+| 1:35 | The analysis updates. Three of the four starting directions are represented again. |
+| 1:41 | The report records it: where the team started, where it ended, and what changed after the intervention. |
 
 ## 1:54–2:25 · Architecture and tech
 
