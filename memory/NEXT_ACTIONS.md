@@ -1,8 +1,8 @@
 # Next Actions
 
-**DV-27 (2026-12-05):** merged to `main`, not published (`docs/DEPLOY.md`). Open question: the page behind a dialog still scrolls with the wheel (browser behaviour, also without Lenis).
+**DV-27 (2026-12-05):** merged and published. Open question: the page behind a dialog still scrolls with the wheel (browser behaviour, also without Lenis).
 
-**DV-26 (2026-12-05):** merged to `main`, not yet published (`docs/DEPLOY.md`). The lead said the video will be redone: re-shoot the DV-11 take (beat 1 needs a new path, Afnan's claim), the DV-23 screenshots and the DV-25 pitch render.
+**DV-26 (2026-12-05):** merged to `main`, published. The lead said the video will be redone: re-shoot the DV-11 take (beat 1 needs a new path, Afnan's claim), the DV-23 screenshots and the DV-25 pitch render.
 
 - **[Lead]** DV-26 Sylva: look at it, decide when to merge (before or after submission), then retarget PR #47 to `main`, merge it once and close #42 to #46 (merging the stacked PRs as they are would not reach `main`), and accept or reject ADR-0004. Re-shoot the video and deck screenshots if merged before submitting.
 0. **[Nishmam on return]** Publish `main` to Cloudflare (`docs/DEPLOY.md`); DV-18 and DV-19 are merged but not live.

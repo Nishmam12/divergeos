@@ -34,6 +34,7 @@ Leave Web Analytics and other dashboard add-ons off. The app tells users nothing
 
 | Published (UTC) | Commit | Worker version |
 |---|---|---|
+| 2026-12-05 08:30 | 39dedc9 (smooth scroll, dark only, DV-27) | `4713de51-4cc8-4c39-b27e-8d78f039ad4e` |
 | 2026-12-05 07:50 | 774fd3f (Sylva design, DV-26) | `4250db22-2a8d-41e0-9351-eeeeb92a2054` |
 | 2026-12-03 18:44 | dd2c39e (design v2) | `0a16a48c-46cb-4575-b76c-1021e8ce8824` |
 | 2026-12-03 | tag `design-v1` (first design) | `9e9d4ba4-4bd8-4341-88f1-5450a32a2aad` |
