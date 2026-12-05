@@ -1,11 +1,13 @@
 "use client";
 
 // The pre-rendered film of the three.js moss scene: the intro once, then the loop.
-// Under reduced motion only the still poster loads.
+// While still (reduced motion, or paused by the visitor) only the poster shows.
 import { useEffect, useRef } from "react";
+import { useStill } from "./motion";
 
 export function HeroFilm() {
   const ref = useRef<HTMLDivElement>(null);
+  const still = useStill();
 
   useEffect(() => {
     const film = ref.current;
@@ -13,8 +15,9 @@ export function HeroFilm() {
     const poster = film.querySelector("img")!;
     const [intro, loop] = film.querySelectorAll("video");
     const base = `/sylva/film/${innerWidth < 860 || innerHeight > innerWidth ? "narrow" : "desktop"}`;
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let current: HTMLVideoElement | null = null;
+    // Resumes where it left off when motion comes back.
+    let current: HTMLVideoElement | null = loop.getAttribute("src") ? loop : intro.getAttribute("src") ? intro : null;
+    let visible = true;
     // Autoplay can be refused (battery saver): the poster then simply stays.
     const play = (video: HTMLVideoElement) => {
       current = video;
@@ -33,20 +36,26 @@ export function HeroFilm() {
     };
 
     const sync = () => {
-      if (document.hidden) return current?.pause();
       if (!poster.getAttribute("src")) poster.src = `${base}-poster.webp`;
-      if (calm) return;
+      if (document.hidden || !visible || still) return current?.pause();
       if (current) return play(current);
       intro.src = `${base}-intro.h264.mp4`;
       play(intro);
     };
+    // Nothing to watch once the film has scrolled away.
+    const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    seen.observe(film);
     document.addEventListener("visibilitychange", sync);
     sync();
     return () => {
+      seen.disconnect();
       document.removeEventListener("visibilitychange", sync);
       current?.pause();
     };
-  }, []);
+  }, [still]);
 
   return (
     <div ref={ref} className="hero-film" aria-hidden="true">

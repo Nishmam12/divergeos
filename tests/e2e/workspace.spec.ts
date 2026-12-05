@@ -110,9 +110,8 @@ test.describe('dragging a card by its strip', () => {
     const dialog = page.getByRole('dialog', { name: 'Merge ideas' });
     await expect(dialog).toContainText('Merging 2 ideas');
     await dialog.getByRole('button', { name: 'Close' }).click();
-    await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(2);
-    await expect(page.getByRole('checkbox', { name: `Select ${MICRO} to merge` })).toBeChecked();
-    await expect(page.getByRole('checkbox', { name: `Select ${PLATFORM} to merge` })).toBeChecked();
+    // Closing the form puts the earlier selection (none) back.
+    await expect(page.getByRole('checkbox', { checked: true })).toHaveCount(0);
   });
 
   test('onto the bar asks before setting it aside', async ({ page }) => {
@@ -169,4 +168,19 @@ test('a dismissed intervention stays fully readable', async ({ page }) => {
   await expect(card).toContainText('Dismissed');
   // Fading the whole card took its muted text below 4.5:1; the tag already says it was dismissed.
   await expect(card).toHaveCSS('opacity', '1');
+});
+
+test('a text selection released on the backdrop keeps the dialog and its draft', async ({ page }) => {
+  await page.goto(`${DEMO}/`);
+  await page.getByRole('button', { name: 'Add an idea' }).click();
+  const dialog = page.getByRole('dialog');
+  const title = dialog.getByLabel('Title');
+  await title.fill('A draft worth keeping');
+  const box = (await title.boundingBox())!;
+  await page.mouse.move(box.x + 20, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(2, 2, { steps: 8 });
+  await page.mouse.up();
+  await expect(dialog).toBeVisible();
+  await expect(title).toHaveValue('A draft worth keeping');
 });

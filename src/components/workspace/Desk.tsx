@@ -7,7 +7,7 @@ import { clusterColor } from "@/components/ui";
 import type { Idea, ThinkingSession } from "@/types";
 import type { DeskColumn } from "./rules";
 
-// `on-desk` keeps the light-on-dark colours of the desk in both themes.
+// `on-desk` keeps the light-on-dark colours of the desk, whatever surrounds it.
 const surface = "on-desk rounded-lg bg-desk p-2 text-desk-ink sm:p-3 print:bg-white print:p-0 print:text-ink";
 
 function emptyText(column: DeskColumn): string {
