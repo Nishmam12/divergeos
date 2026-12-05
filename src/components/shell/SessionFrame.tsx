@@ -73,7 +73,7 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
       <header className="mb-5">
         <h1 className="text-[1.625rem] sm:text-[2.5rem] sm:leading-tight print:text-2xl">{session.title}</h1>
         <p className="mt-2 max-w-3xl text-prose">{session.problemStatement}</p>
-        <nav aria-label="Session" className="no-print panel-surface mt-4 flex w-fit max-w-full gap-1 overflow-x-auto p-1.5">
+        <nav aria-label="Session" className="no-print panel-surface mt-4 flex w-fit max-w-full flex-wrap gap-1 p-1.5">
           {VIEWS.map(({ view, label, Icon }) => {
             const current = view === activeView;
             const locked = view !== "" && session.currentStage === "independent";

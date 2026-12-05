@@ -1,5 +1,6 @@
 // Static, server-rendered sections of the landing page. Copy is qualitative on purpose:
 // no research statistics until DV-10 has read each source (see docs/claims.md).
+import { BrandMark } from "@/components/shell/BrandMark";
 import Link from "next/link";
 import { buttonClass } from "@/components/ui";
 import { demoSession } from "@/data/demo";
@@ -10,9 +11,12 @@ const container = "mx-auto max-w-6xl px-4";
 
 export function LandingHeader() {
   return (
-    <header className="border-b-[3px] border-ink bg-surface">
+    <header className="border-b border-line-soft bg-header">
       <nav aria-label="Main" className={`${container} flex items-center gap-2 py-2`}>
-        <Link href="/" className="mr-auto text-xl font-extrabold">DivergeOS</Link>
+        <Link href="/" className="mr-auto flex items-center gap-2.5 text-lg text-ink-bright">
+          <BrandMark />
+          DivergeOS
+        </Link>
         <ThemeToggle />
         <Link href="/app/" className={buttonClass("quiet")}>Sessions</Link>
         <Link href={sessionHref(demoSession)} className={buttonClass("secondary")}>Demo</Link>
@@ -36,7 +40,7 @@ const PROBLEM = [
   },
 ];
 
-const section = `${container} grid gap-x-10 gap-y-5 border-t-2 border-ink py-12 sm:py-16 lg:grid-cols-[20rem_1fr]`;
+const section = `${container} grid gap-x-10 gap-y-5 border-t border-line-strong py-12 sm:py-16 lg:grid-cols-[20rem_1fr]`;
 const heading = "text-[1.625rem] sm:text-[2.5rem] sm:leading-tight";
 
 export function Problem() {
@@ -77,7 +81,7 @@ export function Workflow() {
       <ol className="divide-y divide-line">
         {STEPS.map((step, index) => (
           <li key={step.title} className="flex gap-5 py-4 first:pt-0">
-            <span aria-hidden className="w-8 shrink-0 text-[2.5rem] font-extrabold leading-none">{index + 1}</span>
+            <span aria-hidden className="w-8 shrink-0 text-[2.5rem] font-light leading-none text-lichen">{index + 1}</span>
             <div className="min-w-0">
               <h3 className="text-[1.25rem]">{step.title}</h3>
               <p className="mt-1 max-w-2xl text-muted">{step.body}</p>
@@ -106,12 +110,12 @@ export function Features() {
         <dl className="divide-y divide-line">
           {FEATURES.map((feature) => (
             <div key={feature.title} className="grid gap-x-6 py-3 first:pt-0 sm:grid-cols-[16rem_1fr]">
-              <dt className="font-bold">{feature.title}</dt>
+              <dt className="font-medium">{feature.title}</dt>
               <dd className="text-muted">{feature.body}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-6 max-w-2xl border-l-4 border-ink bg-wash px-3 py-2 text-sm">
+        <p className="mt-6 max-w-2xl rounded-md border border-line-soft bg-wash px-3.5 py-2.5 text-sm">
           Team level only: DivergeOS has no per-person creativity scores, rankings or leaderboards. Spread between ideas is a
           signal to look at, not a measure of quality. In this prototype these features run on hand-written demo data; live
           analysis arrives in the build phase.
@@ -135,7 +139,7 @@ export function UseCases() {
       <dl className="divide-y divide-line">
         {USES.map((use) => (
           <div key={use.title} className="grid gap-x-6 py-3 first:pt-0 sm:grid-cols-[16rem_1fr]">
-            <dt className="font-bold">{use.title}</dt>
+            <dt className="font-medium">{use.title}</dt>
             <dd className="text-muted">{use.body}</dd>
           </div>
         ))}

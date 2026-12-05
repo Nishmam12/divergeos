@@ -19,14 +19,14 @@ const HOW_STEPS: { icon: LucideIcon; text: string }[] = [
 
 function HowItWorks() {
   return (
-    <section aria-label="How a session works" className="border-2 border-ink bg-surface p-3">
-      <h2 className="text-sm font-semibold">How a session works</h2>
+    <section aria-label="How a session works" className="panel-surface p-4">
+      <h2 className="text-sm font-medium">How a session works</h2>
       <ol className="mt-2 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
         {HOW_STEPS.map(({ icon: Icon, text }, i) => (
           <li key={text} className="flex items-center gap-2">
-            <span aria-hidden className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-surface">
+            <span aria-hidden className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-line-strong bg-overlay text-lichen">
               <Icon className="size-4" />
-              <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-coral text-[10px] font-bold">{i + 1}</span>
+              <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-coral text-[10px] font-medium text-surface">{i + 1}</span>
             </span>
             {text}
           </li>
@@ -51,7 +51,7 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
             Step {step} of {SESSION_STAGES.length} · {STAGE_LABEL[session.currentStage] ?? "Unknown step"}
             <span aria-hidden className="flex gap-0.5">
               {SESSION_STAGES.map((stage, i) => (
-                <span key={stage} className={`h-1.5 w-4 ${i < step ? "bg-ink" : "bg-line"}`} />
+                <span key={stage} className={`h-1.5 w-4 rounded-pill ${i < step ? "bg-lichen" : "bg-line"}`} />
               ))}
             </span>
           </span>
@@ -75,8 +75,8 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
 function Group({ title, sessions, onDelete }: { title: string; sessions: ThinkingSession[]; onDelete: (session: ThinkingSession) => void }) {
   if (sessions.length === 0) return null;
   return (
-    <section aria-label={title} className="border-t-2 border-ink pt-3">
-      <h2 className="text-lg font-semibold">{title}</h2>
+    <section aria-label={title} className="panel-surface p-4 sm:p-5">
+      <h2 className="text-lg font-medium">{title}</h2>
       <ul>
         {sessions.map((session) => <SessionCard key={session.id} session={session} onDelete={() => onDelete(session)} />)}
       </ul>

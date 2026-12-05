@@ -158,15 +158,15 @@ export function Threads({ session, stage, onSelect }: {
       >
         {layout.bands.map((band) => (
           <g key={band.name}>
-            <rect x={FIRST_X - 30} y={band.y} width={WIDTH - FIRST_X + 30} height={band.height} fill="var(--color-wash)" />
+            <rect x={FIRST_X - 30} y={band.y} width={WIDTH - FIRST_X + 30} height={band.height} fill="var(--color-inset)" />
             <rect x={FIRST_X - 30} y={band.y} width={6} height={band.height} fill={clusterColor(session.clusters, band.clusterId)} />
-            <text x={WIDTH - 10} y={band.y + (narrow ? 26 : 17)} textAnchor="end" fontSize={narrow ? 24 : 13} fontWeight={700} fill="var(--color-muted)">
+            <text x={WIDTH - 10} y={band.y + (narrow ? 26 : 17)} textAnchor="end" fontSize={narrow ? 24 : 13} fontWeight={500} fill="var(--color-muted)">
               {band.name}
             </text>
           </g>
         ))}
         {model.stages.slice(0, upTo + 1).map((s, i) => (
-          <text key={s} x={layout.x(i)} y={20} textAnchor={i === 0 ? "start" : i === model.stages.length - 1 ? "end" : "middle"} fontSize={narrow ? 22 : 14} fontWeight={700} fill="var(--color-ink)">
+          <text key={s} x={layout.x(i)} y={20} textAnchor={i === 0 ? "start" : i === model.stages.length - 1 ? "end" : "middle"} fontSize={narrow ? 22 : 14} fontWeight={500} fill="var(--color-ink)">
             {SNAPSHOT_LABEL[s]}
           </text>
         ))}
@@ -197,16 +197,16 @@ export function Threads({ session, stage, onSelect }: {
               )}
               <Line session={session} model={model} layout={layout} thread={thread} upTo={upTo} />
               {narrow ? (
-                <text x={NARROW_LEFT + 8} y={y + 9} fontSize={28} fontWeight={800} fill="var(--color-ink)">{thread.label}</text>
+                <text x={NARROW_LEFT + 8} y={y + 9} fontSize={28} fontWeight={500} fill="var(--color-ink)">{thread.label}</text>
               ) : (
                 first <= 0 && (
-                  <text x={FIRST_X - 40} y={y + 5} textAnchor="end" fontSize={15} fontWeight={600} fill="var(--color-ink)">
+                  <text x={FIRST_X - 40} y={y + 5} textAnchor="end" fontSize={15} fontWeight={400} fill="var(--color-ink)">
                     {shorten(idea(thread.rootId)?.title ?? "", 40)}
                   </text>
                 )
               )}
               {!narrow && first > 0 && (
-                <text x={layout.x(first)} y={y - 16} textAnchor="middle" fontSize={13} fontWeight={600} fill="var(--color-ink)">
+                <text x={layout.x(first)} y={y - 16} textAnchor="middle" fontSize={13} fontWeight={400} fill="var(--color-ink)">
                   {shorten(idea(thread.rootId)?.title ?? "", 30)}
                 </text>
               )}
@@ -242,22 +242,22 @@ export function Threads({ session, stage, onSelect }: {
         ))}
       </ol>
 
-      <div aria-live="polite" className="mt-3 min-h-28 border-t-2 border-ink pt-3 text-sm">
+      <div aria-live="polite" className="mt-3 min-h-28 border-t border-line-strong pt-3 text-sm">
         {!active || !from ? (
           <p className="text-muted">Point at, tab to or tap a line to follow one idea.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <p className="text-muted">Started as</p>
-              <p className="font-semibold">{from.title}</p>
+              <p className="font-medium">{from.title}</p>
               <p className="text-muted">{from.description}</p>
             </div>
             {stoppedHere || !to ? (
-              <p className="font-semibold">{active.sentence}</p>
+              <p className="font-medium">{active.sentence}</p>
             ) : (
               <div>
                 <p className="text-muted">{to.id === from.id ? "Still" : "Became"}</p>
-                <p className="font-semibold">{to.title}</p>
+                <p className="font-medium">{to.title}</p>
                 <p className="text-muted">
                   {to.id === from.id ? "Unchanged so far." : `${to.description} (${ORIGIN_LABEL[to.originType]})`}
                 </p>

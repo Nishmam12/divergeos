@@ -83,7 +83,7 @@ export function AnalysisView() {
       <DemoDataBanner isDemo={session.isDemo} />
 
       <div className="space-y-3">
-        <h2 aria-live="polite" className="max-w-3xl text-[1.625rem] font-extrabold leading-tight sm:text-[2.5rem]">
+        <h2 aria-live="polite" className="max-w-3xl text-[1.625rem] font-light leading-tight tracking-tight text-ink-bright sm:text-[2.5rem]">
           {headline(session, snapshot)}
         </h2>
         {!snapshot.directions && (
@@ -121,11 +121,11 @@ export function AnalysisView() {
         </div>
         {snapshot.directions && (
           <div className="no-print text-sm text-muted">
-            <p className="font-semibold text-ink">How to read this</p>
+            <p className="font-medium text-ink">How to read this</p>
             <ol className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
               {["Start with the headline", "Follow each starting idea in the threads", "Check What disappeared at the bottom"].map((text, i) => (
                 <li key={text} className="flex items-center gap-2">
-                  <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-surface">{i + 1}</span>
+                  <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full border border-line-strong text-xs text-lichen">{i + 1}</span>
                   {text}
                 </li>
               ))}

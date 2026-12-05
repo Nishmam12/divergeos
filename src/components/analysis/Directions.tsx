@@ -36,9 +36,9 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
             type="button"
             aria-pressed={idea.id === selectedId}
             onClick={() => onSelect(idea.id)}
-            className={`flex-1 rounded-sm px-1 py-1 text-left text-sm ${idea.id === selectedId ? "bg-ink text-surface" : "hover:bg-wash"}`}
+            className={`flex-1 rounded-sm px-1.5 py-1 text-left text-sm ${idea.id === selectedId ? "bg-ink text-surface" : "hover:bg-overlay-hover"}`}
           >
-            <span className="mr-1.5 font-semibold">{ideaNumber(session, idea.id)}</span>
+            <span className="mr-1.5 font-medium">{ideaNumber(session, idea.id)}</span>
             {idea.title}
           </button>
           <span className="mt-1 shrink-0">
@@ -66,8 +66,8 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
           return (
             <li key={cluster.id} className={lost ? "border-l-2 border-dashed border-coral pl-3" : undefined}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <h3 className="font-semibold">{cluster.name}</h3>
-                <p className={`flex items-center gap-1.5 text-sm ${lost ? "font-semibold text-ink" : "text-muted"}`}>
+                <h3 className="font-medium">{cluster.name}</h3>
+                <p className={`flex items-center gap-1.5 text-sm ${lost ? "font-medium text-ink" : "text-muted"}`}>
                   {lost && <TriangleAlert aria-hidden className="size-4 shrink-0 text-coral" />}
                   {count > 0
                     ? `${count} ${count === 1 ? "idea" : "ideas"}, ${percent(row?.share ?? 0)}`
@@ -76,9 +76,9 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
                       : "No ideas at this stage"}
                 </p>
               </div>
-              <div aria-hidden className="mt-1 h-2 rounded-sm bg-wash">
+              <div aria-hidden className="mt-1 h-1.5 rounded-pill bg-line-soft">
                 <div
-                  className="h-2 rounded-sm"
+                  className="h-1.5 rounded-pill"
                   style={{ width: percent(row?.share ?? 0), background: clusterColor(session.clusters, cluster.id) }}
                 />
               </div>
@@ -109,7 +109,7 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
         })}
         {loose.length > 0 && (
           <li>
-            <h3 className="font-semibold">Not grouped yet</h3>
+            <h3 className="font-medium">Not grouped yet</h3>
             {list(loose)}
           </li>
         )}

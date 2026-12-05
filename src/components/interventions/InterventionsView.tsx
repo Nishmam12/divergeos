@@ -32,17 +32,17 @@ function ProgressTrack({ status }: { status: InterventionStatus }) {
   const dismissed = status === "dismissed";
   const current = status === "suggested" ? 0 : status === "completed" ? 2 : 1;
   return (
-    <ol aria-label={`Progress: ${dismissed ? "dismissed" : TRACK[current].label}`} className={`mt-2 flex items-center text-xs font-semibold ${dismissed ? "text-muted opacity-60" : ""}`}>
+    <ol aria-label={`Progress: ${dismissed ? "dismissed" : TRACK[current].label}`} className={`mt-2 flex items-center text-xs font-medium ${dismissed ? "text-muted opacity-60" : ""}`}>
       {TRACK.map((step, i) => {
         const done = !dismissed && (i < current || (i === current && status === "completed"));
         const here = !dismissed && !done && i === current;
         return (
           <li key={step.status} className="flex items-center">
-            {i > 0 && <span aria-hidden className={`h-0.5 w-8 ${!dismissed && i <= current ? "bg-ink" : "bg-line"}`} />}
+            {i > 0 && <span aria-hidden className={`h-0.5 w-8 ${!dismissed && i <= current ? "bg-fern" : "bg-line"}`} />}
             <span
               aria-hidden
-              className={`flex size-5 items-center justify-center rounded-full border-2 ${
-                done ? "border-ink bg-ink text-surface" : here ? "border-coral bg-coral text-surface" : "border-line bg-surface"
+              className={`flex size-5 items-center justify-center rounded-full border ${
+                done ? "border-fern bg-fern text-surface" : here ? "border-coral bg-coral text-surface" : "border-line-strong"
               }`}
             >
               {done ? <Check className="size-3" /> : dismissed && i === 1 ? <X className="size-3" /> : null}
@@ -104,23 +104,23 @@ function Card({ session, intervention, update }: {
       title={intervention.title}
       action={<Tag tone={status === "completed" ? "accent" : status === "dismissed" ? "neutral" : "coral"}>{STATUS_LABEL[status]}</Tag>}
     >
-      <p className="text-sm font-semibold text-muted">{KIND_LABEL[intervention.kind]}</p>
+      <p className="text-sm font-medium text-muted">{KIND_LABEL[intervention.kind]}</p>
       <ProgressTrack status={status} />
       <div className="mt-2 grid gap-x-10 gap-y-2 text-sm lg:grid-cols-2">
       <dl className="space-y-2">
         <div>
-          <dt className="font-semibold">Why it was chosen</dt>
+          <dt className="font-medium">Why it was chosen</dt>
           <dd className="text-muted">{intervention.reason}</dd>
           {returned.map((i) => (
-            <dd key={i.id} className="mt-1 font-semibold">Since this was suggested, the team brought &ldquo;{i.title}&rdquo; back.</dd>
+            <dd key={i.id} className="mt-1 font-medium">Since this was suggested, the team brought &ldquo;{i.title}&rdquo; back.</dd>
           ))}
         </div>
         <div>
-          <dt className="font-semibold">What to explore</dt>
+          <dt className="font-medium">What to explore</dt>
           <dd className="text-muted">{intervention.explore}</dd>
         </div>
         <div>
-          <dt className="font-semibold">Steps</dt>
+          <dt className="font-medium">Steps</dt>
           <dd>
             <ol className="list-decimal space-y-0.5 pl-5 text-muted">
               {intervention.instructions.map((step) => (
@@ -133,7 +133,7 @@ function Card({ session, intervention, update }: {
       <dl className="space-y-2">
         {related.length > 0 && (
           <div>
-            <dt className="font-semibold">Related ideas</dt>
+            <dt className="font-medium">Related ideas</dt>
             <dd>
               <ul className="space-y-0.5">
                 {related.map((idea) => (
@@ -153,11 +153,11 @@ function Card({ session, intervention, update }: {
         )}
         {clusters.length > 0 && (
           <div>
-            <dt className="font-semibold">Related directions</dt>
+            <dt className="font-medium">Related directions</dt>
             <dd className="flex flex-wrap gap-3">
               {clusters.map((c) => (
                 <span key={c.id} className="inline-flex items-center gap-1.5">
-                  <span aria-hidden className="size-2.5 rounded-sm" style={{ background: clusterColor(session.clusters, c.id) }} />
+                  <span aria-hidden className="size-2.5 rounded-full" style={{ background: clusterColor(session.clusters, c.id) }} />
                   {c.name}
                 </span>
               ))}
@@ -165,8 +165,8 @@ function Card({ session, intervention, update }: {
           </div>
         )}
         {parked.map((p) => (
-          <div key={p.clusterId} className="border-l-4 border-line bg-wash px-3 py-2">
-            <dt className="font-semibold">
+          <div key={p.clusterId} className="rounded-md border border-line-soft bg-wash px-3 py-2">
+            <dt className="font-medium">
               {session.clusters.find((c) => c.id === p.clusterId)?.name ?? "This direction"} was set aside on purpose
             </dt>
             <dd className="text-muted">
@@ -178,7 +178,7 @@ function Card({ session, intervention, update }: {
           </div>
         ))}
         <div>
-          <dt className="font-semibold">Activity</dt>
+          <dt className="font-medium">Activity</dt>
           <dd>
             <ul className="space-y-0.5 text-muted">
               {activity(session, intervention).map((line) => (
@@ -188,7 +188,7 @@ function Card({ session, intervention, update }: {
           </dd>
         </div>
         {result && (
-          <div className="border-l-4 border-ink bg-wash px-3 py-2">
+          <div className="rounded-md border border-edge-lichen bg-tint-lichen px-3 py-2">
             <dt className="flex flex-wrap items-center gap-2 font-medium">
               Added: {result.title} <OriginTag origin={result.originType} />
             </dt>

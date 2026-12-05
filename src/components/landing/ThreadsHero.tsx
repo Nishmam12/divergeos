@@ -30,7 +30,7 @@ export function ThreadsHero() {
       <h1 id="hero-heading" className="max-w-4xl text-[2.5rem] leading-[1.05] sm:text-[3.5rem]">
         Eight ideas went in. Where did they go?
       </h1>
-      <p className="mt-4 text-[1.25rem] font-bold">Think together. Don&apos;t think alike.</p>
+      <p className="mt-4 text-[1.25rem] font-light text-prose">Think together. Don&apos;t think alike.</p>
       <p className="mt-3 max-w-2xl text-muted">
         DivergeOS records the ideas people had on their own, tracks how they change during AI-assisted collaboration, and
         shows where the team converged, which directions disappeared and how to revisit them.
@@ -61,7 +61,7 @@ export function ThreadsHero() {
             {playing ? "Stop" : "Play the session"}
           </Button>
         </div>
-        <p aria-live="polite" className="max-w-3xl text-[1.25rem] font-bold">
+        <p aria-live="polite" className="max-w-3xl text-[1.25rem] font-light text-ink-bright">
           {headline(demoSession, analyze(demoSession, stage))}
         </p>
         <Threads session={demoSession} stage={stage} />

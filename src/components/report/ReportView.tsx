@@ -100,7 +100,7 @@ export function ReportView() {
   return (
     <article className="space-y-5 print:space-y-4 print:text-[11pt]">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-extrabold sm:text-[2.5rem] print:text-xl">Session report</h2>
+        <h2 className="text-2xl font-light sm:text-[2.5rem] print:text-xl">Session report</h2>
         <Button variant="primary" className="no-print" onClick={() => window.print()}>
           Print or save as PDF
         </Button>
@@ -109,14 +109,14 @@ export function ReportView() {
 
       <Panel title="Summary" className={SECTION}>
         <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
-          <div><dt className="font-semibold">Objective</dt><dd className="text-muted">{session.objective || "—"}</dd></div>
-          <div><dt className="font-semibold">Participants</dt><dd className="text-muted">{session.participants.length}</dd></div>
+          <div><dt className="font-medium">Objective</dt><dd className="text-muted">{session.objective || "—"}</dd></div>
+          <div><dt className="font-medium">Participants</dt><dd className="text-muted">{session.participants.length}</dd></div>
           <div>
-            <dt className="font-semibold">Starting ideas</dt>
+            <dt className="font-medium">Starting ideas</dt>
             <dd className="text-muted">{start.activeCount}, submitted independently</dd>
           </div>
           <div>
-            <dt className="font-semibold">Ideas now ({SNAPSHOT_LABEL[latest]})</dt>
+            <dt className="font-medium">Ideas now ({SNAPSHOT_LABEL[latest]})</dt>
             <dd className="text-muted">{end.activeCount}</dd>
           </div>
         </dl>
@@ -132,11 +132,11 @@ export function ReportView() {
         {hasMap ? (
           <div className="grid gap-4 md:grid-cols-2 print:grid-cols-2 print:[&_svg]:max-w-[6cm]">
             <div>
-              <h3 className="mb-1 font-semibold">{SNAPSHOT_LABEL.baseline}</h3>
+              <h3 className="mb-1 font-medium">{SNAPSHOT_LABEL.baseline}</h3>
               <IdeaMap session={session} stage="baseline" />
             </div>
             <div>
-              <h3 className="mb-1 font-semibold">{SNAPSHOT_LABEL[latest]}</h3>
+              <h3 className="mb-1 font-medium">{SNAPSHOT_LABEL[latest]}</h3>
               <IdeaMap session={session} stage={latest} />
             </div>
           </div>
@@ -160,7 +160,7 @@ export function ReportView() {
         ) : (
           <ol className="space-y-2.5 text-sm">
             {events.map((e) => (
-              <li key={e.id} className="border-l-2 border-line pl-3">
+              <li key={e.id} className="border-l border-line-strong pl-3">
                 <p className="font-medium">{eventTitle(session, e)}</p>
                 <p className="text-muted">
                   {SNAPSHOT_LABEL[e.stage]} · {SOURCE_LABEL[e.source]} · {e.description}

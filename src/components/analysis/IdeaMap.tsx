@@ -17,7 +17,7 @@ function Mark({ point, color, selected }: { point: MapPoint; color: string; sele
       {selected && <circle cx={x} cy={y} r={3.8} fill="none" stroke="var(--color-ink)" strokeWidth={0.6} />}
       {point.state === "moved_on" && <circle cx={x} cy={y} r={1.4} fill={color} opacity={0.4} />}
       {point.state === "dropped" && (
-        <circle cx={x} cy={y} r={2.2} fill="var(--color-surface)" stroke={color} strokeWidth={0.8} strokeDasharray="1.2 0.9" />
+        <circle cx={x} cy={y} r={2.2} fill="var(--color-surface)" stroke="var(--color-coral)" strokeWidth={0.8} strokeDasharray="1.2 0.9" />
       )}
       {point.state === "active" &&
         (ai ? (
@@ -62,7 +62,7 @@ export function IdeaMap({ session, stage, selectedId, onSelect }: {
         role={onSelect ? "group" : "img"}
         aria-label={`Idea map, ${SNAPSHOT_LABEL[stage]} stage`}
       >
-        <rect x={-3.5} y={-3.5} width={107} height={107} rx={2} fill="var(--color-surface)" stroke="var(--color-line)" strokeWidth={0.4} />
+        <rect x={-3.5} y={-3.5} width={107} height={107} rx={4} fill="var(--color-inset)" stroke="var(--color-line-soft)" strokeWidth={0.4} />
         {zone && (
           <g>
             <circle
@@ -75,7 +75,7 @@ export function IdeaMap({ session, stage, selectedId, onSelect }: {
               strokeWidth={0.4}
               strokeDasharray="1.5 1"
             />
-            <text x={zone.center.x} y={zone.center.y - zone.radius - 1.5} fontSize={3.2} textAnchor="middle" fill="var(--color-muted)">
+            <text x={zone.center.x} y={zone.center.y - zone.radius - 1.5} fontSize={3.2} textAnchor="middle" fill="var(--color-muted)" style={{ fontVariant: "small-caps", letterSpacing: "0.08em" }}>
               AI default zone
             </text>
             {zone.samples.map(({ id, position: { x, y } }) => (
