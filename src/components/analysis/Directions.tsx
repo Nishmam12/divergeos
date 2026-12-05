@@ -3,7 +3,7 @@
 // Legend, bar chart and table in one: every direction, its share and its ideas.
 import { TriangleAlert } from "lucide-react";
 import { useState } from "react";
-import { Button, Field, OriginTag, clusterColor, inputClass } from "@/components/ui";
+import { Button, Field, OriginTag, Tag, clusterColor, inputClass } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
 import { activeIdeas, originalIdeas } from "@/lib/metrics";
 import { parkDirection, unparkDirection } from "@/lib/session";
@@ -57,32 +57,33 @@ export function Directions({ session, snapshot, latest, selectedId, onSelect, up
 
   return (
     <>
-      <ul className="space-y-4">
+      <ul className="divide-y divide-line-soft">
         {session.clusters.map((cluster) => {
           const row = snapshot.clusterDistribution.find((c) => c.clusterId === cluster.id);
           const count = row?.count ?? 0;
           const lost = count === 0 && started.has(cluster.id);
           const parked = session.parkedDirections.find((p) => p.clusterId === cluster.id);
           return (
-            <li key={cluster.id} className={lost ? "border-l-2 border-dashed border-coral pl-3" : undefined}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <h3 className="font-medium">{cluster.name}</h3>
-                <p className={`flex items-center gap-1.5 text-sm ${lost ? "font-medium text-ink" : "text-muted"}`}>
-                  {lost && <TriangleAlert aria-hidden className="size-4 shrink-0 text-coral" />}
-                  {count > 0
-                    ? `${count} ${count === 1 ? "idea" : "ideas"}, ${percent(row?.share ?? 0)}`
-                    : lost
-                      ? "No longer represented"
-                      : "No ideas at this stage"}
-                </p>
+            <li key={cluster.id} className="py-3 first:pt-0">
+              <div className="flex items-center gap-2.5">
+                <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: clusterColor(session.clusters, cluster.id) }} />
+                <h3 className="min-w-0 flex-1 text-sm text-ink-bright">{cluster.name}</h3>
+                <Tag tone={count > 0 ? "human" : lost ? "coral" : "neutral"}>{count > 0 ? "Represented" : "Not represented"}</Tag>
               </div>
-              <div aria-hidden className="mt-1 h-1.5 rounded-pill bg-line-soft">
-                <div
-                  className="h-1.5 rounded-pill"
-                  style={{ width: percent(row?.share ?? 0), background: clusterColor(session.clusters, cluster.id) }}
-                />
-              </div>
-              {list(active.filter((idea) => idea.clusterId === cluster.id))}
+              <p className={`mt-1 flex items-center gap-1.5 pl-[1.125rem] text-xs ${lost ? "text-ink" : "text-muted"}`}>
+                {lost && <TriangleAlert aria-hidden className="size-3.5 shrink-0 text-coral" />}
+                {count > 0
+                  ? `${count} ${count === 1 ? "idea" : "ideas"}, ${percent(row?.share ?? 0)}`
+                  : lost
+                    ? "No longer represented"
+                    : "No ideas at this stage"}
+              </p>
+              {count > 0 && (
+                <details className="pl-[1.125rem]">
+                  <summary className="cursor-pointer text-xs text-lichen">Show the ideas</summary>
+                  {list(active.filter((idea) => idea.clusterId === cluster.id))}
+                </details>
+              )}
               {lost && latest && (
                 <div className="mt-1.5 text-sm">
                   {parked ? (

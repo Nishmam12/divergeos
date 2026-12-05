@@ -3,7 +3,7 @@
 import { ChartScatter, Lightbulb, Shapes, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Button, EmptyState, STAGE_LABEL, Tag, buttonClass } from "@/components/ui";
+import { Button, EmptyState, MetricTile, STAGE_LABEL, Tag, buttonClass } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
 import { sessionHref } from "@/lib/routes";
 import { useAppStore } from "@/store";
@@ -40,9 +40,9 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
   const step = Math.max(1, SESSION_STAGES.indexOf(session.currentStage) + 1);
   const submitted = session.participants.filter((p) => p.participationStatus === "submitted").length;
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-4">
+    <li className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border border-line-soft bg-overlay px-4 py-3.5 hover:bg-overlay-hover">
       <div className="min-w-0 flex-1">
-        <h3 className="break-words text-xl">
+        <h3 className="break-words text-[17px] text-ink-bright">
           <Link href={sessionHref(session)} className="hover:underline">{session.title}</Link>
         </h3>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
@@ -97,8 +97,16 @@ export function SessionList() {
   const recent = sessions.filter((s) => s.status !== "active");
 
   return (
-    <div className="space-y-8">
-      <HowItWorks />
+    <div className="space-y-6">
+      <div className="grid gap-4 sm:grid-cols-3">
+        <MetricTile
+          label="Sessions"
+          value={sessions.length}
+          detail={`${sessions.filter((s) => s.isDemo).length} demo, ${sessions.filter((s) => !s.isDemo).length} of yours`}
+        />
+        <MetricTile label="Ideas recorded" value={sessions.reduce((n, s) => n + s.ideas.length, 0)} detail="Across all sessions" />
+        <MetricTile label="In progress" value={active.length} detail="Not yet finished" />
+      </div>
       {sessions.every((s) => s.isDemo) && (
         <EmptyState
           title="No sessions of your own yet"
@@ -109,6 +117,7 @@ export function SessionList() {
       )}
       <Group title="Active sessions" sessions={active} onDelete={setDeleting} />
       <Group title="Recent sessions" sessions={recent} onDelete={setDeleting} />
+      <HowItWorks />
 
       <Modal open={deleting !== null} onClose={() => setDeleting(null)} title="Delete this session?">
         {deleting && (

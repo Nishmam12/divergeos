@@ -14,8 +14,9 @@ export default function Page() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl sm:text-[2.5rem]">Sessions</h1>
-          <p className="mt-1 text-muted">Sessions are saved only in this browser.</p>
+          <p className="kicker">Your sessions</p>
+          <h1 className="page-title">Sessions</h1>
+          <p className="mt-3 max-w-xl text-prose">Sessions are saved only in this browser. The demo session is always here and can be reset.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link href="/app/new/" className={buttonClass("primary")}>New session</Link>

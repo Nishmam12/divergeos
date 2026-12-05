@@ -235,7 +235,7 @@ export function Workspace() {
 
   function nextStep(): { text: string; action?: React.ReactNode } {
     const open = (view: "analysis" | "interventions" | "report", label: string) => (
-      <Link href={sessionHref(session, view)} className={buttonClass("secondary")}>{label}</Link>
+      <Link href={sessionHref(session, view)} className={buttonClass("primary")}>{label}</Link>
     );
     switch (session.currentStage) {
       case "independent":
@@ -331,11 +331,16 @@ export function Workspace() {
         </section>
       )}
 
-      <section aria-label="Ideas">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-medium">
-            {independent ? `Ideas by ${viewer?.name ?? "you"}` : "Ideas"} ({ideas.length})
-          </h2>
+      <section aria-label="Ideas" className="panel-surface p-4 sm:p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg text-ink-bright">
+              {independent ? `Ideas by ${viewer?.name ?? "you"}` : "Ideas"} ({ideas.length})
+            </h2>
+            {!independent && (
+              <p className="text-[13px] text-muted">Select ideas to merge. Drag a card by its strip to move it to another theme.</p>
+            )}
+          </div>
           <div className="flex flex-wrap gap-3">
             {!independent && (
               <>
@@ -357,13 +362,6 @@ export function Workspace() {
             as a human edit.
           </p>
         )}
-        {!independent && (
-          <p className="mb-3 text-sm text-muted">
-            Diversity Guard previews an AI rewrite before you accept it. This prototype has one pre-written sample, on an idea
-            in the demo session; live Guard arrives in the build phase.
-          </p>
-        )}
-
         {ideas.length > 0 && (
           <div role="search" aria-label="Search and filter ideas" className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <label className="text-sm font-medium sm:col-span-2 lg:col-span-1">
@@ -429,6 +427,12 @@ export function Workspace() {
       </section>
 
       {!independent && <Tray session={session} ideas={aside} onBringBack={returnIdea} />}
+      {!independent && (
+        <p className="text-[13px] text-muted">
+          Diversity Guard previews an AI rewrite before you accept it. This prototype has one pre-written sample, on an idea in
+          the demo session; live Guard arrives in the build phase.
+        </p>
+      )}
 
       {held && <DropBar over={held.target?.kind === "tray"} hint={dropHint()} />}
 

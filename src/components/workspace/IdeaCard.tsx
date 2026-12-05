@@ -14,7 +14,7 @@ function Action(props: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type="button"
-      className="inline-flex min-h-9 items-center gap-1 rounded-pill border border-line-strong px-2.5 text-sm hover:bg-overlay-hover aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface aria-expanded:border-ink aria-expanded:bg-overlay-hover disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex size-9 items-center justify-center rounded-pill border border-line-soft text-sm hover:bg-overlay-hover aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface aria-expanded:border-ink aria-expanded:bg-overlay-hover disabled:cursor-not-allowed disabled:opacity-50"
       {...props}
     />
   );
@@ -79,29 +79,34 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
               className="mt-0.5 size-5 shrink-0 accent-ink"
             />
           )}
-          <h3 className="min-w-0 flex-1 text-base leading-snug text-ink-bright">{idea.title}</h3>
+          <h3 className="min-w-0 flex-1 text-[14.4px] leading-snug text-ink-bright">{idea.title}</h3>
         </div>
-        <p className="mt-2 flex flex-wrap items-center gap-1.5">
+        <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[11.5px] text-muted">
+          <span className="inline-flex min-w-0 items-center gap-1.5">
+            <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: clusterColor(session.clusters, idea.clusterId) }} />
+            <span>
+              {session.clusters.find((c) => c.id === idea.clusterId)?.name ?? "No theme"}
+              {authorName && shared ? ` · ${authorName}` : ""}
+            </span>
+          </span>
           <OriginTag origin={idea.originType} />
           <Tag>{STATUS_LABEL[idea.status]}</Tag>
           {idea.preserved && <Tag tone="accent">Kept on purpose</Tag>}
         </p>
-        {authorName && shared && <p className="mt-1 text-sm text-muted">{authorName}</p>}
-        <p className="mt-2 line-clamp-2 text-sm text-muted">{idea.description}</p>
 
         <div className="mt-2 flex flex-wrap gap-1.5">
-          <Action aria-label={`Details of ${idea.title}`} onClick={onDetails}><Info aria-hidden className="size-4" />Details</Action>
-          {canEdit && <Action aria-label={`Edit ${idea.title}`} onClick={onEdit}><Pencil aria-hidden className="size-4" />Edit</Action>}
+          <Action title="Details and history" aria-label={`Details of ${idea.title}`} onClick={onDetails}><Info aria-hidden className="size-4" /><span className="sr-only">Details</span></Action>
+          {canEdit && <Action title="Edit" aria-label={`Edit ${idea.title}`} onClick={onEdit}><Pencil aria-hidden className="size-4" /><span className="sr-only">Edit</span></Action>}
           {shared && (
             <>
-              <Action title="Protect this idea so it can't be set aside by accident." aria-pressed={idea.preserved} aria-label={`Keep ${idea.title}`} onClick={onKeep}><Pin aria-hidden className="size-4" />Keep</Action>
-              <Action title="Take it out of the active ideas. It stays in the history and can be brought back." disabled={idea.preserved} aria-label={`Set aside ${idea.title}`} onClick={onSetAside}><Archive aria-hidden className="size-4" />Set aside</Action>
+              <Action title="Protect this idea so it can't be set aside by accident." aria-pressed={idea.preserved} aria-label={`Keep ${idea.title}`} onClick={onKeep}><Pin aria-hidden className="size-4" /><span className="sr-only">Keep</span></Action>
+              <Action title="Take it out of the active ideas. It stays in the history and can be brought back." disabled={idea.preserved} aria-label={`Set aside ${idea.title}`} onClick={onSetAside}><Archive aria-hidden className="size-4" /><span className="sr-only">Set aside</span></Action>
               <Action title="Put it in a theme, or mark it parked or underexplored." aria-expanded={moving} aria-controls={movePanel} aria-label={`Move or mark ${idea.title}`} onClick={() => onMoving(!moving)}>
-                <TagIcon aria-hidden className="size-4" />Move or mark
+                <TagIcon aria-hidden className="size-4" /><span className="sr-only">Move or mark</span>
               </Action>
             </>
           )}
-          {onGuard && <Action aria-label={`Preview an AI rewrite of ${idea.title}`} onClick={onGuard}><Sparkles aria-hidden className="size-4" />Preview an AI rewrite</Action>}
+          {onGuard && <Action title="Preview an AI rewrite" aria-label={`Preview an AI rewrite of ${idea.title}`} onClick={onGuard}><Sparkles aria-hidden className="size-4" /><span className="sr-only">Preview an AI rewrite</span></Action>}
         </div>
         {shared && idea.preserved && <p className="text-sm text-muted">Stop keeping this idea before you set it aside.</p>}
 

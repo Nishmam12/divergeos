@@ -14,13 +14,13 @@ export function Tray({ session, ideas, onBringBack }: {
     session.evolutions.findLast((e) => e.changeType === "drop" && e.sourceIdeaIds.includes(idea.id))?.description;
 
   return (
-    <section aria-label="Set aside" data-drop="tray" className="on-desk mt-2 rounded-lg bg-tray p-3 text-desk-ink sm:p-4 print:bg-white print:text-ink">
-      <h2 className="flex items-center gap-1.5 text-base"><Archive aria-hidden className="size-4" />Set aside ({ideas.length})</h2>
-      <p className="mt-0.5 text-sm">
+    <section aria-label="Set aside" data-drop="tray" className="panel-surface p-4 sm:p-5">
+      <h2 className="flex items-center gap-1.5 text-lg text-ink-bright"><Archive aria-hidden className="size-4" />Set aside ({ideas.length})</h2>
+      <p className="mt-0.5 text-[13px] text-muted">
         {ideas.length === 0 ? "Nothing has been set aside." : "Out of the active ideas, still in the history. Not rejected."}
       </p>
       {ideas.length > 0 && (
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="on-desk mt-3 grid gap-3 rounded-lg bg-tray p-3 text-desk-ink sm:grid-cols-2 lg:grid-cols-4 print:bg-white print:text-ink">
           {ideas.map((idea) => (
             <li key={idea.id} className="on-card min-w-0 overflow-hidden rounded-md border border-line-strong bg-overlay text-ink">
               <div aria-hidden className="h-2" style={{ background: clusterColor(session.clusters, idea.clusterId) }} />

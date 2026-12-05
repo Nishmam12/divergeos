@@ -128,3 +128,12 @@
 @media print {
   .world, .hero-film, .understory { display: none; }
 }
+
+/* The report is one sheet: its sections are ruled, not boxed. */
+@layer components {
+  .report-sheet .panel-surface { background: none; border: 0; border-top: 1px solid var(--line-soft); border-radius: 0; box-shadow: none; padding: 1.25rem 0 0; }
+}
+
+@layer components {
+  .page-title { margin-top: 0.6rem; font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 300; line-height: 0.98; letter-spacing: -0.035em; color: var(--ink-bright); }
+}

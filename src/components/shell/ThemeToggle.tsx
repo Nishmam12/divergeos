@@ -14,7 +14,7 @@ const subscribe = (onChange: () => void) => {
   return () => observer.disconnect();
 };
 
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({ className = "", iconOnly }: { className?: string; iconOnly?: boolean }) {
   const dark = useSyncExternalStore(subscribe, () => root().classList.contains("dark"), () => true);
 
   const toggle = () => {
@@ -29,7 +29,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   return (
     <button type="button" aria-pressed={dark} onClick={toggle} className={buttonClass("quiet", `max-sm:px-2 ${className}`)}>
       <Icon aria-hidden className="size-4" />
-      <span className="max-sm:sr-only">Dark mode</span>
+      <span className={iconOnly ? "sr-only" : "max-sm:sr-only"}>Dark mode</span>
     </button>
   );
 }

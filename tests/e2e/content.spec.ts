@@ -25,7 +25,7 @@ test('dashboard: lists the demo session and links to a new one', async ({ page }
 
 test('new session: the form fields are there', async ({ page }) => {
   await page.goto('/app/new/');
-  await expect(page.getByRole('heading', { level: 1, name: 'New session' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Start with what people think alone.' })).toBeVisible();
   for (const label of ['Title', 'Problem statement', 'Team size']) {
     await expect(page.getByLabel(label, { exact: false }).first()).toBeVisible();
   }

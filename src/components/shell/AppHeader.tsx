@@ -27,10 +27,13 @@ export function AppHeader() {
 
   return (
     <header className="no-print z-30 border-b border-line-soft bg-header shadow-[0_8px_22px_rgb(10_14_8/0.18)] sm:sticky sm:top-0">
-      <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-wrap items-center gap-1 px-4 py-2">
+      <nav aria-label="Main" className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-1 px-4 py-2.5 sm:px-7">
         <Link href="/" className="mr-3 flex items-center gap-2.5 text-lg text-ink-bright">
           <BrandMark />
-          DivergeOS
+          <span className="leading-tight">
+            DivergeOS
+            <span className="block text-[11.5px] text-muted max-sm:hidden">Round 1 prototype · sample data</span>
+          </span>
         </Link>
         {link("/app/", "Sessions")}
         {link("/app/new/", "New session")}
@@ -42,7 +45,7 @@ export function AppHeader() {
               Reset demo
             </Button>
           )}
-          <ThemeToggle />
+          <ThemeToggle iconOnly />
         </div>
       </nav>
     </header>

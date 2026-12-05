@@ -153,12 +153,23 @@ export function DemoDataBanner({ isDemo = true }: { isDemo?: boolean }) {
   );
 }
 
-export function MetricTile({ label, value, detail }: { label: string; value: ReactNode; detail?: ReactNode }) {
+export function MetricTile({ label, value, detail, meter }: {
+  label: string;
+  value: ReactNode;
+  detail?: ReactNode;
+  /** 0 to 1: draws a bar under the detail. Decorative, the value above says the same. */
+  meter?: number | null;
+}) {
   return (
     <div className="panel-surface px-4 py-3.5">
       <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
       <p className="mt-1 text-[1.75rem] font-medium leading-tight tracking-tight text-ink-bright tabular-nums">{value}</p>
       {detail && <p className="mt-1 text-sm text-muted">{detail}</p>}
+      {typeof meter === "number" && (
+        <div aria-hidden className="mt-2 h-1.5 overflow-hidden rounded-pill bg-line-soft">
+          <div className="h-full rounded-pill bg-linear-to-r from-lichen to-fern" style={{ width: `${Math.round(meter * 100)}%` }} />
+        </div>
+      )}
     </div>
   );
 }
@@ -213,7 +224,7 @@ export function StageBar({ current, onSelect, locked = [] }: {
                   isCurrent ? "border-current" : done && !isLocked ? "border-edge-fern bg-tint-fern text-fern" : "border-line-strong text-muted",
                 )}
               >
-                {isLocked ? <Lock className="size-4" /> : done ? <Check className="size-4" /> : index + 1}
+                {isLocked ? <Lock className="size-4" /> : done ? <Check className="size-4" /> : String(index + 1).padStart(2, "0")}
               </span>
               <span className="block">
                 <span className={cx("block text-sm", isCurrent ? "font-medium" : "text-ink")}>

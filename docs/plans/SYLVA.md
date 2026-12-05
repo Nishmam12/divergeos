@@ -62,3 +62,14 @@ Merging Phase 1 or later makes these show the old design: the DV-11 demo take, t
 - Time: freeze is proposed for 2026-12-10 18:00 UTC. Stop after any merged phase.
 - A changed label breaks e2e and the video script: classes only.
 - Rollback: revert the phase PR, or deploy tag `design-v2` (`docs/DEPLOY.md`).
+
+## 2026-12-05, second pass: match the prototype
+
+The lead found that the first pass recoloured the old screens instead of matching the prototype, and chose "match everywhere". Branch `nishmam/DV-26-sylva-6`, stacked on `-5`. This replaces the "labels unchanged" goal above.
+
+- Added: landing hero with the film of the moss scene (`public/sylva/film`, 5.8 MB), pollen, forest backdrop, field guide; the prototype's layout on the session frame, workspace, analysis, interventions, report, sessions and new session.
+- No new dependencies. A live three.js scene still needs packages: after 2026-12-11 06:00 UTC, own ADR.
+- Control names were mostly kept, so the browser tests and the DV-11 recorder selectors still apply. Test changes: landing h1, new-session h1, "How a session runs". The recorder itself was not re-run.
+- The take, deck screenshots and pitch render show the old look and need re-shooting.
+- Merge: retarget the PR for `-6` to `main` and merge once; it holds the whole stack.
+- Not done: scroll reveal; contrast over the film and backdrop was not measured.
