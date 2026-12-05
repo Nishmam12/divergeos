@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** REVIEW
-- **Task ID:** DV-28 webpage fixes (PR #51) and DV-29 protected-path fixes (PR #52, Opus-reviewed, lead's exception), both waiting for the lead's review and merge
-- **Branch:** afnan/DV-28-web-fixes, afnan/DV-29-core-fixes
+- **Status:** DONE
+- **Task ID:** DV-28 (PR #51) and DV-29 (PR #52) merged to main by Afnan as acting lead; not published
+- **Branch:**
 - **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-05 11:05
-- **Notes / blockers:** the two PRs are independent; memory files may conflict at merge (keep both rows).
+- **Started / last update (UTC):** 2026-12-05 11:35
+- **Notes / blockers:** Nishmam to look over PR #52 (protected paths) on return and publish main.
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 

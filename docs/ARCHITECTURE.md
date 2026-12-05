@@ -29,7 +29,7 @@ src/components, src/app     screens
 
 ### How history is kept
 
-Refining, merging, dropping and reviving never overwrite an idea. The old idea is retired and a record is added naming its source ideas, the resulting idea (none for a drop), the kind of change and where it came from (human edit, AI rewrite, merge, discussion, intervention). Lineage, retention, attribution and "what disappeared" are all read from those records. Editing an idea's text, status or group is different: it updates the idea in place, and a change of group applies at every stage.
+Refining, merging, dropping and reviving never overwrite an idea. The old idea is retired and a record is added naming its source ideas, the resulting idea (none for a drop), the kind of change and where it came from (human edit, AI rewrite, merge, discussion, intervention). Lineage, retention, attribution and "what disappeared" are all read from those records. Editing an idea's text, status or group is different: it updates the idea in place, and a change of group applies at every stage. An idea retired before anyone grouped it counts in the group of its nearest later version (`withHeirCluster` in `src/lib/metrics`). A direction set aside on purpose stops being set aside once it holds a current idea again.
 
 ### What the numbers mean
 

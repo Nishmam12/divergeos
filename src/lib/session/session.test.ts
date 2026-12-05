@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { demoSession as demo, GUARD_PREVIEW_ID, HERO_INTERVENTION_ID } from '@/data/demo';
-import { analyze, availableStages, isActive } from '@/lib/metrics';
+import { analyze, availableStages, isActive, originalIdeas } from '@/lib/metrics';
 import {
   addCluster, addIdea, applyEvolution, applyGuardChoice, assignCluster, completeIntervention, createSession, dropIdea,
   mergeIdeas, parkDirection, previewGuardChoice, unparkDirection, refineIdea, setInterventionStatus, setParticipationStatus, setSessionStage,
@@ -161,6 +161,24 @@ describe('informed convergence', () => {
     expect(unparkDirection(parked, 'c-peer').parkedDirections.map((p) => p.clusterId)).toEqual(['c-faculty']);
     expect(unparkDirection(demo, 'c-peer').parkedDirections).toEqual([]);
   });
+
+  it('forgets the reason once the direction holds a current idea again', () => {
+    const parked = parkDirection(demo, 'c-peer', 'old reason', 't');
+    const revived = completeIntervention(parked, HERO_INTERVENTION_ID);
+    expect(revived.ideas.some((i) => i.clusterId === 'c-peer' && i.retiredAt === undefined)).toBe(true);
+    expect(revived.parkedDirections).toEqual([]);
+    // Losing the direction again starts with no reason attached.
+    const revivedId = revived.ideas.find((i) => i.clusterId === 'c-peer' && i.retiredAt === undefined)!.id;
+    expect(dropIdea(revived, revivedId, change('x')).parkedDirections).toEqual([]);
+  });
+
+  it('forgets the reason when an idea is moved into the direction', () => {
+    let s = setSessionStage(fresh(), 'exploration');
+    s = dropIdea(s, 'b', change('drop'));
+    s = parkDirection(s, 'c2', 'why', 't');
+    expect(assignCluster(s, 'a', 'c2').parkedDirections).toEqual([]);
+    expect(assignCluster(s, 'a', 'c1').parkedDirections).toHaveLength(1);
+  });
 });
 
 describe('marks the team set by hand', () => {
@@ -252,5 +270,68 @@ describe('bring back', () => {
     expect(setAsideIdeas(after).map((i) => i.id)).toEqual(['i-datasets']);
     const both = completeIntervention(bringBack(demo, 'i-shadowing', ids), HERO_INTERVENTION_ID);
     expect(both.ideas.map((i) => i.id)).toEqual(expect.arrayContaining(['i-back', 'i-shadowweeks']));
+  });
+});
+
+describe('authorship and themes across versions', () => {
+  it('a hand edit keeps its author; a merge or AI rewrite has none', () => {
+    let s = setSessionStage(fresh(), 'exploration');
+    s = refineIdea(s, 'a', { ...derived('hand'), source: 'human_edit' });
+    expect(s.ideas.find((i) => i.id === 'i-hand')!.originParticipantId).toBe(demo.ideas[0].originParticipantId);
+    s = refineIdea(s, 'b', { ...derived('ai'), source: 'ai_rewrite' });
+    expect(s.ideas.find((i) => i.id === 'i-ai')!.originParticipantId).toBeNull();
+    s = mergeIdeas(s, ['i-hand', 'i-ai'], derived('m'));
+    expect(s.ideas.find((i) => i.id === 'i-m')!.originParticipantId).toBeNull();
+  });
+
+  it('a discussion refine keeps its author too', () => {
+    const s = refineIdea(setSessionStage(fresh(), 'exploration'), 'a', { ...derived('d'), source: 'discussion' });
+    expect(s.ideas.find((i) => i.id === 'i-d')!.originParticipantId).toBe(demo.ideas[0].originParticipantId);
+  });
+
+  it('an original edited before grouping takes its direction from its versions, and follows a regroup', () => {
+    let s = createSession({
+      id: 's', createdAt: 't', title: 't', problemStatement: 'p', objective: '', duration: '', constraints: [], teamSize: 1,
+    });
+    for (const n of ['a', 'b']) s = addIdea(s, { ...demo.ideas[0], id: n, clusterId: undefined });
+    s = setSessionStage(s, 'exploration');
+    s = refineIdea(s, 'a', { ...derived('a2'), source: 'human_edit' });
+    s = refineIdea(s, 'b', { ...derived('b2'), source: 'human_edit' });
+    s = addCluster(addCluster(s, { id: 'c1', name: 'One', description: '' }), { id: 'c2', name: 'Two', description: '' });
+    s = assignCluster(assignCluster(s, 'i-a2', 'c1'), 'i-b2', 'c2');
+    expect(analyze(s, s.snapshotStage).directions).toEqual({ represented: 2, total: 2 });
+    // Moving the version is a regroup, not a loss.
+    s = assignCluster(s, 'i-a2', 'c2');
+    expect(analyze(s, s.snapshotStage).directions).toEqual({ represented: 1, total: 1 });
+    expect(s.ideas.find((i) => i.id === 'a')!.clusterId).toBeUndefined();
+  });
+
+  it('a version grouped two edits later gives the original its direction at every stage', () => {
+    let s = createSession({
+      id: 's', createdAt: 't', title: 't', problemStatement: 'p', objective: '', duration: '', constraints: [], teamSize: 1,
+    });
+    s = addIdea(s, { ...demo.ideas[0], id: 'a', clusterId: undefined });
+    s = setSessionStage(s, 'exploration');
+    s = refineIdea(s, 'a', { ...derived('a2'), source: 'human_edit' });
+    s = setSessionStage(s, 'refinement');
+    s = refineIdea(s, 'i-a2', { ...derived('a3'), source: 'human_edit' });
+    s = assignCluster(addCluster(s, { id: 'c1', name: 'One', description: '' }), 'i-a3', 'c1');
+    for (const stage of ['baseline', 'explored', 'refined'] as const) {
+      expect(analyze(s, stage).directions).toEqual({ represented: 1, total: 1 });
+    }
+    expect(analyze(s, 'baseline').clusterDistribution).toEqual([{ clusterId: 'c1', count: 1, share: 1 }]);
+  });
+
+  it('an ungrouped idea merged into a grouped one counts in that direction', () => {
+    let s = setSessionStage(assignCluster(fresh(), 'a', undefined), 'exploration');
+    s = mergeIdeas(s, ['a', 'b'], derived('m'));
+    expect(originalIdeas(s).find((i) => i.id === 'a')!.clusterId).toBe('c2');
+    expect(analyze(s, s.snapshotStage).directions).toEqual({ represented: 1, total: 1 });
+  });
+
+  it('an old saved park on a live direction does not survive its next loss', () => {
+    let s = setSessionStage(fresh(), 'exploration');
+    s = { ...s, parkedDirections: [{ clusterId: 'c2', reason: 'stale', timestamp: 't' }] };
+    expect(dropIdea(s, 'b', change('x')).parkedDirections).toEqual([]);
   });
 });
