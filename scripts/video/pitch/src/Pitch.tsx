@@ -58,8 +58,8 @@ const Title: React.FC = () => {
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", paddingBottom: 100 }}>
         <div style={{ fontSize: 210, fontWeight: 800, ...useIn(s, 0.2) }}>DivergeOS</div>
         <div style={{ fontSize: 64, color: C.coral, fontWeight: 600, marginTop: 10, ...useIn(s, 0.7) }}>Think together. Don't think alike.</div>
-        <div style={{ fontSize: 38, marginTop: 60, ...useIn(s, 1.4) }}>Team DivergeOS · Nabil Ishmam · Quazi Unjurn Daniel · Afnan Mojumder</div>
-        <div style={{ fontSize: 36, color: C.lcoral, marginTop: 16, ...useIn(s, 1.9) }}>Aethermind 2026 · Edtech · SDG Target 4.7</div>
+        <div style={{ fontSize: 38, marginTop: 60, ...useIn(s, 1.4) }}>Team men-in-the-middle · Nabil Ishmam · Quazi Unjurn Daniel · Afnan Mojumder</div>
+        <div style={{ fontSize: 36, color: C.lcoral, marginTop: 16, ...useIn(s, 1.9) }}>Aethermind 2026 · Edtech · SDG Target 4.4</div>
       </AbsoluteFill>
     </Frame>
   );
@@ -138,9 +138,9 @@ const Sdg: React.FC = () => {
   return (
     <Frame s={s} bg={C.dg} dark>
       <div style={{ position: "absolute", left: 90, top: 190, width: 900, ...useIn(s, 145.2) }}>
-        <div style={{ fontSize: 110, fontWeight: 800, color: C.lcoral, lineHeight: 1 }}>SDG Target 4.7</div>
+        <div style={{ fontSize: 110, fontWeight: 800, color: C.lcoral, lineHeight: 1 }}>SDG Target 4.4</div>
         <div style={{ fontSize: 38, fontStyle: "italic", lineHeight: 1.4, marginTop: 40 }}>
-          "By 2030, ensure that all learners acquire the knowledge and skills needed to promote sustainable development … including appreciation of cultural diversity"
+          "By 2030, substantially increase the number of youth and adults who have relevant skills … for employment, decent jobs and entrepreneurship"
         </div>
       </div>
       <div style={{ position: "absolute", left: 1090, top: 190, width: 740 }}>

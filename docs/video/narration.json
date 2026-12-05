@@ -4,7 +4,7 @@
   "scenes": [
     { "id": "title", "section": "Introduction", "start": 0, "end": 8,
       "lines": [
-        { "at": 0, "text": "We are team DivergeOS: Nabil Ishmam, Quazi Unjurn Daniel and Afnan Mojumder." },
+        { "at": 0, "text": "We are team men-in-the-middle: Nabil Ishmam, Quazi Unjurn Daniel and Afnan Mojumder." },
         { "at": 4.5, "text": "Our product is DivergeOS. Think together. Don't think alike." }
       ] },
     { "id": "problem", "section": "Introduction", "start": 8, "end": 30,
@@ -32,10 +32,10 @@
         { "at": 129, "text": "A Python service embeds each idea with small CPU models and clusters them. Several language models sample the AI default zone." },
         { "at": 137.5, "text": "The numbers stay deterministic. Language models only write explanations and divergent rewrites." }
       ] },
-    { "id": "sdg", "section": "UN SDG Target 4.7", "start": 145, "end": 165,
+    { "id": "sdg", "section": "UN SDG Target 4.4", "start": 145, "end": 165,
       "lines": [
-        { "at": 145, "text": "DivergeOS supports UN SDG Target 4.7: the skills learners need for sustainable development, including appreciation of diversity." },
-        { "at": 152.5, "text": "Every student's own idea stays visible, so quieter voices are not lost when a team converges." },
+        { "at": 145, "text": "DivergeOS supports UN SDG Target 4.4: more young people with relevant skills for employment, decent jobs and entrepreneurship." },
+        { "at": 152.5, "text": "Graduates learn to use AI in teamwork without losing the options only they thought of." },
         { "at": 158, "text": "Per course, we report directions kept, ideas in the AI default zone, and lost directions revisited." }
       ] },
     { "id": "future", "section": "Future plan", "start": 165, "end": 179.5,

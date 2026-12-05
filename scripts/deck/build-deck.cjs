@@ -27,7 +27,7 @@ async function icon(name, color) {
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
   pres.title = "DivergeOS: Think together. Don't think alike.";
-  pres.author = "DivergeOS team";
+  pres.author = "Team men-in-the-middle";
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = { text1: HEX.ink, background1: HEX.white, text2: HEX.desk, background2: HEX.wash, accent1: HEX.coral, accent2: HEX.blue, accent3: HEX.green, accent4: HEX.purple, accent5: HEX.muted };
   const W = 13.333, M = 0.6;
@@ -40,7 +40,7 @@ async function icon(name, color) {
     title: "Content", background: { color: C.background1 },
     objects: [
       { placeholder: { options: { name: "title", type: "title", x: M, y: 0.4, w: W - 2 * M, h: 0.9, fontSize: 32, bold: true, color: C.text1, valign: "top", align: "left", margin: 0 }, text: "" } },
-      { text: { text: "DivergeOS · Aethermind 2026 · Edtech · SDG Target 4.7", options: { x: M, y: 7.0, w: 6, h: 0.3, fontSize: 10, color: C.accent5, margin: 0 } } },
+      { text: { text: "DivergeOS · Team men-in-the-middle · Aethermind 2026 · Edtech · SDG Target 4.4", options: { x: M, y: 7.0, w: 6, h: 0.3, fontSize: 10, color: C.accent5, margin: 0 } } },
     ],
     slideNumber: { x: W - M - 0.5, y: 7.0, w: 0.5, h: 0.3, fontSize: 10, color: C.accent5, align: "right" },
   });
@@ -68,13 +68,13 @@ async function icon(name, color) {
   txt(s, "Think together. Don't think alike.", { x: M, y: 3.95, w: 7, h: 0.6, fontSize: 26, color: C.accent1, bold: true });
   txt(s, "A collaboration layer for university group projects. It keeps the ideas each student had on their own, tracks how AI-assisted teamwork changes them, and shows the team what disappeared and how to go back to it.", { x: M, y: 4.65, w: 6.6, h: 1.3, fontSize: 15, color: C.background1 });
   txt(s, [
-    { text: "Category: Education (Edtech)  ·  UN SDG Target 4.7", options: { bold: true, color: "F4A27E", breakLine: true } },
-    { text: "Nabil Ishmam  ·  Quazi Unjurn Daniel  ·  Afnan Mojumder", options: { color: LIGHT, breakLine: true } },
+    { text: "Category: Education (Edtech)  ·  UN SDG Target 4.4", options: { bold: true, color: "F4A27E", breakLine: true } },
+    { text: "Team men-in-the-middle:  Nabil Ishmam  ·  Quazi Unjurn Daniel  ·  Afnan Mojumder", options: { color: LIGHT, breakLine: true } },
     { text: "Live prototype: divergeos.vercel.app", options: { color: C.background1, hyperlink: { url: "https://divergeos.vercel.app" } } },
   ], { x: M, y: 6.0, w: 7.2, h: 1.1, fontSize: 13 });
   { const d = fit(2240, 1678, 5.0, 4.4); frame(s, "threads.png", W - M - d.w, 1.4, d.w, d.h, "threads-preview");
     txt(s, "Illustrative demo data: a fictional team, hand-labelled.", { x: W - M - d.w, y: 1.4 + d.h + 0.2, w: d.w, h: 0.3, fontSize: 11, italic: true, color: LIGHT }); }
-  s.addNotes("DivergeOS: an Edtech product for university group projects in Bangladesh, aligned with SDG Target 4.7.");
+  s.addNotes("DivergeOS: an Edtech product for university group projects in Bangladesh, aligned with SDG Target 4.4. Presented by team men-in-the-middle.");
 
   // 2. Problem in Bangladesh
   pres.addSection({ title: "Problem" });
@@ -232,17 +232,17 @@ async function icon(name, color) {
   ]), { x: M + 6.6, y: 4.88, w: 5.5, h: 1.5, fontSize: 12.5, color: C.background1, paraSpaceAfter: 3 });
   s.addNotes("The build phase adds three services behind the existing web app. Models are chosen after measuring latency, cost and quality.");
 
-  // 7. SDG 4.7 + impact
+  // 7. SDG 4.4 + impact
   pres.addSection({ title: "Impact" });
   s = pres.addSlide({ masterName: "Content", sectionTitle: "Impact" });
-  s.addText("SDG Target 4.7: keeping diverse thinking visible", { placeholder: "title" });
+  s.addText("SDG Target 4.4: the skills graduates need for work", { placeholder: "title" });
   card(s, M, 1.5, 5.6, 4.85, true, "sdg-card");
   txt(s, [
-    { text: "TARGET 4.7", options: { fontSize: 12, bold: true, color: "F4A27E", charSpacing: 1, breakLine: true } },
-    { text: "“By 2030, ensure that all learners acquire the knowledge and skills needed to promote sustainable development, including … global citizenship and appreciation of cultural diversity …”", options: { fontSize: 17, italic: true, breakLine: true } },
+    { text: "TARGET 4.4", options: { fontSize: 12, bold: true, color: "F4A27E", charSpacing: 1, breakLine: true } },
+    { text: "“By 2030, substantially increase the number of youth and adults who have relevant skills, including technical and vocational skills, for employment, decent jobs and entrepreneurship”", options: { fontSize: 17, italic: true, breakLine: true } },
     { text: " ", options: { fontSize: 10, breakLine: true } },
     { text: "How DivergeOS contributes", options: { fontSize: 15, bold: true, color: "F4A27E", breakLine: true } },
-    { text: "Every student's own idea is kept and stays visible, so quieter voices and minority perspectives are not lost when a team converges. Students practise weighing different views on purpose, a core skill of global citizenship education.", options: { fontSize: 15 } },
+    { text: "Employers want graduates who solve problems in teams and use AI well. DivergeOS trains both: students use AI without collapsing onto one answer, and see which options their team dropped. Indicator 4.4.1 counts ICT skills; we add evidence on how students use AI in teamwork.", options: { fontSize: 15 } },
   ], { x: M + 0.3, y: 1.75, w: 5.0, h: 4.5, color: C.background1 });
   txt(s, "Indicators we report, per course and term", { x: 6.6, y: 1.5, w: W - M - 6.6, h: 0.45, fontSize: 17, bold: true });
   const ind = [
@@ -257,8 +257,8 @@ async function icon(name, color) {
     txt(s, h, { x: 7.15, y, w: W - M - 7.15, h: 0.4, fontSize: 15, bold: true });
     txt(s, b, { x: 7.15, y: y + 0.4, w: W - M - 7.15, h: 0.55, fontSize: 12.5, color: C.accent5 });
   });
-  src(s, "Target wording: UN Statistics Division SDG metadata, indicator 4.7.1 (updated March 2026). Indicator 4.7.1 is measured at national policy level; we report course-level evidence toward the target.");
-  s.addNotes("SDG 4.7. Our indicators are team-level, measured in every session, and summed per course for universities.");
+  src(s, "Target wording: UN Statistics Division SDG metadata, indicator 4.4.1 (custodian ITU, updated March 2025). Indicator 4.4.1 is measured nationally through household surveys; we report course-level evidence toward the target.");
+  s.addNotes("SDG 4.4: relevant skills for employment. Our indicators are team-level, measured in every session, and summed per course for universities.");
   await pres.writeFile({ fileName: OUT });
   console.log("wrote", OUT);
 })().catch((e) => { console.error(e); process.exit(1); });
