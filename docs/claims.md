@@ -64,7 +64,7 @@ Gathered by web search on 2026-12-04. The UGC annual report PDF itself was not o
 | UGC chair called for institutional AI guidelines (2026) | The Financial Express, BRAC University integrity conclave. https://thefinancialexpress.com.bd/article/brac-university-conclave-calls-for-ethical-ai-use-and-stronger-academic-integrity-frameworks | Reported |
 | Padlet for Schools from $1,000 a year | https://padlet.com/site/education | Checked on the vendor page |
 | About Tk 123 per US dollar (Sept 2026) | Bank data reported by bdnews24 and The Financial Express | Check the rate on the pitch date |
-| SDG Target 4.7 wording, and that indicator 4.7.1 is measured at national policy level | UN Statistics Division metadata 4.7.1 (updated 2026-03-27). https://unstats.un.org/sdgs/metadata/files/Metadata-04-07-01.pdf | Verified from the PDF text |
+| SDG Target 4.4 wording, and that indicator 4.4.1 (ICT skills, custodian ITU) is collected through national household surveys | UN Statistics Division metadata 4.4.1 (last updated 2025-03-28). https://unstats.un.org/sdgs/metadata/files/Metadata-04-04-01.pdf | Verified from the PDF text |
 
 Our own estimates, shown as estimates on the slides: about 5 departments with group-project courses per university (so about 800 departments), the Tk 120M serviceable market, the planned prices (Tk 6,000 per course-term, Tk 150,000 per department-year), and the cost per session (under Tk 10). Test these in the 2027 pilot.
 

@@ -19,7 +19,7 @@ The voice is a team member, not AI, so rule 7.2 asks for no label. If an AI voic
 
 | Starts | Line |
 |---|---|
-| 0:00 | We are team DivergeOS: Nabil Ishmam, Quazi Unjurn Daniel and Afnan Mojumder. |
+| 0:00 | We are team men-in-the-middle: Nabil Ishmam, Quazi Unjurn Daniel and Afnan Mojumder. |
 | 0:04 | Our product is DivergeOS. Think together. Don't think alike. |
 
 ## 0:08–0:30 · Introduction
@@ -53,12 +53,12 @@ The voice is a team member, not AI, so rule 7.2 asks for no label. If an AI voic
 | 2:09 | A Python service embeds each idea with small CPU models and clusters them. Several language models sample the AI default zone. |
 | 2:17 | The numbers stay deterministic. Language models only write explanations and divergent rewrites. |
 
-## 2:25–2:45 · UN SDG Target 4.7
+## 2:25–2:45 · UN SDG Target 4.4
 
 | Starts | Line |
 |---|---|
-| 2:25 | DivergeOS supports UN SDG Target 4.7: the skills learners need for sustainable development, including appreciation of diversity. |
-| 2:32 | Every student's own idea stays visible, so quieter voices are not lost when a team converges. |
+| 2:25 | DivergeOS supports UN SDG Target 4.4: more young people with relevant skills for employment, decent jobs and entrepreneurship. |
+| 2:32 | Graduates learn to use AI in teamwork without losing the options only they thought of. |
 | 2:38 | Per course, we report directions kept, ideas in the AI default zone, and lost directions revisited. |
 
 ## 2:45–2:59 · Future plan
@@ -70,5 +70,5 @@ The voice is a team member, not AI, so rule 7.2 asks for no label. If an AI voic
 | 2:56 | Think together. Don't think alike. |
 
 ## Check before recording
-- Team name: the script says "team DivergeOS". Change it if the registered team name is different.
+- Team name: men-in-the-middle (product name: DivergeOS).
 - Figures and their sources: `docs/claims.md`.
