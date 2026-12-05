@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // Deck and pitch-video tools have their own package.json and lint setup.
     "scripts/deck/**",
     "scripts/video/pitch/**",
+    // Sylva prototype pages kept as design reference, not app code.
+    "docs/design/sylva/reference/**",
   ]),
 ]);
 

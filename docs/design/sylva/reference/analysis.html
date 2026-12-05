@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="sylva">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis | DivergeOS demo</title>
+<link rel="icon" href="assets/divergeos-mark-sylva.svg">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/components.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<div class="world-fixed" aria-hidden="true"><div class="dv-world"><div class="dv-world-guides"><i></i><i></i><i></i></div><div class="world-floor"></div></div></div>
+<div class="shell">
+  <div data-app-header="demo"></div>
+  <main class="page dv-stack" style="gap:1.5rem">
+    <div data-session-frame="analysis"></div>
+
+    <p class="dv-demo-note"><span class="dv-badge dv-badge-lichen">Sample data</span><span><strong>Illustrative demo data.</strong> These figures describe the sample session only. They are not research findings.</span></p>
+
+    <h2 class="headline" id="headline">The team started with 4 directions and finished with 2.</h2>
+
+    <div class="grid-12">
+      <section class="dv-panel span-8">
+        <header class="dv-panel-head">
+          <h3 class="dv-panel-title">Idea map</h3>
+          <div class="dv-row">
+            <div class="dv-seg dv-seg-dark" role="group" aria-label="Stage" id="seg"></div>
+            <button class="dv-btn dv-btn-secondary dv-btn-sm" type="button" id="play" data-icon="play">Step through stages</button>
+          </div>
+        </header>
+        <div class="map-wrap"><div class="dv-stage-map" id="map" role="img"></div></div>
+        <div class="dv-legend" id="legend" style="margin-top:12px"></div>
+        <p style="font-size:12.5px;color:var(--dim);margin-top:8px">Closer points are more similar ideas. Rings mark starting ideas whose direction is no longer represented.</p>
+      </section>
+      <section class="dv-panel span-4">
+        <header class="dv-panel-head"><h3 class="dv-panel-title">Directions</h3><span class="dv-badge" id="stage-badge">Final</span></header>
+        <div id="dirs"></div>
+      </section>
+    </div>
+
+    <div class="dv-kpis" id="kpis"></div>
+
+    <div class="grid-12">
+      <section class="dv-panel span-6">
+        <header class="dv-panel-head"><h3 class="dv-panel-title">What changed</h3></header>
+        <div id="changes"></div>
+      </section>
+      <section class="dv-panel span-6">
+        <header class="dv-panel-head"><h3 class="dv-panel-title">Indicators</h3></header>
+        <table class="dv-table">
+          <thead><tr><th scope="col">Indicator</th><th scope="col">Independent</th><th scope="col">Final</th></tr></thead>
+          <tbody>
+            <tr><td>Starting directions represented</td><td>4 of 4</td><td>2 of 4</td></tr>
+            <tr><td>Share in the largest direction</td><td>37.5%</td><td>80%</td></tr>
+            <tr><td>Evenness</td><td>0.95</td><td>0.72</td></tr>
+            <tr><td>Starting ideas retained</td><td>8 of 8</td><td>6 of 8</td></tr>
+            <tr><td>Inside the AI default zone</td><td>25%</td><td>80%</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:var(--dim);margin-top:10px">Convergence is not always a problem. These indicators show where it happened so the team can decide.</p>
+      </section>
+    </div>
+
+    <section class="dv-next" role="region" aria-label="Next step">
+      <span class="dv-next-knob" aria-hidden="true" data-icon="arrowRight"></span>
+      <p><strong>Next step:</strong> open Interventions and revisit research shadowing.</p>
+      <a class="dv-pill dv-pill-ink dv-pill-small" href="interventions.html">Open Interventions</a>
+    </section>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var D = dvData, stages = D.STAGES.filter(function (s) { return s !== 'post_intervention' || dvRevived(); });
+  var seg = document.getElementById('seg'), cur = 'final', timer = null;
+  stages.forEach(function (s) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-value', s);
+    b.setAttribute('aria-pressed', s === cur ? 'true' : 'false'); b.textContent = D.STAGE_LABEL[s]; seg.appendChild(b);
+  });
+  seg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { stop(); show(b.getAttribute('data-value')); } });
+
+  var legend = document.getElementById('legend');
+  D.CLUSTERS.forEach(function (c) {
+    var chip = document.createElement('span'); chip.className = 'dv-chip';
+    var dot = document.createElement('span'); dot.className = 'dv-dot'; dot.style.background = 'var(--cluster-' + c.n + ')';
+    chip.appendChild(dot); chip.appendChild(document.createTextNode(c.name)); legend.appendChild(chip);
+  });
+  var ring = document.createElement('span'); ring.className = 'dv-chip';
+  ring.insertAdjacentHTML('afterbegin', '<span class="dv-dot" style="background:transparent;box-shadow:inset 0 0 0 1.5px var(--clay)"></span>');
+  ring.appendChild(document.createTextNode('No longer represented')); legend.appendChild(ring);
+
+  var icons = { merge: 'merge', ai: 'sparkles', edit: 'pen', drop: 'x' };
+  var ch = document.getElementById('changes');
+  D.CHANGES.forEach(function (c) {
+    var row = document.createElement('div'); row.className = 'change';
+    var ic = document.createElement('span'); ic.className = 'change-icon'; ic.innerHTML = dvIcon(icons[c.kind]);
+    if (c.kind === 'drop') { ic.style.color = 'var(--clay)'; ic.style.borderColor = 'var(--clay)'; }
+    var body = document.createElement('div'), p = document.createElement('p'), s = document.createElement('small');
+    p.textContent = c.text; s.textContent = c.meta; body.appendChild(p); body.appendChild(s);
+    row.appendChild(ic); row.appendChild(body); ch.appendChild(row);
+  });
+
+  function kpi(label, val, detail, meter) {
+    return '<div class="dv-kpi"><span class="dv-kpi-label">' + label + '</span><span class="dv-kpi-val">' + val + '</span><span class="dv-kpi-detail">' + detail + '</span>' + (meter != null ? '<div class="dv-meter"><i style="width:' + Math.round(meter * 100) + '%"></i></div>' : '') + '</div>';
+  }
+  function show(s) {
+    cur = s;
+    seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-value') === s ? 'true' : 'false'); });
+    dvDrawMap(document.getElementById('map'), s);
+    var m = dvMetrics(s);
+    document.getElementById('stage-badge').textContent = D.STAGE_LABEL[s];
+    document.getElementById('headline').textContent = s === 'baseline' ? 'The team started with 4 directions, each with its own ideas.'
+      : 'The team started with 4 directions. At ' + D.STAGE_LABEL[s] + ', ' + m.represented + ' ' + (m.represented === 1 ? 'is' : 'are') + ' still represented.';
+    document.getElementById('kpis').innerHTML =
+      kpi('Ideas', m.count, D.STAGE_LABEL[s], null) +
+      kpi('Directions represented', m.represented + ' of 4', m.represented < 4 ? (4 - m.represented) + ' no longer represented' : 'All starting directions', m.represented / 4) +
+      kpi('Largest direction', dvPct(m.share), 'Share of ideas in one direction', m.share) +
+      kpi('AI default zone', dvPct(m.zone), 'Ideas close to the common answer', m.zone);
+    var dirs = document.getElementById('dirs'); dirs.textContent = '';
+    D.CLUSTERS.forEach(function (c) {
+      var n = m.counts[c.id] || 0, row = document.createElement('div'); row.className = 'direction';
+      var dot = document.createElement('span'); dot.className = 'dv-dot'; dot.style.background = 'var(--cluster-' + c.n + ')';
+      var t = document.createElement('div'), st = document.createElement('strong'), sm = document.createElement('small');
+      st.textContent = c.name; sm.textContent = n ? n + (n === 1 ? ' idea' : ' ideas') : 'No ideas at this stage';
+      t.appendChild(st); t.appendChild(sm);
+      var b = document.createElement('span'); b.className = 'dv-badge ' + (n ? 'dv-badge-fern' : 'dv-badge-clay'); b.textContent = n ? 'Represented' : 'Not represented';
+      row.appendChild(dot); row.appendChild(t); row.appendChild(b); dirs.appendChild(row);
+    });
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; document.getElementById('play').lastChild.textContent = 'Step through stages'; } }
+  document.getElementById('play').addEventListener('click', function () {
+    if (timer) return stop();
+    var i = 0; show(stages[0]); this.lastChild.textContent = 'Stop';
+    timer = setInterval(function () { i++; if (i >= stages.length) return stop(); show(stages[i]); }, 1400);
+  });
+  show(cur);
+})();
+</script>
+</body>
+</html>

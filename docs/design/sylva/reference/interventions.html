@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="sylva">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interventions | DivergeOS demo</title>
+<link rel="icon" href="assets/divergeos-mark-sylva.svg">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/components.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<div class="world-fixed" aria-hidden="true"><div class="dv-world"><div class="dv-world-guides"><i></i><i></i><i></i></div><div class="world-floor"></div></div></div>
+<div class="shell">
+  <div data-app-header="demo"></div>
+  <main class="page dv-stack" style="gap:1.5rem">
+    <div data-session-frame="interventions"></div>
+
+    <p class="dv-demo-note"><span class="dv-badge dv-badge-lichen">Sample data</span><span><strong>Illustrative demo data.</strong> Suggestions are written for the sample session.</span></p>
+
+    <div>
+      <h2 class="headline">Three ways back to what the team lost.</h2>
+      <p class="page-lead">Each suggestion comes from something the analysis found. Accept one, work through it, and the analysis gains an “After intervention” stage.</p>
+    </div>
+
+    <div class="dv-stack" id="list" style="gap:1rem"></div>
+
+    <section class="dv-next" role="region" aria-label="Next step" id="next" hidden>
+      <span class="dv-next-knob" aria-hidden="true" data-icon="arrowRight"></span>
+      <p><strong>Next step:</strong> research shadowing is back. See the new stage in Analysis, or print the report.</p>
+      <a class="dv-pill dv-pill-ink dv-pill-small" href="analysis.html">Open Analysis</a>
+      <a class="dv-pill dv-pill-ghost dv-pill-small" href="report.html">Report</a>
+    </section>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var STEPS = ['Suggested', 'Accepted', 'In progress', 'Completed'];
+  var items = [
+    { id: 'invert', kind: 'Constraint inversion', tone: 'dv-badge-mist', title: 'Solve it with no software platform', reason: 'Four of the five final concepts depend on the same platform.',
+      steps: ['List what the platform does for students.', 'Find a way to do each one with people, rooms or schedules instead.', 'Keep the one that would work even if the platform never ships.'] },
+    { id: 'shadow', kind: 'Underrepresented direction', tone: 'dv-badge-clay', title: 'Revisit research shadowing', reason: 'Shadowing was proposed independently and nothing descended from it is in the final set.',
+      steps: ['Re-read the original submission.', 'Name who it serves that the platform does not.', 'Draft one version that could run next semester.'], outcome: 'Cross-department shadowing weeks' },
+    { id: 'faculty', kind: 'Alternative user', tone: 'dv-badge-heather', title: 'Design for faculty instead of students', reason: 'Every final idea is aimed at students. Faculty decide who joins a lab.',
+      steps: ['Write the problem from a lab lead’s side.', 'List what would make taking an undergraduate easier.', 'Pick one change the department could make.'] }
+  ];
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem('dv-int') || '{}'); } catch (e) {}
+  if (dvRevived()) state.shadow = 3;
+  function save() { try { localStorage.setItem('dv-int', JSON.stringify(state)); } catch (e) {} }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function btn(label, cls, fn) { var b = el('button', 'dv-btn dv-btn-sm ' + cls, label); b.type = 'button'; b.addEventListener('click', fn); return b; }
+
+  function render() {
+    var list = document.getElementById('list'); list.textContent = '';
+    items.forEach(function (it) {
+      var s = state[it.id] == null ? 0 : state[it.id], dismissed = s === -1;
+      var p = el('section', 'dv-panel'); if (dismissed) p.style.opacity = '.62';
+      var head = el('header', 'dv-panel-head'), left = el('div', 'dv-stack'); left.style.gap = '6px';
+      left.appendChild(el('span', 'dv-badge ' + it.tone, it.kind)); left.lastChild.style.alignSelf = 'flex-start';
+      left.appendChild(el('h3', 'dv-panel-title', it.title)); head.appendChild(left);
+      var track = el('div', 'track'); track.setAttribute('aria-label', 'Status: ' + (dismissed ? 'Dismissed' : STEPS[s]));
+      STEPS.forEach(function (name, i) { if (i) track.appendChild(el('b')); var dot = el('i'); if (!dismissed && i <= s) dot.className = 'on'; track.appendChild(dot); });
+      track.appendChild(el('span', '', dismissed ? 'Dismissed' : STEPS[s])); head.appendChild(track);
+      p.appendChild(head);
+      var why = el('p', '', ''); why.style.cssText = 'font-size:14px;color:var(--prose)';
+      var w = el('strong', '', 'Why: '); w.style.cssText = 'font-weight:500;color:var(--ink-bright)'; why.appendChild(w); why.appendChild(document.createTextNode(it.reason)); p.appendChild(why);
+      if (s >= 2) { var ol = el('ol', 'steps'); ol.style.marginTop = '10px'; it.steps.forEach(function (t) { ol.appendChild(el('li', '', t)); }); p.appendChild(ol); }
+      if (s === 3 && it.outcome) { var ok = el('p', 'dv-ok', 'New idea added: ' + it.outcome + '. Peer pathways is represented again.'); ok.style.marginTop = '12px'; p.appendChild(ok); }
+      var row = el('div', 'dv-row'); row.style.marginTop = '14px';
+      if (dismissed) row.appendChild(btn('Restore', 'dv-btn-secondary', function () { state[it.id] = 0; save(); render(); }));
+      else if (s === 0) { row.appendChild(btn('Accept', 'dv-btn-primary', function () { state[it.id] = 1; save(); render(); })); row.appendChild(btn('Dismiss', 'dv-btn-quiet', function () { state[it.id] = -1; save(); render(); })); }
+      else if (s === 1) row.appendChild(btn('Start exploring', 'dv-btn-primary', function () { state[it.id] = 2; save(); render(); }));
+      else if (s === 2) row.appendChild(btn('Mark complete', 'dv-btn-primary', function () { state[it.id] = 3; if (it.id === 'shadow') dvSetRevived(true); save(); render(); }));
+      if (row.childNodes.length) p.appendChild(row);
+      list.appendChild(p);
+    });
+    document.getElementById('next').hidden = !dvRevived();
+  }
+  // Reset demo in the header clears revival; clear intervention progress with it.
+  if (!dvRevived() && state.shadow === 3) { delete state.shadow; save(); }
+  render();
+})();
+</script>
+</body>
+</html>

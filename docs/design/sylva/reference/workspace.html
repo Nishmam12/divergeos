@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="sylva">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workspace | DivergeOS demo</title>
+<link rel="icon" href="assets/divergeos-mark-sylva.svg">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/components.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<div class="world-fixed" aria-hidden="true"><div class="dv-world"><div class="dv-world-guides"><i></i><i></i><i></i></div><div class="world-floor"></div></div></div>
+<div class="shell">
+  <div data-app-header="demo"></div>
+  <main class="page dv-stack" style="gap:1.5rem">
+    <div data-session-frame="workspace"></div>
+
+    <section class="dv-next" role="region" aria-label="Next step">
+      <span class="dv-next-knob" aria-hidden="true" data-icon="arrowRight"></span>
+      <p><strong>Next step:</strong> the team is in Analysis. See which starting directions are no longer represented.</p>
+      <a class="dv-pill dv-pill-ink dv-pill-small" href="analysis.html">Open Analysis</a>
+    </section>
+
+    <section class="dv-panel">
+      <div class="toolbar">
+        <div><h2 class="dv-panel-title">Desk</h2><p style="font-size:13px;color:var(--dim);margin-top:2px" id="sel-hint">Select ideas to merge or set aside. Drag a card to move it to another theme.</p></div>
+        <div class="dv-row">
+          <button class="dv-btn dv-btn-quiet dv-btn-sm" type="button" data-open="dlg-guard" data-icon="sparkles">Preview an AI rewrite</button>
+          <button class="dv-btn dv-btn-secondary dv-btn-sm" type="button" id="btn-theme" data-icon="plus">New theme</button>
+          <button class="dv-btn dv-btn-secondary dv-btn-sm" type="button" id="btn-aside" data-icon="x" disabled>Set aside</button>
+          <button class="dv-btn dv-btn-primary dv-btn-sm" type="button" id="btn-merge" data-icon="merge" disabled>Merge selected</button>
+        </div>
+      </div>
+      <div class="desk" id="desk" style="margin-top:1rem"></div>
+    </section>
+
+    <section class="dv-panel">
+      <header class="dv-panel-head"><h2 class="dv-panel-title">Set aside <span class="dv-badge" id="tray-count">0</span></h2><p style="font-size:13px;color:var(--dim)">Ideas set aside on purpose stay in the record. The analysis counts them separately from ideas the team lost.</p></header>
+      <div class="tray" id="tray"></div>
+    </section>
+
+    <p class="dv-demo-note"><span class="dv-badge dv-badge-lichen">Sample data</span><span><strong>Illustrative demo data.</strong> The ideas and people in this session are invented for the demo.</span></p>
+  </main>
+</div>
+
+<dialog class="dv-card" id="dlg-merge" aria-labelledby="m-t">
+  <div class="dv-row" style="justify-content:space-between"><h2 id="m-t" class="dv-card-title">Merge ideas</h2><button class="dv-knob" style="width:36px;height:36px" type="button" aria-label="Close" data-close data-icon="x"></button></div>
+  <p class="dv-card-lede">The merged idea keeps each starting idea in its history, so the analysis can still trace them.</p>
+  <label class="dv-field">Merged text<input class="dv-input" id="merge-text"></label>
+  <label class="dv-field">Why merge?<input class="dv-input" placeholder="One line for the history"></label>
+  <div class="dv-card-actions"><button class="dv-pill dv-pill-small" style="background:transparent;color:var(--card-label)" type="button" data-close>Cancel</button><button class="dv-pill dv-pill-ink dv-pill-small" type="button" id="merge-ok">Merge</button></div>
+</dialog>
+
+<dialog class="dv-card" id="dlg-aside" aria-labelledby="a-t">
+  <div class="dv-row" style="justify-content:space-between"><h2 id="a-t" class="dv-card-title">Set this idea aside?</h2><button class="dv-knob" style="width:36px;height:36px" type="button" aria-label="Close" data-close data-icon="x"></button></div>
+  <p class="dv-card-lede" id="aside-lede">It moves to the tray and stays in the record. You can bring it back at any time.</p>
+  <label class="dv-field">Reason (optional)<input class="dv-input" placeholder="Out of scope for this semester"></label>
+  <div class="dv-card-actions"><button class="dv-pill dv-pill-small" style="background:transparent;color:var(--card-label)" type="button" data-close>Keep it</button><button class="dv-pill dv-pill-ink dv-pill-small" type="button" id="aside-ok">Set aside</button></div>
+</dialog>
+
+<dialog class="dv-card" id="dlg-guard" aria-labelledby="g-t" style="width:min(620px,calc(100vw - 32px))">
+  <div class="dv-row" style="justify-content:space-between"><h2 id="g-t" class="dv-card-title">Preview an AI rewrite</h2><button class="dv-knob" style="width:36px;height:36px" type="button" aria-label="Close" data-close data-icon="x"></button></div>
+  <p class="dv-card-lede">Before an AI rewrite replaces an idea, compare it with a version that keeps the idea's own direction. Pick one, or keep the original.</p>
+  <p class="dv-card-label" style="font-size:13px">Original · Maliha</p>
+  <p style="font-size:16px;margin-top:-8px">Interdisciplinary micro-projects</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px">
+    <div style="border:1px solid var(--card-rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <span class="dv-card-label" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em">AI rewrite</span>
+      <p style="font-size:15px">Micro-project listings on the platform</p>
+      <p style="font-size:12.5px;color:var(--card-label)">Moves the idea toward the platform most ideas already share.</p>
+      <button class="dv-pill dv-pill-small" style="background:transparent;color:var(--card-ink);border:1px solid var(--card-rule)" type="button" data-close>Use this</button>
+    </div>
+    <div style="border:1px solid var(--card-ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px">
+      <span class="dv-card-label" style="font-size:12px;text-transform:uppercase;letter-spacing:.05em">Keeps its direction</span>
+      <p style="font-size:15px">Problem-first build sprints</p>
+      <p style="font-size:12.5px;color:var(--card-label)">Stays in New project formats, a direction with one idea left.</p>
+      <button class="dv-pill dv-pill-ink dv-pill-small" type="button" data-close>Use this</button>
+    </div>
+  </div>
+  <div class="dv-card-actions"><button class="dv-pill dv-pill-small" style="background:transparent;color:var(--card-label)" type="button" data-close>Keep the original</button></div>
+</dialog>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var D = dvData, desk = document.getElementById('desk'), tray = document.getElementById('tray');
+  var lanes = D.CLUSTERS.map(function (c) { return { id: c.id, name: c.name, n: c.n }; });
+  var ideas = dvIdeasAt('final').map(function (i) { return { id: i.id, title: i.title, by: i.by, origin: i.origin, c: i.c }; });
+  var aside = [
+    { id: 'i-shadowing', title: 'Research shadowing programme', by: 'p-sadman', origin: 'human', c: 'c-peer', why: 'Not carried into the final set' },
+    { id: 'i-datasets', title: 'Open dataset challenges hosted by departments', by: 'p-sadman', origin: 'human', c: 'c-formats', why: 'Not carried into the final set' }
+  ];
+  var selected = {}, uid = 0;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function lane(id) { return lanes.filter(function (l) { return l.id === id; })[0]; }
+  function origin(o) {
+    var b = el('span', 'dv-badge ' + (o === 'human' ? 'dv-badge-fern' : 'dv-badge-heather'));
+    b.insertAdjacentHTML('afterbegin', dvIcon(o === 'human' ? 'user' : 'sparkles'));
+    b.appendChild(document.createTextNode(o === 'human' ? 'Human' : 'AI-assisted'));
+    return b;
+  }
+  function card(i, inTray) {
+    var a = el('article', 'dv-idea');
+    a.appendChild(el('p', 'dv-idea-text', i.title));
+    var m = el('div', 'dv-idea-meta');
+    var l = lane(i.c), dot = el('span', 'dv-dot'); dot.style.background = 'var(--cluster-' + (l ? l.n : 'other') + ')';
+    m.appendChild(dot); m.appendChild(document.createTextNode((l ? l.name : 'No theme') + ' · ' + (i.by ? D.PEOPLE[i.by] || 'You' : 'Team')));
+    m.appendChild(origin(i.origin)); a.appendChild(m);
+    if (inTray) {
+      if (i.why) a.appendChild(el('p', 'dv-idea-meta', i.why));
+      var back = el('button', 'dv-btn dv-btn-quiet dv-btn-sm', 'Bring back'); back.type = 'button';
+      back.addEventListener('click', function () { aside = aside.filter(function (x) { return x !== i; }); ideas.push(i); render(); });
+      a.appendChild(back); return a;
+    }
+    a.tabIndex = 0; a.setAttribute('role', 'button'); a.setAttribute('aria-pressed', selected[i.id] ? 'true' : 'false');
+    if (selected[i.id]) a.classList.add('is-selected');
+    a.draggable = true;
+    function toggle() { if (selected[i.id]) delete selected[i.id]; else selected[i.id] = true; render(); }
+    a.addEventListener('click', toggle);
+    a.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    a.addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', i.id); a.setAttribute('data-held', 'true'); });
+    a.addEventListener('dragend', function () { a.removeAttribute('data-held'); });
+    return a;
+  }
+  function render() {
+    desk.textContent = '';
+    lanes.forEach(function (l) {
+      var box = el('section', 'lane'); box.setAttribute('aria-label', l.name);
+      var head = el('div', 'lane-head'), name = el('span'), dot = el('span', 'dv-dot');
+      dot.style.background = 'var(--cluster-' + l.n + ')'; name.appendChild(dot); name.appendChild(document.createTextNode(l.name));
+      var mine = ideas.filter(function (i) { return i.c === l.id; });
+      head.appendChild(name); head.appendChild(el('span', 'dv-badge', String(mine.length))); box.appendChild(head);
+      mine.forEach(function (i) { box.appendChild(card(i)); });
+      if (!mine.length) box.appendChild(el('p', 'dv-idea-meta', 'No ideas in this theme. Drop one here.'));
+      box.addEventListener('dragover', function (e) { e.preventDefault(); box.classList.add('is-over'); });
+      box.addEventListener('dragleave', function () { box.classList.remove('is-over'); });
+      box.addEventListener('drop', function (e) { e.preventDefault(); var id = e.dataTransfer.getData('text/plain'); ideas.forEach(function (i) { if (i.id === id) i.c = l.id; }); render(); });
+      desk.appendChild(box);
+    });
+    tray.textContent = '';
+    aside.forEach(function (i) { tray.appendChild(card(i, true)); });
+    if (!aside.length) tray.appendChild(el('p', 'dv-idea-meta', 'Nothing set aside.'));
+    document.getElementById('tray-count').textContent = aside.length;
+    var n = Object.keys(selected).length;
+    document.getElementById('btn-merge').disabled = n < 2;
+    document.getElementById('btn-aside').disabled = n !== 1;
+    document.getElementById('sel-hint').textContent = n ? n + ' selected. ' + (n < 2 ? 'Select one more to merge.' : 'Ready to merge.') : 'Select ideas to merge or set aside. Drag a card to move it to another theme.';
+  }
+  function chosen() { return ideas.filter(function (i) { return selected[i.id]; }); }
+
+  document.getElementById('btn-merge').addEventListener('click', function () {
+    document.getElementById('merge-text').value = chosen().map(function (i) { return i.title; }).join(' + ');
+    document.getElementById('dlg-merge').showModal();
+  });
+  document.getElementById('merge-ok').addEventListener('click', function () {
+    var ch = chosen(), text = document.getElementById('merge-text').value.trim() || ch[0].title;
+    ideas = ideas.filter(function (i) { return !selected[i.id]; });
+    ideas.push({ id: 'm' + (++uid), title: text, by: null, origin: 'human', c: ch[0].c });
+    selected = {}; document.getElementById('dlg-merge').close(); render();
+  });
+  document.getElementById('btn-aside').addEventListener('click', function () {
+    document.getElementById('aside-lede').textContent = '“' + chosen()[0].title + '” moves to the tray and stays in the record. You can bring it back at any time.';
+    document.getElementById('dlg-aside').showModal();
+  });
+  document.getElementById('aside-ok').addEventListener('click', function () {
+    var i = chosen()[0]; i.why = 'Set aside by the team';
+    ideas = ideas.filter(function (x) { return x !== i; }); aside.push(i);
+    selected = {}; document.getElementById('dlg-aside').close(); render();
+  });
+  document.getElementById('btn-theme').addEventListener('click', function () {
+    var n = lanes.length + 1; lanes.push({ id: 'c-new' + n, name: 'New theme ' + (n - 4), n: 'other' }); render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

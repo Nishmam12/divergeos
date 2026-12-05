@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="sylva">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DivergeOS — Think together. Don't think alike.</title>
+<link rel="icon" href="assets/divergeos-mark-sylva.svg">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<div class="world-fixed" aria-hidden="true"><div class="dv-world"><div class="dv-world-guides"><i></i><i></i><i></i></div><div class="world-floor"></div></div></div>
+<main class="shell">
+
+  <!-- Hero: Tessera's 1600 x 880 stage, CSS only -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-film" aria-hidden="true">
+      <img src="assets/film/desktop-poster.webp" alt="" decoding="async" data-poster>
+      <video class="film-intro" muted playsinline preload="none" disableremoteplayback></video>
+      <video class="film-loop" muted playsinline loop preload="none" disableremoteplayback></video>
+    </div>
+    <div class="stage">
+      <div class="dv-world-guides" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-ghost" aria-hidden="true">DIVERGE</div>
+      <div class="hero-dock">
+        <nav class="dv-dock dv-dock-hero" aria-label="Site">
+          <a class="dv-dock-mark" href="index.html" aria-label="DivergeOS home" data-mark></a>
+          <a class="dv-dock-tab" href="#problem" aria-current="page" data-icon="sparkles"><span>Problem</span></a>
+          <a class="dv-dock-tab" href="#method" data-icon="activity"><span>Method</span></a>
+          <a class="dv-dock-tab" href="sessions.html" data-icon="grid"><span>Sessions</span></a>
+          <a class="dv-dock-tab" href="workspace.html" data-icon="arrowRight"><span>Open demo</span></a>
+        </nav>
+      </div>
+      <h1 class="hero-headline">Think together.<br>Don’t think alike.</h1>
+      <p class="hero-lede">DivergeOS keeps the ideas people had on their own, and shows which ones a team lost on the way.</p>
+      <a class="hero-cta dv-pill dv-pill-ghost" href="workspace.html" data-icon="arrowRight">Open the demo</a>
+      <a class="hero-play" href="analysis.html" aria-label="Watch the demo session step through its stages"><span data-icon="play"></span></a>
+      <dl class="hero-stat hero-stat--a"><span data-icon="sparkles"></span><div><dt>Starting ideas</dt><dd>8</dd></div></dl>
+      <dl class="hero-stat hero-stat--b"><span data-icon="activity"></span><div><dt>Directions kept</dt><dd>2 of 4</dd></div></dl>
+      <article class="hero-card-a dv-hero-card">
+        <div class="dv-hero-figure"><svg viewBox="0 0 300 122" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M40 92 C110 30 180 40 250 62 M70 40 C140 100 200 90 250 62 M120 100 C170 70 210 66 250 62" fill="none" stroke="#e4ecb2" stroke-opacity=".38" stroke-width="1.4"/>
+          <circle cx="40" cy="92" r="7" fill="#94c4ee"/><circle cx="70" cy="40" r="7" fill="#e8915a"/><circle cx="120" cy="100" r="7" fill="#e4ecb2"/><circle cx="250" cy="62" r="9" fill="none" stroke="#f2f3ef" stroke-width="1.6"/></svg></div>
+        <p class="dv-card-label">Our method</p>
+        <h3>Keep what people thought alone.</h3>
+        <a class="dv-knob" href="#method" aria-label="Read the method" data-icon="arrowUpRight"></a>
+      </article>
+      <article class="hero-card-b dv-hero-card">
+        <p class="dv-card-label" style="padding-top:calc(30 * var(--u))">Analysis</p>
+        <h3>See what disappeared</h3>
+        <div class="dv-hero-figure"><svg viewBox="0 0 300 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <ellipse cx="120" cy="74" rx="70" ry="44" fill="none" stroke="#a3a69e" stroke-dasharray="4 5"/>
+          <circle cx="100" cy="66" r="7" fill="#94c4ee"/><circle cx="130" cy="84" r="7" fill="#94c4ee"/><circle cx="146" cy="60" r="7" fill="#94c4ee"/><circle cx="232" cy="104" r="7" fill="#e4ecb2"/>
+          <circle cx="236" cy="40" r="11" fill="none" stroke="#e3a58a" stroke-width="1.5"/><circle cx="60" cy="120" r="11" fill="none" stroke="#e3a58a" stroke-width="1.5"/></svg></div>
+        <a class="dv-knob" href="analysis.html" aria-label="Open the analysis" data-icon="arrowUpRight"></a>
+      </article>
+      <a class="hero-scroll" href="#problem">Discover <i></i></a>
+    </div>
+  </section>
+  <div class="understory" aria-hidden="true"></div>
+
+  <article class="field-guide" id="top">
+    <header data-reveal style="max-width:52rem;padding-bottom:clamp(3rem,8vw,6rem)">
+      <p class="dv-kicker">A tool for teams that brainstorm with AI</p>
+      <h1 class="dv-display">DivergeOS</h1>
+      <p class="dv-lead">When a team refines its ideas with the same AI tools, those ideas can drift toward each other, and the unusual ones can quietly drop out. DivergeOS records how each idea changes, shows where the team narrowed and what disappeared, and suggests ways back to it.</p>
+      <div class="dv-actions"><a class="dv-pill dv-pill-cream" href="workspace.html">Try the demo session</a><a class="dv-pill dv-pill-ghost" href="sessions.html">Sessions</a></div>
+    </header>
+
+    <section class="dv-guide-section" id="problem" data-reveal>
+      <div class="dv-guide-rail"><span class="dv-guide-index">01</span><h2>Good brainstorms can end up narrower than they started</h2></div>
+      <div class="dv-guide-body">
+        <ul class="dv-list">
+          <li><strong style="color:var(--ink-bright);font-weight:400">Rewrites can quietly pull ideas together.</strong> When an AI tool tidies up an idea, it can reach for a more common version of it. Each edit looks harmless on its own.</li>
+          <li><strong style="color:var(--ink-bright);font-weight:400">Nobody records what disappeared.</strong> Merged and dropped ideas leave no trace in the final document.</li>
+          <li><strong style="color:var(--ink-bright);font-weight:400">Convergence isn't always wrong.</strong> Teams have to choose. The risk is converging without noticing, so DivergeOS measures it instead of assuming it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="dv-guide-section wide" id="method" data-reveal>
+      <div class="dv-guide-rail"><span class="dv-guide-index">02</span><h2>How a session runs</h2></div>
+      <div class="dv-guide-body">
+        <p>Six stages, in order. Each one records what the team did, so the analysis can trace every idea back to the person who wrote it.</p>
+        <div class="dv-specimen">
+          <div class="dv-specimen-group"><h3>1 · Independent</h3><ul><li>Everyone writes alone</li><li>Others' ideas stay hidden</li></ul></div>
+          <div class="dv-specimen-group"><h3>2–3 · Explore and refine</h3><ul><li>Share, group and merge</li><li>Preview an AI rewrite first</li><li>Every move is recorded</li></ul></div>
+          <div class="dv-specimen-group"><h3>4 · Analysis</h3><ul><li>Idea map by stage</li><li>Directions no longer represented</li><li>Set aside on purpose</li></ul></div>
+          <div class="dv-specimen-group"><h3>5–6 · Bring it back</h3><ul><li>Interventions</li><li>Printable final report</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dv-guide-section" data-reveal>
+      <div class="dv-guide-rail"><span class="dv-guide-index">03</span><h2>The demo, in numbers</h2></div>
+      <div class="dv-guide-body">
+        <p class="dv-demo-note"><span class="dv-badge dv-badge-lichen">Sample data</span><span><strong>Illustrative demo data.</strong> These figures describe the sample session only. They are not research findings.</span></p>
+        <div class="dv-panel" style="padding:8px 8px 4px"><table class="dv-table">
+          <thead><tr><th scope="col">Indicator</th><th scope="col">Independent</th><th scope="col">Final</th></tr></thead>
+          <tbody><tr><td>Starting directions represented</td><td>4 of 4</td><td>2 of 4</td></tr><tr><td>Share in the largest direction</td><td>37.5%</td><td>80%</td></tr><tr><td>Starting ideas retained</td><td>8 of 8</td><td>6 of 8</td></tr><tr><td>Ideas inside the AI default zone</td><td>25%</td><td>80%</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="dv-guide-section" data-reveal>
+      <div class="dv-guide-rail"><span class="dv-guide-index">04</span><h2>Links</h2></div>
+      <div class="dv-guide-body">
+        <ul class="dv-trail">
+          <li><a href="workspace.html"><span data-icon="globe" data-icon-class="dv-trail-icon"></span><span class="dv-trail-label">Demo</span><span class="dv-trail-detail">The sample session</span><span data-icon="arrowUpRight" data-icon-class="dv-trail-arrow"></span></a></li>
+          <li><a href="sessions.html"><span data-icon="grid" data-icon-class="dv-trail-icon"></span><span class="dv-trail-label">Sessions</span><span class="dv-trail-detail">Start your own</span><span data-icon="arrowUpRight" data-icon-class="dv-trail-arrow"></span></a></li>
+          <li><a href="report.html"><span data-icon="users" data-icon-class="dv-trail-icon"></span><span class="dv-trail-label">Team</span><span class="dv-trail-detail">Built for Aethermind 2026</span><span data-icon="arrowUpRight" data-icon-class="dv-trail-arrow"></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="guide-foot">
+      <span class="dv-header-brand"><span class="dv-dock-mark" data-mark></span><span class="dv-header-name">DivergeOS</span></span>
+      <nav aria-label="Footer"><a href="sessions.html">Sessions</a><a href="workspace.html">Demo</a><a href="#" onclick="dvToggleTheme();return false">Switch theme</a></nav>
+    </footer>
+  </article>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="sylva">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sessions | DivergeOS</title>
+<link rel="icon" href="assets/divergeos-mark-sylva.svg">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/components.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<div class="world-fixed" aria-hidden="true"><div class="dv-world"><div class="dv-world-guides"><i></i><i></i><i></i></div><div class="world-floor"></div></div></div>
+<div class="shell">
+  <div data-app-header="sessions"></div>
+  <main class="page">
+    <div class="page-head">
+      <div><p class="dv-kicker">Your sessions</p><h1 class="page-title" style="margin-top:.6rem">Sessions</h1><p class="page-lead">Sessions are saved in this browser. The demo session is always here and can be reset.</p></div>
+      <div class="dv-row"><a class="dv-btn dv-btn-primary" href="new.html" data-icon="plus">New session</a></div>
+    </div>
+
+    <div class="dv-kpis">
+      <div class="dv-kpi"><span class="dv-kpi-label">Sessions</span><span class="dv-kpi-val">2</span><span class="dv-kpi-detail">1 demo, 1 of yours</span></div>
+      <div class="dv-kpi"><span class="dv-kpi-label">Ideas recorded</span><span class="dv-kpi-val">17</span><span class="dv-kpi-detail">Across all sessions</span></div>
+      <div class="dv-kpi"><span class="dv-kpi-label"><span class="dv-live" aria-hidden="true"></span>In progress</span><span class="dv-kpi-val">1</span><span class="dv-kpi-detail">Analysis stage</span></div>
+    </div>
+
+    <section class="dv-panel">
+      <header class="dv-panel-head"><h2 class="dv-panel-title">All sessions</h2>
+        <div class="dv-seg dv-seg-dark" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="empty">Empty state</button></div></header>
+      <div class="dv-stack" id="list">
+        <a class="dv-surface session-row" href="workspace.html">
+          <div><h3>Improving University Research Collaboration</h3><p>5 people · 14 ideas · Analysis · Jan 12</p></div>
+          <span class="dv-badge dv-badge-lichen">Demo</span><span class="dv-badge dv-badge-mist">Analysis</span>
+        </a>
+        <a class="dv-surface session-row" href="workspace.html">
+          <div><h3>Campus food waste</h3><p>3 people · 3 ideas · Independent thinking · Today</p></div>
+          <span class="dv-badge">Yours</span><span class="dv-badge dv-badge-fern">Independent</span>
+        </a>
+      </div>
+      <div class="dv-empty" id="empty" hidden>
+        <span class="dv-empty-mark" data-icon="inbox"></span>
+        <h3>No sessions yet</h3>
+        <p>Sessions you start are saved in this browser. Start one, or open the demo to see a finished session.</p>
+        <div class="dv-row" style="margin-top:10px;justify-content:center"><a class="dv-btn dv-btn-primary" href="new.html" data-icon="plus">New session</a><a class="dv-btn dv-btn-secondary" href="workspace.html">Open the demo</a></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+  document.querySelector('.dv-seg').addEventListener('dv-change', function (e) {
+    var empty = e.detail === 'empty';
+    document.getElementById('list').hidden = empty; document.getElementById('empty').hidden = !empty;
+  });
+</script>
+</body>
+</html>
