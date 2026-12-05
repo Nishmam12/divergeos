@@ -15,7 +15,7 @@ const subscribe = (onChange: () => void) => {
 };
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const dark = useSyncExternalStore(subscribe, () => root().classList.contains("dark"), () => false);
+  const dark = useSyncExternalStore(subscribe, () => root().classList.contains("dark"), () => true);
 
   const toggle = () => {
     const next = !dark;

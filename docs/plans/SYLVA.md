@@ -1,6 +1,6 @@
 # DV-26 Sylva design language: execution plan
 
-Status: approved by the lead 2026-12-05 ("continue at full speed"), including the Phase 3 shell restyle. Written against `main` 112a437. Nothing is merged or published without a further instruction.
+Status: on 2026-12-05 the lead said "continue on full speed" after being asked about timing, the Phase 3 shell restyle and the go-ahead. That was read as a yes to all three; Phase 3 has no separate explicit yes. Written against `main` 112a437. Nothing is merged or published without a further instruction.
 
 **Goal:** port the Sylva look from `../sylva-preview` without changing screens, routes, controls, labels or behaviour.
 
