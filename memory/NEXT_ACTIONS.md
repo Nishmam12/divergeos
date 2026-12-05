@@ -1,10 +1,12 @@
 # Next Actions
 
-**DV-33 (2026-12-05):** voiceover recorded and `docs/video/divergeos-pitch.mp4` (179.0 s after DV-34 speed-up, with audio) merged to main. **[Team, due Dec 5]** upload it unlisted to YouTube (check under 3:00); upload `docs/deck/DivergeOS-pitch.pdf` to Google Drive with "anyone with the link can view".
+**Round 1 deadline moved: 2026-12-06 11:59 Dhaka (05:59 UTC)** (reported by Afnan, 2026-12-05 18:00 UTC). Before it: YouTube unlisted upload of `docs/video/divergeos-pitch.mp4`, deck PDF to Drive (anyone with link), one site link (Vercel is current), submit.
+
+**DV-33 (2026-12-05):** voiceover recorded and `docs/video/divergeos-pitch.mp4` (179.0 s after DV-34 speed-up, with audio) merged to main. **[Team, due 2026-12-06 05:59 UTC]** upload it unlisted to YouTube (check under 3:00); upload `docs/deck/DivergeOS-pitch.pdf` to Google Drive with "anyone with the link can view".
 
 **DV-32 (2026-12-05):** Sylva-styled deck and video on `afnan/DV-32-sylva-pitch` (merged to main via PRs #56 and #57, 60f365a). Submission steps from DV-31 apply to these files.
 
-**DV-31 (2026-12-05):** deck and video now say SDG 4.4 and team men-in-the-middle. **[Team, due Dec 5]** ~~record the voiceover~~ (done in DV-33); upload unlisted to YouTube; upload `docs/deck/DivergeOS-pitch.pdf` to Google Drive with "anyone with the link can view".
+**DV-31 (2026-12-05):** deck and video now say SDG 4.4 and team men-in-the-middle. **[Team, due 2026-12-06 05:59 UTC]** ~~record the voiceover~~ (done in DV-33); upload unlisted to YouTube; upload `docs/deck/DivergeOS-pitch.pdf` to Google Drive with "anyone with the link can view".
 
 **DV-30 (2026-12-05):** merged and published to https://divergeos.vercel.app by Afnan. **[Nishmam on return]** republish Cloudflare from `main` or retire it, so the team submits one link; try the site on a real phone. Re-shoot DV-11 video, DV-23 screenshots and the DV-25 render from the current build.
 

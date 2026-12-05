@@ -4,6 +4,7 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-05 · afnan · Team registered; Round 1 deadline moved to 2026-12-06 11:59 Dhaka (05:59 UTC), as reported by Afnan.
 - 2026-12-05 · afnan · DV-34 pitch video sped up 1.0755× (picture and voice; atempo keeps pitch) from 192.5 s to 179.0 s to fit the 3:00 limit. ffprobe: h264 1920×1080 30 fps 179.03 s, aac 178.98 s. Command recorded in `scripts/video/pitch/README.md`.
 - 2026-12-05 · afnan · DV-33 pitch video re-timed to the recorded voiceover (`docs/video/divergeos-voiceover.aac`): `Pitch.tsx`, `narration.json`, PITCH_SCRIPT and README updated; render `docs/video/divergeos-pitch.mp4` replaces the silent take (ffprobe: h264 1920×1080 + aac, 192.512 s). tsc + eslint pass. Website code unchanged since the 2230e92 publish, so https://divergeos.vercel.app already matches main.
 - 2026-12-05 · afnan · DV-32 pitch deck and video restyled to the site's Sylva design (olive ground, cream cards, lichen kickers, Lexend, forest poster) with fresh dark-theme screenshots (`scripts/deck/capture.mjs`) and a new 1600×900 demo take (system Chromium so the hero film plays). Copy unchanged; demo captions retimed only. Deck: pdfinfo 7 pages, pdffonts Lexend/Lexend Light embedded, all pages checked as images. Video: 1920×1080, 179.5 s, decodes clean, tsc + eslint pass, contact sheet and join frames checked. Deck PDF export needs Lexend installed locally (static instances made from `src/app/fonts/lexend-latin.woff2`). Still silent.
