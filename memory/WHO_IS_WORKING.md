@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** DONE
-- **Task ID:** DV-28 (PR #51) and DV-29 (PR #52) merged to main by Afnan as acting lead; not published
-- **Branch:**
-- **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-05 11:35
-- **Notes / blockers:** Nishmam to look over PR #52 (protected paths) on return and publish main.
+- **Status:** WORKING
+- **Task ID:** DV-30 fix the remaining known defects, merge as acting lead, publish to Vercel
+- **Branch:** afnan/DV-30-known-defects
+- **Claimed areas (paths):** src/components/**, src/store/**, src/app/**, tests/**, src/lib/session/** (lead's exception, Opus review)
+- **Started / last update (UTC):** 2026-12-05 11:46
+- **Notes / blockers:** Nishmam away; Afnan acting lead.
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
