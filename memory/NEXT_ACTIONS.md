@@ -1,6 +1,6 @@
 # Next Actions
 
-**DV-33 (2026-12-05):** voiceover recorded and `docs/video/divergeos-pitch.mp4` (192.5 s, with audio) rendered and merged to main. **[Team, due Dec 5]** upload it unlisted to YouTube (check under 3:00); upload `docs/deck/DivergeOS-pitch.pdf` to Google Drive with "anyone with the link can view".
+**DV-33 (2026-12-05):** voiceover recorded and `docs/video/divergeos-pitch.mp4` (179.0 s after DV-34 speed-up, with audio) merged to main. **[Team, due Dec 5]** upload it unlisted to YouTube (check under 3:00); upload `docs/deck/DivergeOS-pitch.pdf` to Google Drive with "anyone with the link can view".
 
 **DV-32 (2026-12-05):** Sylva-styled deck and video on `afnan/DV-32-sylva-pitch` (merged to main via PRs #56 and #57, 60f365a). Submission steps from DV-31 apply to these files.
 
