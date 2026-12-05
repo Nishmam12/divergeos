@@ -15,12 +15,12 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** DONE
-- **Task ID:** DV-17 merged (dd2c39e, PR #24) and published; next DV-12
-- **Branch:**
-- **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-03 18:50
-- **Notes / blockers:** claim released. Every screen has changed and is live: **the hold on the video (DV-11) and deck screenshots is lifted.** Pull before editing.
+- **Status:** ACTIVE
+- **Task ID:** DV-26 Sylva design language
+- **Branch:** nishmam/DV-26-sylva-0 (then -1 to -5, stacked)
+- **Claimed areas (paths):** src/app/globals.css, src/app/layout.tsx, src/app/fonts/**, src/components/**, tests/e2e/dark-mode.spec.ts, eslint.config.mjs, docs/design/sylva/**, docs/plans/SYLVA.md
+- **Started / last update (UTC):** 2026-12-05 06:11
+- **Notes / blockers:** restyle only, on branches; nothing is merged or published yet. Plan: docs/plans/SYLVA.md.
 
 ### Daniel (Member 2)
 - **Status:** DONE
