@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** WORKING
-- **Task ID:** DV-30 fix the remaining known defects, merge as acting lead, publish to Vercel
-- **Branch:** afnan/DV-30-known-defects
-- **Claimed areas (paths):** src/components/**, src/store/**, src/app/**, tests/**, src/lib/session/** (lead's exception, Opus review)
-- **Started / last update (UTC):** 2026-12-05 11:46
-- **Notes / blockers:** Nishmam away; Afnan acting lead.
+- **Status:** DONE
+- **Task ID:** DV-30 merged (PR #53), PR #49 merged via #54, main 2230e92 published to https://divergeos.vercel.app
+- **Branch:**
+- **Claimed areas (paths):**
+- **Started / last update (UTC):** 2026-12-05 12:30
+- **Notes / blockers:** Nishmam: republish Cloudflare from main or retire it (one submission link); real-phone check.
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 

@@ -24,3 +24,4 @@ Merged to `main` (PR #48). The live site is unchanged until published.
 
 ## DV-30 (2026-12-05)
 - Fixed the remaining known defects listed above (draft delete, drag on window blur, thread picture same-stage return, narrow tab stops and text, stale Brought back notice, field border contrast, 12 px tags, Move or mark wording, held-card ring). typecheck, lint (0 errors), rule gate OK; unit 182/182 on Node 24.23; e2e 93 passed, 7 skipped. Each new test (3 unit, 4 browser) failed without its fix. Merged to `main` and published to Vercel by Afnan (acting lead). Still open: real-phone check; print checked in headless Chromium only; Cloudflare (workers.dev) not republished.
+- Published 2026-12-05 ~12:30 UTC: https://divergeos.vercel.app serves main at 2230e92 (DV-26 to DV-30); e2e against it 93 passed, 7 skipped. Cloudflare (workers.dev) still serves 39dedc9, without DV-28 to DV-30.
