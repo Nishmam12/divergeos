@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** PAUSED
-- **Task ID:** DV-19 visual cues merged 2026-12-04 (#29), after DV-18, DV-10 and the DV-11 recorder (#27, #28, #26). Next: DV-11 voiceover and maybe a re-take showing the new visuals, on hold. Acting lead while Nishmam and Daniel travel
-- **Branch:**
-- **Claimed areas (paths):** docs/video/**, scripts/video/**
-- **Started / last update (UTC):** 2026-12-04 12:24
-- **Notes / blockers:** live site still serves dd2c39e; Nishmam publishes `main` on return.
+- **Status:** ACTIVE
+- **Task ID:** DV-28 webpage fixes from the 2026-12-05 audit (two-tab save, dialog close/scroll, saved-data checks, accessibility, minor UI). No protected paths.
+- **Branch:** afnan/DV-28-web-fixes
+- **Claimed areas (paths):** src/store/**, src/components/ui/**, src/components/sylva/**, src/components/landing/**, src/components/shell/**, src/components/dashboard/**, src/components/workspace/Workspace.tsx, src/app/globals.css, src/app/sylva.css, tests/e2e/**
+- **Started / last update (UTC):** 2026-12-05 10:15
+- **Notes / blockers:** protected-path findings (stale park reason, author drop, edited originals and coverage) left for Nishmam.
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
