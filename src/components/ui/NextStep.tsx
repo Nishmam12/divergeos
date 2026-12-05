@@ -7,9 +7,9 @@ export function NextStep({ children, action, className = "" }: { children: React
     <section
       aria-label="Next step"
       role="region"
-      className={`no-print flex flex-wrap items-center gap-3 rounded-md border-2 border-coral bg-surface px-3 py-2.5 text-sm ${className}`}
+      className={`no-print flex flex-wrap items-center gap-3 on-cream rounded-[28px] py-2.5 pr-3 pl-2.5 text-sm shadow-card ${className}`}
     >
-      <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-coral text-surface">
+      <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-ink text-surface">
         <ArrowRight className="size-4" />
       </span>
       <p className="min-w-0 flex-1">

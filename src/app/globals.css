@@ -37,7 +37,7 @@
   --card-rule: #dfe2d8;
   --card-track: #e2e5dc;
 
-  --lichen: #5d6833;
+  --lichen: #535d2c;
   --mist: #2f6b61;
   --heather: #5a5590;
   --fern: #2a6f35;
@@ -109,7 +109,7 @@
     --edge-lichen: rgba(201, 211, 168, 0.3);
     --tint-heather: rgba(189, 187, 216, 0.12);
     --edge-heather: rgba(189, 187, 216, 0.3);
-    --tint-coral: rgba(227, 165, 138, 0.12);
+    --tint-coral: rgba(227, 165, 138, 0.08);
     --edge-coral: rgba(227, 165, 138, 0.32);
     --tint-fern: rgba(159, 209, 164, 0.12);
     --edge-fern: rgba(159, 209, 164, 0.3);
@@ -223,7 +223,7 @@
       --edge-lichen: rgba(201, 211, 168, 0.3);
       --tint-heather: rgba(189, 187, 216, 0.12);
       --edge-heather: rgba(189, 187, 216, 0.3);
-      --tint-coral: rgba(227, 165, 138, 0.12);
+      --tint-coral: rgba(227, 165, 138, 0.08);
       --edge-coral: rgba(227, 165, 138, 0.32);
       --tint-fern: rgba(159, 209, 164, 0.12);
       --edge-fern: rgba(159, 209, 164, 0.3);
@@ -255,13 +255,34 @@
     --overlay-hover: rgba(35, 38, 31, 0.07);
     --focus: rgba(28, 34, 22, 0.9);
     --coral: #9b4a2e;
-    --lichen: #5d6833;
+    --lichen: #535d2c;
     --heather: #5a5590;
     --fern: #2a6f35;
     --primary-fill: linear-gradient(180deg, #2c3027 0%, #23261f 100%);
     --primary-ink: #f2f3ef;
     background-color: var(--card);
     color: var(--ink);
+  }
+
+  /* Materials. */
+  .panel-surface {
+    background: var(--panel-sheen), var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgb(10 14 8 / 0.3), inset 0 1px rgb(255 255 255 / 0.06);
+  }
+  :root:not(.dark) .panel-surface {
+    box-shadow: 0 2px 10px rgb(35 38 31 / 0.06);
+  }
+  /* The current or main thing: a cream plate on Sylva, an ink one on Paper and on cream. */
+  .lit {
+    background-color: var(--ink);
+    background-image: var(--primary-fill);
+    color: var(--primary-ink);
+  }
+  .lit:focus-visible {
+    outline-color: var(--primary-ink);
+    outline-offset: -4px;
   }
 }
 
@@ -354,6 +375,9 @@ h3 {
 }
 
 @media print {
+  .panel-surface {
+    box-shadow: none;
+  }
   /* Legend dots and tags carry meaning through colour; browsers drop backgrounds by default. */
   * {
     -webkit-print-color-adjust: exact;

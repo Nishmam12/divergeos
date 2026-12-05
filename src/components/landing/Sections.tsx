@@ -146,10 +146,10 @@ export function UseCases() {
 
 export function ClosingCta() {
   return (
-    <section aria-labelledby="cta-heading" className="bg-ink text-surface">
+    <section aria-labelledby="cta-heading" className="on-cream">
       <div className={`${container} flex flex-wrap items-center justify-between gap-4 py-10`}>
         <h2 id="cta-heading" className="max-w-xl text-[1.625rem]">See it on a fictional team before you try your own.</h2>
-        <Link href={sessionHref(demoSession)} className={buttonClass("secondary", "border-surface")}>Open the demo session</Link>
+        <Link href={sessionHref(demoSession)} className={buttonClass("primary")}>Open the demo session</Link>
       </div>
     </section>
   );
