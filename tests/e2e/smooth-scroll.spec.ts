@@ -32,6 +32,29 @@ test('a section link glides and stops below the top offset', async ({ page }) =>
   expect(new URL(page.url()).hash).toBe('#method');
 });
 
+test('a key press takes over from a glide, and the next link still lands', async ({ page }) => {
+  await page.goto('/');
+  await expect.poll(() => smooth(page)).toBe(true);
+  const link = page.locator('a[href="#problem"]').first();
+  await link.click();
+  await page.waitForTimeout(300);
+  await page.keyboard.press('Home');
+  await expect.poll(() => scrollY(page)).toBe(0);
+  await link.click();
+  await expect.poll(() => topOf(page, '#problem')).toBe(64);
+  await page.waitForTimeout(500);
+  expect(await topOf(page, '#problem')).toBe(64);
+});
+
+test('short pages still fill the window', async ({ page, consoleErrors }) => {
+  await page.goto('/no-such-page');
+  await expect.poll(() => smooth(page)).toBe(true);
+  const gap = await page.evaluate(() => window.innerHeight - document.body.getBoundingClientRect().height);
+  expect(gap).toBeLessThanOrEqual(0);
+  // The missing page's own 404 response is expected.
+  consoleErrors.splice(0, consoleErrors.length, ...consoleErrors.filter((e) => !e.includes('404')));
+});
+
 test('a tall dialog scrolls its own content', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 420 });
   await page.goto(`${DEMO}/`);

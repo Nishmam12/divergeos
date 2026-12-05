@@ -19,11 +19,16 @@ export function SmoothScroll() {
       if (!target) return;
       event.preventDefault();
       history.pushState(null, "", link.hash);
+      target.dataset.glideTarget = "";
       // Keyboard users carry on from the section, as they would after a jump.
       if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
       target.focus({ preventScroll: true });
+      // Measure from where the page really is, not from an interrupted glide.
+      lenis.reset();
       lenis.scrollTo(target);
     };
+    // A key press (Home, Page Down, arrows) takes over from a glide that is still running.
+    const interrupt = () => lenis?.reset();
     const sync = () => {
       lenis?.destroy();
       lenis = calm.matches
@@ -40,8 +45,10 @@ export function SmoothScroll() {
     sync();
     calm.addEventListener("change", sync);
     document.addEventListener("click", glide);
+    document.addEventListener("keydown", interrupt);
     return () => {
       document.removeEventListener("click", glide);
+      document.removeEventListener("keydown", interrupt);
       calm.removeEventListener("change", sync);
       lenis?.destroy();
     };

@@ -17,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   // Always dark on screen. The light palette in globals.css is only what print uses.
   return (
     <html lang="en" className={`dark ${lexend.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-dvh flex flex-col">
         <SmoothScroll />
         <World />
         {children}
