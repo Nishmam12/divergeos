@@ -22,6 +22,7 @@
 4. **[Lead · Opus]** Review DV-10 claims and DV-11; final rule-gate pass; submit (DV-12).
 
 ## Owner actions (lead, no branch carries these)
-- [ ] Register the team and confirm from the rulebook: Round 1 deadline, build-phase time and timezone.
+- [x] Register the team (confirmed by Afnan, 2026-12-05).
+- [ ] Confirm from the rulebook: Round 1 deadline, build-phase time and timezone.
 - [ ] Confirm the rulebook allows frontend arithmetic over hand-labelled demo data.
 - [ ] Confirm the rulebook accepts this host; then submit.

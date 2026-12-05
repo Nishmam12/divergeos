@@ -88,6 +88,7 @@ None.
 ## 9. Owner actions (lead)
 - [x] Create `Nishmam12/divergeos` (private) and push (2026-12-03).
 - [x] Invite members (2026-12-03: Afnan has access; check that Daniel accepted).
-- [ ] Register; confirm deadline, build-phase time and what Round 1 permits.
+- [x] Register (2026-12-05, confirmed by Afnan).
+- [ ] Confirm deadline, build-phase time and what Round 1 permits.
 - [x] Deploy (2026-12-03: Cloudflare, https://divergeos.nabilishmam3.workers.dev; Vercel was blocked). Publish again after the follow-ups merge.
 - [ ] Submit.
