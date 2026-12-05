@@ -34,6 +34,8 @@ Leave Web Analytics and other dashboard add-ons off. The app tells users nothing
 
 | Published (UTC) | Commit | Worker version |
 |---|---|---|
+| 2026-12-05 08:30 | 39dedc9 (smooth scroll, dark only, DV-27) | `4713de51-4cc8-4c39-b27e-8d78f039ad4e` |
+| 2026-12-05 07:50 | 774fd3f (Sylva design, DV-26) | `4250db22-2a8d-41e0-9351-eeeeb92a2054` |
 | 2026-12-03 18:44 | dd2c39e (design v2) | `0a16a48c-46cb-4575-b76c-1021e8ce8824` |
 | 2026-12-03 | tag `design-v1` (first design) | `9e9d4ba4-4bd8-4341-88f1-5450a32a2aad` |
 
@@ -44,3 +46,5 @@ The first design is tag `design-v1` (published 2026-12-03 as Worker version `9e9
 - **Live site, fastest:** from the publishing folder outside the repository, `npx wrangler@4.170.0 rollback 9e9d4ba4-4bd8-4341-88f1-5450a32a2aad --name divergeos`. Cloudflare only keeps recent versions; if it refuses, rebuild instead.
 - **Rebuild it:** `git worktree add ../divergeos-v1 design-v1`, then `npm ci` and `npm run build` there, and publish that `out/` folder with the steps above. This gives the first design **and** the first design's features: later fixes are not in it. That folder is a checkout of the repository, so never run `wrangler` inside it either: point a copy of the publishing folder's config at `../divergeos-v1/out`.
 - **Keep later fixes, drop only the new look:** revert the redesign's merge commits (`git revert -m 1 <merge sha>`), newest first.
+
+Before Sylva: tag `design-v2`, Worker version `0a16a48c-46cb-4575-b76c-1021e8ce8824` (`wrangler rollback`, from the publishing folder).
