@@ -102,11 +102,20 @@ function Line({ session, model, layout, thread, upTo }: {
   const stopped = thread.stoppedAt ? model.stages.indexOf(thread.stoppedAt) : -1;
   if (stopped >= 0 && stopped <= upTo) {
     const y = last >= 0 ? at(thread, last) : home(thread);
-    const end = last >= 0 ? (x(last) + x(stopped)) / 2 : x(stopped);
+    // Brought back and set aside again within one stage: bar, dashed return, bar.
+    const again = thread.returnedAt === thread.stoppedAt;
+    const end = last >= 0 ? (x(last) + x(stopped)) / 2 : x(stopped) - (again ? 60 : 0);
+    const bar = (at: number) => <path d={`M${at + 4} ${y - 14} v28`} stroke="var(--color-ink)" strokeWidth={6} />;
     parts.push(
       <g key="stop">
         {last >= 0 && <path d={`M${x(last)} ${y} L${end} ${y}`} stroke={color} strokeWidth={7} />}
-        <path d={`M${end + 4} ${y - 14} v28`} stroke="var(--color-ink)" strokeWidth={6} />
+        {bar(end)}
+        {again && (
+          <>
+            <path d={`M${end + 10} ${y} L${x(stopped)} ${y}`} stroke={color} strokeWidth={7} strokeDasharray="10 8" />
+            {bar(x(stopped))}
+          </>
+        )}
       </g>,
     );
   }
@@ -160,13 +169,13 @@ export function Threads({ session, stage, onSelect }: {
           <g key={band.name}>
             <rect x={FIRST_X - 30} y={band.y} width={WIDTH - FIRST_X + 30} height={band.height} fill="var(--color-inset)" />
             <rect x={FIRST_X - 30} y={band.y} width={6} height={band.height} fill={clusterColor(session.clusters, band.clusterId)} />
-            <text x={WIDTH - 10} y={band.y + (narrow ? 26 : 17)} textAnchor="end" fontSize={narrow ? 24 : 13} fontWeight={500} fill="var(--color-muted)">
+            <text x={WIDTH - 10} y={band.y + (narrow ? 27 : 17)} textAnchor="end" fontSize={narrow ? 26 : 13} fontWeight={500} fill="var(--color-muted)">
               {band.name}
             </text>
           </g>
         ))}
         {model.stages.slice(0, upTo + 1).map((s, i) => (
-          <text key={s} x={layout.x(i)} y={20} textAnchor={i === 0 ? "start" : i === model.stages.length - 1 ? "end" : "middle"} fontSize={narrow ? 22 : 14} fontWeight={500} fill="var(--color-ink)">
+          <text key={s} x={layout.x(i)} y={narrow ? 24 : 20} textAnchor={i === 0 ? "start" : i === model.stages.length - 1 ? "end" : "middle"} fontSize={narrow ? 24 : 14} fontWeight={500} fill="var(--color-ink)">
             {SNAPSHOT_LABEL[s]}
           </text>
         ))}
@@ -176,10 +185,10 @@ export function Threads({ session, stage, onSelect }: {
           return (
             <g
               key={thread.key}
-              role="button"
-              tabIndex={0}
-              aria-label={thread.sentence}
-              aria-pressed={chosen === thread.key}
+              role={narrow ? undefined : "button"}
+              tabIndex={narrow ? undefined : 0}
+              aria-label={narrow ? undefined : thread.sentence}
+              aria-pressed={narrow ? undefined : chosen === thread.key}
               onMouseEnter={() => setHovered(thread.key)}
               onMouseLeave={() => setHovered(null)}
               onFocus={() => setHovered(thread.key)}
@@ -189,6 +198,7 @@ export function Threads({ session, stage, onSelect }: {
               opacity={active && active.key !== thread.key ? 0.12 : 1}
               className="cursor-pointer"
             >
+              {/* Narrow: the lines are not tab stops; the list below the picture is the control there. */}
               {/* A wide invisible stroke, so a line is easy to hit. */}
               {thread.points.slice(0, upTo + 1).map((point, i) =>
                 point && i > 0 && thread.points[i - 1] ? (
@@ -197,7 +207,7 @@ export function Threads({ session, stage, onSelect }: {
               )}
               <Line session={session} model={model} layout={layout} thread={thread} upTo={upTo} />
               {narrow ? (
-                <text x={NARROW_LEFT + 8} y={y + 9} fontSize={28} fontWeight={500} fill="var(--color-ink)">{thread.label}</text>
+                <text x={NARROW_LEFT + 8} y={y + 12} fontSize={36} fontWeight={500} fill="var(--color-ink)">{thread.label}</text>
               ) : (
                 first <= 0 && (
                   <text x={FIRST_X - 40} y={y + 5} textAnchor="end" fontSize={15} fontWeight={400} fill="var(--color-ink)">

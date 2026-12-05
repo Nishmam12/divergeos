@@ -82,6 +82,7 @@ export function useCardDrag(onDrop: (ideaId: string, target: DropTarget) => void
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", cancel);
       window.removeEventListener("keydown", key);
+      window.removeEventListener("blur", finish);
       cancelAnimationFrame(frame);
       document.body.style.userSelect = "";
       end.current = null;
@@ -104,6 +105,8 @@ export function useCardDrag(onDrop: (ideaId: string, target: DropTarget) => void
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", cancel);
     window.addEventListener("keydown", key);
+    // Switching windows mid-drag can swallow the pointerup; drop the card rather than leave it held.
+    window.addEventListener("blur", finish);
     end.current = finish;
   }
 

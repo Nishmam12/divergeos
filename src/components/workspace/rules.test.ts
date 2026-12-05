@@ -16,6 +16,7 @@ import {
   NO_FILTER,
   REASON_LIMIT,
   THEME_LIMITS,
+  deleteDraft,
   deskColumns,
   editIdea,
   filterIdeas,
@@ -307,5 +308,27 @@ describe("desk columns", () => {
     const columns = deskColumns(loose, active);
     expect(columns).toHaveLength(1);
     expect(columns[0]).toMatchObject({ name: "Not grouped", total: 5, clusterId: undefined });
+  });
+});
+
+describe("deleteDraft", () => {
+  const draft: Idea = {
+    id: "i-draft", title: "Draft", description: "D", intendedUser: "", problem: "", mechanism: "",
+    originParticipantId: null, originType: "human", status: "original", preserved: false, tags: [], introducedAt: "baseline",
+  };
+
+  it("removes a draft during independent thinking", () => {
+    const session = addIdea(fresh(), draft);
+    expect(deleteDraft(session, draft.id).ideas).toEqual([]);
+  });
+
+  it("does nothing once independent thinking has ended, so the history keeps the idea", () => {
+    const session = setSessionStage(addIdea(fresh(), draft), "exploration");
+    expect(deleteDraft(session, draft.id)).toBe(session);
+  });
+
+  it("does nothing for an idea that is not there", () => {
+    const session = addIdea(fresh(), draft);
+    expect(deleteDraft(session, "i-none")).toBe(session);
   });
 });

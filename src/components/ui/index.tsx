@@ -54,7 +54,7 @@ export function Tag({ tone = "neutral", children }: {
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1 rounded-pill border px-2 py-0.5 text-xs",
+        "inline-flex items-center gap-1 rounded-pill border px-2 py-0.5 text-[13px] leading-4",
         tone === "neutral" && "border-line-strong bg-overlay text-muted",
         tone === "accent" && "border-edge-lichen bg-tint-lichen text-lichen",
         tone === "coral" && "border-dashed border-edge-coral bg-tint-coral text-coral",

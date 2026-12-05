@@ -39,7 +39,7 @@ export function Desk({ session, columns, aimedColumn, renderCard }: {
               <span className="rounded-pill border border-line-strong px-2 text-[10.5px] text-muted">{column.ideas.length}</span>
             </h3>
             {!column.clusterId && column.ideas.length > 0 && (
-              <p className="mb-2 text-sm font-medium">Put these in a theme: drag by the strip, or use Move or mark.</p>
+              <p className="mb-2 text-sm font-medium">Put these in a theme: drag by the strip, or use the tag button on a card.</p>
             )}
             {column.ideas.length > 0 ? (
               <ul className="space-y-3">{column.ideas.map(renderCard)}</ul>

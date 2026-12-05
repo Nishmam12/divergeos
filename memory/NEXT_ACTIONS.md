@@ -1,5 +1,7 @@
 # Next Actions
 
+**DV-30 (2026-12-05):** merged and published to https://divergeos.vercel.app by Afnan. **[Nishmam on return]** republish Cloudflare from `main` or retire it, so the team submits one link; try the site on a real phone. Re-shoot DV-11 video, DV-23 screenshots and the DV-25 render from the current build.
+
 **DV-28 and DV-29 (2026-12-05):** merged to `main` by Afnan (acting lead), not published. **[Nishmam on return]** look over PR #52 (protected paths, Opus-reviewed); publish `main` (`docs/DEPLOY.md`).
 
 **DV-27 (2026-12-05):** merged to `main`, not published (`docs/DEPLOY.md`). Open question: the page behind a dialog still scrolls with the wheel (browser behaviour, also without Lenis).
