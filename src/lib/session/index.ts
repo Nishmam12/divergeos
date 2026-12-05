@@ -47,6 +47,16 @@ export function createSession({ participants = [], ...input }: NewSessionInput):
   };
 }
 
+/**
+ * A direction set aside on purpose stops being set aside once a current idea is in it again,
+ * so an old reason never attaches to a later loss.
+ */
+function clearRevivedParks(session: ThinkingSession): ThinkingSession {
+  const live = new Set(session.ideas.filter((i) => i.retiredAt === undefined).map((i) => i.clusterId));
+  const kept = session.parkedDirections.filter((p) => !live.has(p.clusterId));
+  return kept.length === session.parkedDirections.length ? session : { ...session, parkedDirections: kept };
+}
+
 const later = (a: SnapshotStage, b: SnapshotStage): SnapshotStage => (stageIndex(a) >= stageIndex(b) ? a : b);
 
 /** Adds the idea as active from the stage the session has reached, whatever its timeline fields say. */
@@ -54,16 +64,17 @@ export function addIdea(session: ThinkingSession, idea: Idea): ThinkingSession {
   if (session.ideas.some((i) => i.id === idea.id)) return session;
   const added: Idea = { ...idea, introducedAt: session.snapshotStage };
   delete added.retiredAt;
-  return { ...session, ideas: [...session.ideas, added] };
+  return clearRevivedParks({ ...session, ideas: [...session.ideas, added] });
 }
 
 /** Timeline fields change only through the evolution helpers. */
 export type IdeaPatch = Partial<Omit<Idea, 'id' | 'introducedAt' | 'retiredAt'>>;
 
-export const updateIdea = (session: ThinkingSession, ideaId: string, patch: IdeaPatch): ThinkingSession => ({
-  ...session,
-  ideas: session.ideas.map((idea) => (idea.id === ideaId ? { ...idea, ...patch } : idea)),
-});
+export const updateIdea = (session: ThinkingSession, ideaId: string, patch: IdeaPatch): ThinkingSession =>
+  clearRevivedParks({
+    ...session,
+    ideas: session.ideas.map((idea) => (idea.id === ideaId ? { ...idea, ...patch } : idea)),
+  });
 
 export const setIdeaStatus = (session: ThinkingSession, ideaId: string, status: IdeaStatus) =>
   updateIdea(session, ideaId, { status });
@@ -115,17 +126,20 @@ export const addComment = (session: ThinkingSession, comment: IdeaComment): Thin
  */
 export function applyEvolution(session: ThinkingSession, evolution: IdeaEvolution, idea?: Idea): ThinkingSession {
   if (session.evolutions.some((e) => e.id === evolution.id)) return session;
+  // A park saved before reasons were cleared on revival must not outlive this change either.
+  session = clearRevivedParks(session);
   const sources = new Set(evolution.sourceIdeaIds);
   const ideas = session.ideas.map((i) =>
     sources.has(i.id) && i.retiredAt === undefined ? { ...i, retiredAt: evolution.stage } : i,
   );
-  return {
+  const next: ThinkingSession = {
     ...session,
     ideas: idea ? [...ideas, idea] : ideas,
     evolutions: [...session.evolutions, evolution],
     snapshotStage:
       stageIndex(evolution.stage) > stageIndex(session.snapshotStage) ? evolution.stage : session.snapshotStage,
   };
+  return clearRevivedParks(next);
 }
 
 /** Changes to ideas never rewrite the baseline: the earliest they can land is `explored`. */
@@ -177,7 +191,8 @@ function derive(
     intendedUser: first.intendedUser,
     problem: first.problem,
     mechanism: first.mechanism,
-    originParticipantId: null,
+    // A person's own edit stays theirs; a merge or an AI rewrite has no single author.
+    originParticipantId: changeType === 'refine' && source !== 'ai_rewrite' ? first.originParticipantId : null,
     // AI involvement is never lost: an AI rewrite, or any AI-touched source, stays marked.
     originType: source === 'ai_rewrite' || sources.some((s) => s.originType !== 'human') ? 'ai_assisted' : 'human',
     ...handMarks(sources, changeType, changeType === 'merge' ? 'merged' : 'modified'),

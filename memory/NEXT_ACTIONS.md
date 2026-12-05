@@ -1,5 +1,7 @@
 # Next Actions
 
+**DV-29 (2026-12-05):** **[Lead]** review and merge the DV-29 PR (protected paths, Opus-reviewed). It fixes the three findings in `docs/handover/DV-28_PROTECTED_FINDINGS.md` (on the DV-28 branch).
+
 **DV-27 (2026-12-05):** merged to `main`, not published (`docs/DEPLOY.md`). Open question: the page behind a dialog still scrolls with the wheel (browser behaviour, also without Lenis).
 
 **DV-26 (2026-12-05):** merged to `main`, not yet published (`docs/DEPLOY.md`). The lead said the video will be redone: re-shoot the DV-11 take (beat 1 needs a new path, Afnan's claim), the DV-23 screenshots and the DV-25 pitch render.

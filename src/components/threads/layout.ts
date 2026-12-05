@@ -1,7 +1,7 @@
 // Where each starting idea went, worked out from the idea records. No React here.
 import { ideaNumber } from "@/components/analysis/model";
 import { SNAPSHOT_LABEL } from "@/components/ui";
-import { availableStages, descendantIds, isActive, parentIds, stageIndex } from "@/lib/metrics";
+import { availableStages, descendantIds, isActive, parentIds, stageIndex, withHeirCluster } from "@/lib/metrics";
 import type { Idea, SnapshotStage, ThinkingSession } from "@/types";
 
 export interface ThreadPoint {
@@ -95,12 +95,15 @@ export function threadsModel(session: ThinkingSession): ThreadsModel {
   const lines = roots.flatMap((root) => linesFor(session, root, stages));
 
   const themed = (clusterId: string | undefined) => session.clusters.some((c) => c.id === clusterId);
-  const loose = lines.some((line) => [line.root, ...line.ideas].some((i) => i && !themed(i.clusterId)));
+  const loose = lines.some((line) => [line.root, ...line.ideas].some((i) => i && !themed(withHeirCluster(session, i).clusterId)));
   const bands: ThreadsModel["bands"] = [
     ...session.clusters.map((c) => ({ clusterId: c.id, name: c.name })),
     ...(loose ? [{ name: "Not grouped" }] : []),
   ];
-  const bandOf = (idea: Idea) => (themed(idea.clusterId) ? session.clusters.findIndex((c) => c.id === idea.clusterId) : session.clusters.length);
+  const bandOf = (idea: Idea) => {
+    const { clusterId } = withHeirCluster(session, idea);
+    return themed(clusterId) ? session.clusters.findIndex((c) => c.id === clusterId) : session.clusters.length;
+  };
 
   const threads = lines.map((line): Thread => {
     const { root, index, ideas } = line;

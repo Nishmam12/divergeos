@@ -22,15 +22,28 @@ export function isActive(idea: Idea, stage: SnapshotStage): boolean {
   return stageIndex(idea.introducedAt) <= at && (idea.retiredAt === undefined || stageIndex(idea.retiredAt) > at);
 }
 
+/**
+ * A change of group applies at every stage: an idea retired before anyone grouped it takes the
+ * group of its nearest later version. An idea with its own group, or no grouped heir, is returned as is.
+ */
+export function withHeirCluster(session: ThinkingSession, idea: Idea): Idea {
+  if (idea.clusterId) return idea;
+  const heir = descendantIds(session, idea.id)
+    .map((id) => session.ideas.find((i) => i.id === id))
+    .find((i) => i?.clusterId);
+  return heir ? { ...idea, clusterId: heir.clusterId } : idea;
+}
+
 export const activeIdeas = (session: ThinkingSession, stage: SnapshotStage): Idea[] =>
-  session.ideas.filter((idea) => isActive(idea, stage));
+  session.ideas.filter((idea) => isActive(idea, stage)).map((idea) => withHeirCluster(session, idea));
 
 /** Stages worth showing: up to the latest one the session has reached. */
 export const availableStages = (session: ThinkingSession): SnapshotStage[] =>
   SNAPSHOT_STAGES.slice(0, stageIndex(session.snapshotStage) + 1);
 
+/** The starting ideas, each with the group it counts in (see `withHeirCluster`). */
 export const originalIdeas = (session: ThinkingSession): Idea[] =>
-  session.ideas.filter((idea) => idea.introducedAt === 'baseline');
+  session.ideas.filter((idea) => idea.introducedAt === 'baseline').map((idea) => withHeirCluster(session, idea));
 
 export const parentIds = (session: ThinkingSession, ideaId: string): string[] =>
   session.evolutions.filter((e) => e.resultingIdeaId === ideaId).flatMap((e) => e.sourceIdeaIds);
