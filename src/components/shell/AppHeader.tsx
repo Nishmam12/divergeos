@@ -7,6 +7,7 @@ import { Button, buttonClass } from "@/components/ui";
 import { demoSession } from "@/data/demo";
 import { sessionHref } from "@/lib/routes";
 import { useAppStore } from "@/store";
+import { BrandMark } from "./BrandMark";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function AppHeader() {
@@ -14,13 +15,26 @@ export function AppHeader() {
   const hydrated = useAppStore((s) => s.hydrated);
   const resetDemo = useAppStore((s) => s.resetDemo);
 
+  const demo = sessionHref(demoSession);
+  const link = (href: string, label: string) => {
+    const current = pathname.replace(/\/$/, "") === href.replace(/\/$/, "");
+    return (
+      <Link href={href} aria-current={current ? "page" : undefined} className={buttonClass(current ? "secondary" : "quiet", "max-sm:px-2")}>
+        {label}
+      </Link>
+    );
+  };
+
   return (
-    <header className="no-print border-b-[3px] border-ink bg-surface">
+    <header className="no-print z-30 border-b border-line-soft bg-header shadow-[0_8px_22px_rgb(10_14_8/0.18)] sm:sticky sm:top-0">
       <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-wrap items-center gap-1 px-4 py-2">
-        <Link href="/" className="mr-3 text-xl font-extrabold">DivergeOS</Link>
-        <Link href="/app/" className={buttonClass("quiet", "max-sm:px-2")}>Sessions</Link>
-        <Link href="/app/new/" className={buttonClass("quiet", "max-sm:px-2")}>New session</Link>
-        <Link href={sessionHref(demoSession)} className={buttonClass("quiet", "max-sm:px-2")}>Demo</Link>
+        <Link href="/" className="mr-3 flex items-center gap-2.5 text-lg text-ink-bright">
+          <BrandMark />
+          DivergeOS
+        </Link>
+        {link("/app/", "Sessions")}
+        {link("/app/new/", "New session")}
+        {link(demo, "Demo")}
         <div className="ml-auto flex items-center gap-1">
           {!pathname.startsWith("/app/session/local") && (
             <Button variant="quiet" disabled={!hydrated} onClick={resetDemo}>

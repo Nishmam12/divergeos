@@ -13,7 +13,7 @@ export default function Home() {
         <UseCases />
         <ClosingCta />
       </main>
-      <footer className="border-t-2 border-ink px-4 py-6 text-center text-sm text-muted">
+      <footer className="border-t border-line-strong px-4 py-6 text-center text-sm text-muted">
         DivergeOS · Round 1 prototype · all data on this site is illustrative
       </footer>
     </>

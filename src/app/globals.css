@@ -286,6 +286,11 @@
   }
 }
 
+/* Keeps a focused control out from under the sticky header. */
+html {
+  scroll-padding-top: 4rem;
+}
+
 body {
   background: var(--color-surface);
   color: var(--color-ink);
