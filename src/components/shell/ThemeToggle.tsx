@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { buttonClass } from "@/components/ui";
 
-/** Runs before paint (in layout.tsx) so a dark-mode page never flashes white. */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+/** Runs before paint (in layout.tsx) so the page never flashes light. Dark (Sylva) unless Paper was chosen. */
+export const THEME_SCRIPT = `var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light")document.documentElement.classList.add("dark")`;
 
 const root = () => document.documentElement;
 const subscribe = (onChange: () => void) => {

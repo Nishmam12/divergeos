@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { THEME_SCRIPT } from "@/components/shell/ThemeToggle";
 
-const schibsted = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"] });
+// Lexend (SIL Open Font License), Latin subset.
+const lexend = localFont({ src: "./fonts/lexend-latin.woff2", variable: "--font-lexend", weight: "100 900", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "DivergeOS", template: "%s | DivergeOS" },
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${schibsted.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${lexend.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
