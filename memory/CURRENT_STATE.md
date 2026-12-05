@@ -4,6 +4,7 @@ Short, verified snapshot. Detail lives in linked notes. Last updated: 2026-12-04
 
 - **Phase / milestone:** Round 1 (static prototype). DV-01 to DV-09 and DV-13 to DV-17 merged; open: DV-10, DV-11, DV-12. New design is live (threads, green desk, bring back); first design saved as tag `design-v1`.
 - **Deadline:** TBD (check the rulebook) · **Freeze:** 2026-12-10 18:00 UTC (proposed)
+- **DV-26 Sylva restyle:** on branch `nishmam/DV-26-sylva-5` (PRs #42 to #47, draft), not merged or published. Merging it makes the DV-11 take, DV-23 deck screenshots and DV-25 render show the old look. Not tried on a real phone. Known: a selected card loses its outer ring while carried; the Sylva idea map and threads differ from those in the video.
 - **On `main`:** every Round 1 route: landing, sessions, new session, workspace, analysis, interventions, report.
 - **Merged, not live:** DV-18 UX guidance (#27), DV-10 deck (#28), DV-11 recorder (#26), DV-19 visual cues. Live site still serves dd2c39e: Nishmam publishes on return.
 - **Also live (2026-12-04):** https://divergeos.vercel.app, Afnan's Vercel account, serving `main` at e8ad2a3 (DV-18 to DV-21 and Daniel's Analysis Next step button). Team to pick one link for the submission.
