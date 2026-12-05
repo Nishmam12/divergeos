@@ -13,6 +13,8 @@ function Dialog({ open, onClose, title, children, className }: {
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  // A text selection that starts in a field and ends on the backdrop must not close the dialog.
+  const pressed = useRef<EventTarget | null>(null);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -27,7 +29,8 @@ function Dialog({ open, onClose, title, children, className }: {
       aria-labelledby={titleId}
       onClose={onClose}
       // The content fills the dialog, so only a backdrop click targets the dialog itself.
-      onClick={(event) => event.target === ref.current && ref.current.close()}
+      onPointerDown={(event) => (pressed.current = event.target)}
+      onClick={(event) => event.target === ref.current && pressed.current === ref.current && ref.current.close()}
       className={`on-cream border-0 p-0 shadow-card backdrop:bg-[rgb(16_21_13/0.55)] ${className}`}
     >
       {open && (

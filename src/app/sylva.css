@@ -33,12 +33,12 @@
   .hero-nav svg { width: 14px; height: 14px; }
   .hero-mark { display: flex; flex: none; }
 
-  .hero-headline { position: absolute; left: calc(46 * var(--u)); top: calc(202 * var(--u)); font-size: calc(63 * var(--u)); line-height: calc(65 * var(--u)); color: var(--ink-bright); white-space: nowrap; }
-  .hero-lede { position: absolute; left: calc(520 * var(--u)); top: calc(196 * var(--u)); width: calc(220 * var(--u)); font-size: calc(16.5 * var(--u)); line-height: calc(22 * var(--u)); color: var(--prose); }
+  .hero-headline { position: absolute; left: calc(46 * var(--u)); top: calc(202 * var(--u)); font-size: max(2rem, calc(63 * var(--u))); line-height: max(2.1rem, calc(65 * var(--u))); color: var(--ink-bright); white-space: nowrap; }
+  .hero-lede { position: absolute; left: calc(520 * var(--u)); top: calc(196 * var(--u)); width: calc(220 * var(--u)); font-size: max(0.875rem, calc(16.5 * var(--u))); line-height: max(1.2rem, calc(22 * var(--u))); color: var(--prose); }
   .hero-cta { position: absolute; left: calc(520 * var(--u)); top: calc(330 * var(--u)); display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.45rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(34, 40, 31, 0.5); color: #fff; font-size: 15px; line-height: 1; white-space: nowrap; }
   .hero-cta:hover { background: rgba(34, 40, 31, 0.72); }
   .hero-cta svg { width: 16px; height: 16px; }
-  .hero-stat { position: absolute; display: flex; gap: calc(9 * var(--u)); font-size: calc(13.5 * var(--u)); line-height: calc(20 * var(--u)); text-shadow: 0 2px 16px var(--ground-scene); }
+  .hero-stat { position: absolute; display: flex; gap: calc(9 * var(--u)); font-size: max(0.75rem, calc(13.5 * var(--u))); line-height: max(1rem, calc(20 * var(--u))); text-shadow: 0 2px 16px var(--ground-scene); }
   .hero-stat dt { color: var(--prose); }
   .hero-stat dd { font-weight: 600; color: var(--ink-bright); }
   .hero-stat > svg { width: calc(30 * var(--u)); height: calc(30 * var(--u)); color: var(--faint); flex: none; }
@@ -49,8 +49,8 @@
   .hero-card { position: absolute; padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(30 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--card); box-shadow: var(--shadow-card); }
   .hero-card-a { left: calc(890 * var(--u)); top: calc(200 * var(--u)); width: calc(330 * var(--u)); }
   .hero-card-b { left: calc(1237 * var(--u)); top: calc(482 * var(--u)); width: calc(328 * var(--u)); }
-  .hero-card p { padding: 0 calc(24 * var(--u)); font-size: calc(15.5 * var(--u)); color: var(--card-label); }
-  .hero-card h2 { max-width: calc(260 * var(--u)); margin-top: calc(6 * var(--u)); padding: 0 calc(24 * var(--u)); font-size: calc(26.2 * var(--u)); line-height: calc(27 * var(--u)); color: var(--card-ink); }
+  .hero-card p { padding: 0 calc(24 * var(--u)); font-size: max(0.8125rem, calc(15.5 * var(--u))); color: var(--card-label); }
+  .hero-card h2 { max-width: calc(260 * var(--u)); margin-top: calc(6 * var(--u)); padding: 0 calc(24 * var(--u)); font-size: max(1.25rem, calc(26.2 * var(--u))); line-height: max(1.3rem, calc(27 * var(--u))); color: var(--card-ink); }
   .hero-card-b p { padding-top: calc(16 * var(--u)); }
   .hero-figure { height: calc(122 * var(--u)); overflow: hidden; border-radius: calc(34 * var(--u)); background: #263025; }
   .hero-figure svg { width: 100%; height: 100%; }
@@ -64,7 +64,10 @@
   .hero-play span { display: grid; place-items: center; width: calc(78 * var(--u)); height: calc(78 * var(--u)); min-width: 40px; min-height: 40px; border-radius: 50%; color: #fff; background: rgba(10, 12, 10, 0.5); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.13); }
   .hero-play svg { width: 40%; height: 40%; fill: currentColor; }
   .hero-scroll { position: absolute; left: calc(846 * var(--u)); top: calc(690 * var(--u)); display: flex; align-items: center; gap: 12px; writing-mode: vertical-rl; font-size: 11px; letter-spacing: 4.4px; text-transform: uppercase; color: var(--prose); }
-  :root.dark .hero-scroll { padding: 10px 3px; border-radius: 999px; background: rgb(16 20 13 / 0.72); color: #f2f3ef; }
+  @media screen { :root.dark .hero-scroll { padding: 10px 3px; border-radius: 999px; background: rgb(16 20 13 / 0.72); color: #f2f3ef; } }
+  .hero-motion { position: absolute; left: calc(46 * var(--u)); top: calc(820 * var(--u)); display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid var(--panel-border); background: rgb(16 20 13 / 0.72); color: #f2f3ef; font-size: 0.8125rem; line-height: 1.2; }
+  .hero-motion:hover, .hero-motion[aria-pressed="true"] { background: rgb(16 20 13 / 0.9); }
+  .hero-motion svg { width: 14px; height: 14px; }
   .hero-scroll i { width: 1px; height: 56px; background: var(--line-strong); }
 
   .understory { position: relative; height: clamp(260px, 38vw, 560px); margin-bottom: calc(-1 * clamp(170px, 24vw, 360px)); background: url("/sylva/film/understory.webp") center top / cover no-repeat; filter: brightness(0.62) saturate(0.92); mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.75) 35%, transparent 100%); }
@@ -73,7 +76,7 @@
     .hero { --u: 1px; height: auto; min-height: 100svh; }
     .hero-stage { position: relative; left: auto; top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; width: 100%; height: auto; margin: 0; padding: 96px 20px 80px; }
     .hero-dock { top: 16px; justify-content: safe center; padding: 0 12px; }
-    .hero-headline, .hero-lede, .hero-cta, .hero-card { position: relative; left: auto; top: auto; }
+    .hero-headline, .hero-lede, .hero-cta, .hero-card, .hero-motion { position: relative; left: auto; top: auto; }
     .hero-headline { font-size: clamp(30px, 10vw, 44px); line-height: 1.08; }
     .hero-lede { width: auto; font-size: 16px; line-height: 23px; }
     .hero-card { width: min(330px, 100%); border-radius: 40px; padding: 14px 14px 28px; }
@@ -123,7 +126,7 @@
 }
 
 @media print {
-  .world, .hero-film, .understory { display: none; }
+  .world, .hero-film, .understory, .hero-motion { display: none; }
 }
 
 /* The report is one sheet: its sections are ruled, not boxed. */

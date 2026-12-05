@@ -3,6 +3,7 @@ import { Activity, ArrowRight, ArrowUpRight, LayoutGrid, Play, Sparkles } from "
 import Link from "next/link";
 import { BrandMark } from "@/components/shell/BrandMark";
 import { HeroFilm } from "@/components/sylva/HeroFilm";
+import { MotionToggle } from "@/components/sylva/motion";
 import { demoSession } from "@/data/demo";
 import { analyze } from "@/lib/metrics";
 import { sessionHref } from "@/lib/routes";
@@ -41,7 +42,7 @@ export function Hero() {
             <ArrowRight aria-hidden />
             Open the demo
           </Link>
-          <Link href={sessionHref(demoSession, "analysis")} className="hero-play" aria-label="Watch the demo session step through its stages">
+          <Link href={sessionHref(demoSession, "analysis")} className="hero-play" aria-label="Open the demo analysis">
             <span><Play aria-hidden /></span>
           </Link>
           <dl className="hero-stat hero-stat-a">
@@ -86,6 +87,7 @@ export function Hero() {
             <Link className="hero-knob" href={sessionHref(demoSession, "analysis")} aria-label="Open the analysis"><ArrowUpRight aria-hidden /></Link>
           </article>
           <a className="hero-scroll" href="#problem">Discover <i /></a>
+          <MotionToggle />
         </div>
       </section>
       <div className="understory" aria-hidden="true" />

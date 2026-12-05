@@ -28,9 +28,27 @@ describe("restore", () => {
     expect(state.sessions["s-mine"]).toEqual(mine);
   });
 
-  it("drops a session with a damaged list entry", () => {
-    const damaged = { ...mine, participants: [null] };
-    expect(restore({ sessions: { "s-mine": damaged }, demoHash: DEMO_HASH })).toEqual(freshState());
+  it("drops a damaged record but keeps the session", () => {
+    const damaged = {
+      ...mine,
+      participants: [null, { id: "p" }, ...mine.participants],
+      ideas: [{ id: "i-bad", title: "no tags" }, { id: "i-ok", title: "ok", tags: [] }],
+      evolutions: [{ sourceIdeaIds: "x", timestamp: "t" }, ...mine.evolutions],
+      interventions: [{ status: "bogus" }, ...mine.interventions],
+      clusters: [{ name: "no id" }, ...mine.clusters],
+    };
+    const kept = restore({ sessions: { "s-mine": damaged }, demoHash: DEMO_HASH }).sessions["s-mine"];
+    expect(kept.participants).toEqual(mine.participants);
+    expect(kept.ideas.map((i) => i.id)).toEqual(["i-ok"]);
+    expect(kept.evolutions).toEqual(mine.evolutions);
+    expect(kept.interventions).toEqual(mine.interventions);
+    expect(kept.clusters).toEqual(mine.clusters);
+  });
+
+  it("drops a session with bad session-level fields or a missing list", () => {
+    for (const bad of [{ ...mine, title: 4 }, { ...mine, createdAt: undefined }, { ...mine, currentStage: null }, { ...mine, ideas: undefined }]) {
+      expect(restore({ sessions: { "s-mine": bad }, demoHash: DEMO_HASH })).toEqual(freshState());
+    }
   });
 
   it("drops broken sessions", () => {
