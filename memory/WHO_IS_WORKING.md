@@ -15,12 +15,12 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** REVIEW
-- **Task ID:** DV-26 Sylva design language
-- **Branch:** nishmam/DV-26-sylva-0 (then -1 to -5, stacked)
-- **Claimed areas (paths):** src/app/globals.css, src/app/layout.tsx, src/app/fonts/**, src/components/**, tests/e2e/dark-mode.spec.ts, eslint.config.mjs, docs/design/sylva/**, docs/plans/SYLVA.md
-- **Started / last update (UTC):** 2026-12-05 06:47
-- **Notes / blockers:** restyle done on branches, draft PRs #42 to #47, nothing merged or published. Do not edit these paths until merged, or ask first. Rollback tag design-v2.
+- **Status:** ACTIVE
+- **Task ID:** DV-26 Sylva design language (full prototype match)
+- **Branch:** nishmam/DV-26-sylva-6 (stacked on -5)
+- **Claimed areas (paths):** src/app/**, src/components/**, public/sylva/**, tests/**, eslint.config.mjs, docs/design/sylva/**, docs/plans/SYLVA.md
+- **Started / last update (UTC):** 2026-12-05 07:06
+- **Notes / blockers:** matching the sylva-preview prototype on every screen; labels and e2e specs will change, so the DV-11 take and DV-23 screenshots need re-shooting. Nothing merged or published.
 
 ### Daniel (Member 2)
 - **Status:** DONE
