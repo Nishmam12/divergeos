@@ -25,15 +25,16 @@ test('judge path', async ({ page }) => {
   // Beat 1: landing, play the eight ideas through the stages.
   await page.goto('/');
   beat('landing');
-  await hold(page, 3);
+  await hold(page, 6); // the Sylva hero film plays
   await page.getByRole('button', { name: 'Play the session' }).click();
-  await hold(page, 12);
+  beat('play the session');
+  await hold(page, 9);
   await page.getByRole('link', { name: 'Explore the demo', exact: true }).click();
 
   // Beat 2: the demo workspace, then the set-aside tray.
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   beat('workspace');
-  await hold(page, 5);
+  await hold(page, 4);
   await scrollTo(page, page.getByRole('heading', { name: /^Set aside/ }), 200);
   await hold(page, 4);
 
@@ -43,6 +44,7 @@ test('judge path', async ({ page }) => {
   beat('analysis');
   await hold(page, 5);
   await page.getByRole('button', { name: 'Step through stages' }).click();
+  beat('step through stages');
   await hold(page, 8);
   beat('idea map');
   await scrollTo(page, page.getByRole('heading', { name: 'Idea map' }));
@@ -63,8 +65,10 @@ test('judge path', async ({ page }) => {
   await scrollTo(page, card, 120);
   await hold(page, 3);
   await card.getByRole('button', { name: 'Accept' }).click();
+  beat('accepted');
   await hold(page, 2);
   await card.getByRole('button', { name: 'Complete' }).click();
+  beat('completed');
   await expect(page.getByText('Starting directions represented now: 3 of 4.')).toBeVisible();
   await hold(page, 3);
 
@@ -82,6 +86,6 @@ test('judge path', async ({ page }) => {
   await expect(page.getByRole('columnheader', { name: 'After intervention' })).toBeVisible();
   await hold(page, 5);
   await scrollTo(page, page.getByRole('heading', { name: 'Interventions', exact: true }));
-  await hold(page, 2);
+  await hold(page, 1.5);
   beat('end');
 });

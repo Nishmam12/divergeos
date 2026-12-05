@@ -23,6 +23,7 @@ Merged to `main` (PR #48). The live site is unchanged until published.
 - DV-28 and DV-29 merged to `main` (PRs #51, #52) by Afnan as acting lead; not published. Combined tree (DV-28 + DV-29 on main): npm ci; typecheck, lint, rule gate OK; unit 179/179 on Node 24.23; e2e 87 passed, 5 skipped.
 
 ## DV-31 (2026-12-05)
+- DV-32: deck and video restyled to Sylva with fresh screenshots and a new demo take (branch `afnan/DV-32-sylva-pitch`).
 - Pitch deck (`docs/deck/`, 7 pages) and Remotion video (`docs/video/divergeos-pitch-silent.mp4`, 179.5 s) now use SDG Target 4.4 (skills for employment) and team name men-in-the-middle. Video is still silent; voiceover and uploads pending (branch `afnan/DV-31-sdg44-team-name`).
 
 ## DV-30 (2026-12-05)
