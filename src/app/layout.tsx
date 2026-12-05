@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./sylva.css";
+import { World } from "@/components/sylva/World";
 import { THEME_SCRIPT } from "@/components/shell/ThemeToggle";
 
 // Lexend (SIL Open Font License), Latin subset.
@@ -17,7 +19,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <World />
+        {children}
+      </body>
     </html>
   );
 }

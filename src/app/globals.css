@@ -55,6 +55,7 @@
   --primary-ink: #f2f3ef;
   --world-light: radial-gradient(64% 52% at 27% 84%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 72%);
   --guide-rule: rgba(35, 38, 31, 0.06);
+  --ground-scene: #e7e9e2;
 
   /* Cluster colours, checked for colour-vision deficiency. Never put text on them,
   and always name the cluster in text as well. */
@@ -72,7 +73,7 @@
     --surface: #383b34;
     --paper: #282d24;
     --ink: #e3e4e3;
-    --muted: #b3b5b2;
+    --muted: #c7c9c5;
     --wash: #2a2f26;
     --line: #5a5e55;
     --coral: #e3a58a;
@@ -82,8 +83,8 @@
     --desk-ink: #f2f3ef;
 
     --ink-bright: #ffffff;
-    --prose: #c7c8c6;
-    --faint: #90918d;
+    --prose: #d3d5d1;
+    --faint: #a0a29d;
     --header: #2a2f26;
     --panel: rgba(34, 40, 31, 0.86);
     --panel-border: rgba(255, 255, 255, 0.11);
@@ -117,8 +118,11 @@
     --panel-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 42%);
     --primary-fill: linear-gradient(180deg, #ffffff 0%, #e6e9df 100%);
     --primary-ink: #23261f;
-    /* Kept faint: secondary text sits straight on the page and must stay readable. */
-    --world-light: radial-gradient(64% 52% at 27% 84%, rgba(232, 238, 222, 0.05), rgba(232, 238, 222, 0) 72%);
+    --world-light:
+      radial-gradient(64% 52% at 27% 84%, rgba(232, 238, 222, 0.085), rgba(232, 238, 222, 0) 72%),
+      radial-gradient(70% 60% at 92% 8%, rgba(24, 28, 20, 0.16), rgba(24, 28, 20, 0) 68%),
+      radial-gradient(72% 44% at 50% 117%, rgba(238, 243, 231, 0.2), rgba(238, 243, 231, 0.06) 52%, rgba(238, 243, 231, 0) 88%);
+    --ground-scene: #4a4d44;
     --guide-rule: rgba(255, 255, 255, 0.05);
 
     --cluster-1: #94c4ee;
@@ -310,22 +314,6 @@ body {
   background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
-}
-
-/* The world behind every page: a faint light and three guide lines. */
-@media screen {
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--guide-rule), var(--guide-rule)) 25.3% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--guide-rule), var(--guide-rule)) 46.75% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--guide-rule), var(--guide-rule)) 68.2% 0 / 1px 100% no-repeat,
-      var(--world-light);
-  }
 }
 
 /* In the base layer, so utilities and the component classes can still adjust it. */

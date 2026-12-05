@@ -1,160 +1,189 @@
-// Static, server-rendered sections of the landing page. Copy is qualitative on purpose:
+// The field guide under the landing hero. Static and server-rendered. Copy is qualitative on purpose:
 // no research statistics until DV-10 has read each source (see docs/claims.md).
-import { BrandMark } from "@/components/shell/BrandMark";
+import { ArrowUpRight, Globe, LayoutGrid, Users } from "lucide-react";
 import Link from "next/link";
-import { buttonClass } from "@/components/ui";
-import { demoSession } from "@/data/demo";
-import { sessionHref } from "@/lib/routes";
+import type { ReactNode } from "react";
+import { percent } from "@/components/analysis/model";
+import { BrandMark } from "@/components/shell/BrandMark";
 import { ThemeToggle } from "@/components/shell/ThemeToggle";
+import { DemoDataBanner, buttonClass } from "@/components/ui";
+import { demoSession } from "@/data/demo";
+import { analyze } from "@/lib/metrics";
+import { sessionHref } from "@/lib/routes";
+import { ThreadsHero } from "./ThreadsHero";
 
-const container = "mx-auto max-w-6xl px-4";
-
-export function LandingHeader() {
+function Guide({ index, title, wide, id, children }: {
+  index: string;
+  title: string;
+  wide?: boolean;
+  id?: string;
+  children: ReactNode;
+}) {
   return (
-    <header className="border-b border-line-soft bg-header">
-      <nav aria-label="Main" className={`${container} flex items-center gap-1 py-2 sm:gap-2`}>
-        <Link href="/" className="mr-auto flex items-center gap-2 text-lg text-ink-bright sm:gap-2.5">
-          <BrandMark />
-          DivergeOS
-        </Link>
-        <ThemeToggle />
-        <Link href="/app/" className={buttonClass("quiet", "max-sm:px-2")}>Sessions</Link>
-        <Link href={sessionHref(demoSession)} className={buttonClass("secondary")}>Demo</Link>
-      </nav>
-    </header>
+    <section id={id} className={`guide ${wide ? "guide-wide" : ""}`}>
+      <div className="guide-rail">
+        <span aria-hidden className="guide-index">{index}</span>
+        <h2>{title}</h2>
+      </div>
+      <div className="guide-body">{children}</div>
+    </section>
   );
 }
 
 const PROBLEM = [
-  {
-    title: "Rewrites can quietly pull ideas together",
-    body: "When an AI tool tidies up an idea, it can reach for a more common version of it. Each edit looks harmless on its own.",
-  },
-  {
-    title: "Nobody records what disappeared",
-    body: "Merged and dropped ideas leave no trace in the final document, so the team can't see the options it gave up.",
-  },
-  {
-    title: "Convergence isn't always wrong",
-    body: "Teams have to choose. The risk is converging without noticing, so DivergeOS measures it instead of assuming it.",
-  },
+  ["Rewrites can quietly pull ideas together.", "When an AI tool tidies up an idea, it can reach for a more common version of it. Each edit looks harmless on its own."],
+  ["Nobody records what disappeared.", "Merged and dropped ideas leave no trace in the final document."],
+  ["Convergence isn't always wrong.", "Teams have to choose. The risk is converging without noticing, so DivergeOS measures it instead of assuming it."],
 ];
 
-const section = `${container} grid gap-x-10 gap-y-5 border-t border-line-strong py-12 sm:py-16 lg:grid-cols-[20rem_1fr]`;
-const heading = "text-[1.625rem] sm:text-[2.5rem] sm:leading-tight";
-
-export function Problem() {
-  return (
-    <section aria-labelledby="problem-heading" className={section}>
-      <h2 id="problem-heading" className={heading}>Good brainstorms can end up narrower than they started</h2>
-      <ul className="divide-y divide-line">
-        {PROBLEM.map((item) => (
-          <li key={item.title} className="py-4 first:pt-0">
-            <h3 className="text-[1.25rem]">{item.title}</h3>
-            <p className="mt-1 max-w-2xl text-muted">{item.body}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-const STEPS = [
-  {
-    title: "Independent",
-    body: "Everyone writes their own ideas first. Teammates' ideas stay hidden until the stage ends, so nobody anchors on the first suggestion.",
-  },
-  {
-    title: "Collaborative",
-    body: "The team explores, merges and refines, with or without AI. Every change is recorded, along with whether a person or an AI made it.",
-  },
-  {
-    title: "Analysis",
-    body: "See how the set of ideas changed, which directions were lost, and what to try to bring them back.",
-  },
-];
-
-export function Workflow() {
-  return (
-    <section aria-labelledby="workflow-heading" className={section}>
-      <h2 id="workflow-heading" className={heading}>How a session works</h2>
-      <ol className="divide-y divide-line">
-        {STEPS.map((step, index) => (
-          <li key={step.title} className="flex gap-5 py-4 first:pt-0">
-            <span aria-hidden className="w-8 shrink-0 text-[2.5rem] font-light leading-none text-lichen">{index + 1}</span>
-            <div className="min-w-0">
-              <h3 className="text-[1.25rem]">{step.title}</h3>
-              <p className="mt-1 max-w-2xl text-muted">{step.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
+const METHOD = [
+  ["1 · Independent", ["Everyone writes alone", "Others' ideas stay hidden"]],
+  ["2–3 · Explore and refine", ["Share, group and merge", "Preview an AI rewrite first", "Every move is recorded"]],
+  ["4 · Analysis", ["Idea map by stage", "Directions no longer represented", "Set aside on purpose"]],
+  ["5–6 · Bring it back", ["Interventions", "Printable final report"]],
+] as const;
 
 const FEATURES = [
-  { title: "Independent-first capture", body: "Ideas are private until everyone has submitted." },
-  { title: "Lineage for every idea", body: "Trace any idea back to the ideas it came from, and see whether a person or an AI changed it." },
-  { title: "Idea map with an AI default zone", body: "Watch ideas drift toward a generic answer, stage by stage." },
-  { title: "Convergence attribution", body: "See which kinds of change moved ideas into the dominant direction: edits, AI rewrites, merges or discussion." },
-  { title: "Diversity Guard", body: "Preview what an AI rewrite would do to the set of ideas, next to a more divergent alternative." },
-  { title: "Interventions", body: "Suggested ways to revisit a lost direction, which you can accept, run and see reflected in the analysis." },
+  ["Independent-first capture", "Ideas are private until everyone has submitted."],
+  ["Lineage for every idea", "Trace any idea back to the ideas it came from, and see whether a person or an AI changed it."],
+  ["Idea map with an AI default zone", "Watch ideas drift toward a generic answer, stage by stage."],
+  ["Convergence attribution", "See which kinds of change moved ideas into the dominant direction: edits, AI rewrites, merges or discussion."],
+  ["Diversity Guard", "Preview what an AI rewrite would do to the set of ideas, next to a more divergent alternative."],
+  ["Interventions", "Suggested ways to revisit a lost direction, which you can accept, run and see reflected in the analysis."],
 ];
 
-export function Features() {
+const USES = [
+  ["Student project teams", "Check that the chosen idea wasn't just the first one to survive the edits."],
+  ["Product and design teams", "Keep early alternatives visible while the roadmap takes shape."],
+  ["Research groups", "Record how a research question narrowed, and what was set aside on purpose."],
+  ["Workshop facilitators", "Run a clean independent round, then show the group what the discussion changed."],
+];
+
+function Rows({ items }: { items: string[][] }) {
   return (
-    <section aria-labelledby="features-heading" className={section}>
-      <h2 id="features-heading" className={heading}>What it gives a team</h2>
-      <div>
-        <dl className="divide-y divide-line">
-          {FEATURES.map((feature) => (
-            <div key={feature.title} className="grid gap-x-6 py-3 first:pt-0 sm:grid-cols-[16rem_1fr]">
-              <dt className="font-medium">{feature.title}</dt>
-              <dd className="text-muted">{feature.body}</dd>
+    <dl className="guide-rows">
+      {items.map(([term, detail]) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function FieldGuide() {
+  const start = analyze(demoSession, "baseline");
+  const end = analyze(demoSession, demoSession.snapshotStage);
+  const of = (kept: number | undefined, total: number | undefined) => (kept === undefined ? "—" : `${kept} of ${total}`);
+  const share = (value: number | null) => (value === null ? "—" : percent(value));
+  const numbers = [
+    ["Starting directions represented", of(start.directions?.represented, start.directions?.total), of(end.directions?.represented, end.directions?.total)],
+    ["Share in the largest direction", share(start.topClusterShare), share(end.topClusterShare)],
+    ["Starting ideas retained", of(start.retention?.retained, start.retention?.total), of(end.retention?.retained, end.retention?.total)],
+    ["Ideas inside the AI default zone", share(start.aiOverlap), share(end.aiOverlap)],
+  ];
+
+  return (
+    <div className="field-guide">
+      <header className="guide-intro">
+        <p className="kicker">A tool for teams that brainstorm with AI</p>
+        <p className="display">DivergeOS</p>
+        <p className="guide-lead">
+          When a team refines its ideas with the same AI tools, those ideas can drift toward each other, and the unusual ones
+          can quietly drop out. DivergeOS records how each idea changes, shows where the team narrowed and what disappeared,
+          and suggests ways back to it.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href={sessionHref(demoSession)} className={buttonClass("primary")}>Try the demo session</Link>
+          <Link href="/app/" className={buttonClass("secondary")}>Sessions</Link>
+        </div>
+      </header>
+
+      <Guide index="01" id="problem" title="Good brainstorms can end up narrower than they started">
+        <ul className="guide-list">
+          {PROBLEM.map(([lead, body]) => (
+            <li key={lead}>
+              <strong>{lead}</strong> {body}
+            </li>
+          ))}
+        </ul>
+      </Guide>
+
+      <Guide index="02" id="method" title="How a session runs" wide>
+        <p>Six stages, in order. Each one records what the team did, so the analysis can trace every idea back to the person who wrote it.</p>
+        <div className="specimen on-cream">
+          {METHOD.map(([title, points]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
             </div>
           ))}
-        </dl>
-        <p className="mt-6 max-w-2xl rounded-md border border-line-soft bg-wash px-3.5 py-2.5 text-sm">
+        </div>
+      </Guide>
+
+      <Guide index="03" title="The demo, in numbers">
+        <DemoDataBanner isDemo={demoSession.isDemo} />
+        <div className="panel-surface overflow-x-auto p-2">
+          <table className="data-table">
+            <thead>
+              <tr><th scope="col">Indicator</th><th scope="col">Independent</th><th scope="col">Final</th></tr>
+            </thead>
+            <tbody>
+              {numbers.map(([label, before, after]) => (
+                <tr key={label}><th scope="row">{label}</th><td>{before}</td><td>{after}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Guide>
+
+      <Guide index="04" title="Where did they go?" wide>
+        <ThreadsHero />
+      </Guide>
+
+      <Guide index="05" title="What it gives a team">
+        <Rows items={FEATURES} />
+        <p className="text-sm">
           Team level only: DivergeOS has no per-person creativity scores, rankings or leaderboards. Spread between ideas is a
           signal to look at, not a measure of quality. In this prototype these features run on hand-written demo data; live
           analysis arrives in the build phase.
         </p>
-      </div>
-    </section>
-  );
-}
+      </Guide>
 
-const USES = [
-  { title: "Student project teams", body: "Check that the chosen idea wasn't just the first one to survive the edits." },
-  { title: "Product and design teams", body: "Keep early alternatives visible while the roadmap takes shape." },
-  { title: "Research groups", body: "Record how a research question narrowed, and what was set aside on purpose." },
-  { title: "Workshop facilitators", body: "Run a clean independent round, then show the group what the discussion changed." },
-];
+      <Guide index="06" title="Who it's for">
+        <Rows items={USES} />
+      </Guide>
 
-export function UseCases() {
-  return (
-    <section aria-labelledby="uses-heading" className={section}>
-      <h2 id="uses-heading" className={heading}>Who it&apos;s for</h2>
-      <dl className="divide-y divide-line">
-        {USES.map((use) => (
-          <div key={use.title} className="grid gap-x-6 py-3 first:pt-0 sm:grid-cols-[16rem_1fr]">
-            <dt className="font-medium">{use.title}</dt>
-            <dd className="text-muted">{use.body}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
+      <Guide index="07" title="Links">
+        <ul className="trail">
+          {[
+            { href: sessionHref(demoSession), Icon: Globe, label: "Demo", detail: "The sample session" },
+            { href: "/app/", Icon: LayoutGrid, label: "Sessions", detail: "Your own sessions" },
+            { href: sessionHref(demoSession, "report"), Icon: Users, label: "Team", detail: "Built for Aethermind 2026" },
+          ].map(({ href, Icon, label, detail }) => (
+            <li key={label}>
+              <Link href={href}>
+                <Icon aria-hidden />
+                <span>{label}</span>
+                <span>{detail}</span>
+                <ArrowUpRight aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Guide>
 
-export function ClosingCta() {
-  return (
-    <section aria-labelledby="cta-heading" className="on-cream">
-      <div className={`${container} flex flex-wrap items-center justify-between gap-4 py-10`}>
-        <h2 id="cta-heading" className="max-w-xl text-[1.625rem]">See it on a fictional team before you try your own.</h2>
-        <Link href={sessionHref(demoSession)} className={buttonClass("primary")}>Open the demo session</Link>
-      </div>
-    </section>
+      <footer className="guide-foot">
+        <span className="flex items-center gap-2.5 text-ink-bright">
+          <BrandMark />
+          DivergeOS
+        </span>
+        <p className="text-sm text-muted">Round 1 prototype · all data on this site is illustrative</p>
+        <ThemeToggle />
+      </footer>
+    </div>
   );
 }
