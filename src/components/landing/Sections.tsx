@@ -12,13 +12,13 @@ const container = "mx-auto max-w-6xl px-4";
 export function LandingHeader() {
   return (
     <header className="border-b border-line-soft bg-header">
-      <nav aria-label="Main" className={`${container} flex items-center gap-2 py-2`}>
-        <Link href="/" className="mr-auto flex items-center gap-2.5 text-lg text-ink-bright">
+      <nav aria-label="Main" className={`${container} flex items-center gap-1 py-2 sm:gap-2`}>
+        <Link href="/" className="mr-auto flex items-center gap-2 text-lg text-ink-bright sm:gap-2.5">
           <BrandMark />
           DivergeOS
         </Link>
         <ThemeToggle />
-        <Link href="/app/" className={buttonClass("quiet")}>Sessions</Link>
+        <Link href="/app/" className={buttonClass("quiet", "max-sm:px-2")}>Sessions</Link>
         <Link href={sessionHref(demoSession)} className={buttonClass("secondary")}>Demo</Link>
       </nav>
     </header>

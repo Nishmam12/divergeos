@@ -50,5 +50,5 @@ export const Modal = (props: Props) => (
 );
 
 export const Drawer = (props: Props) => (
-  <Dialog {...props} className="my-0 mr-0 ml-auto h-dvh max-h-none w-[min(28rem,100vw)] rounded-l-card" />
+  <Dialog {...props} className="my-0 mr-0 ml-auto h-dvh max-h-none w-[min(28rem,100vw)] max-w-none rounded-l-card" />
 );

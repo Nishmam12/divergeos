@@ -32,7 +32,7 @@ function ProgressTrack({ status }: { status: InterventionStatus }) {
   const dismissed = status === "dismissed";
   const current = status === "suggested" ? 0 : status === "completed" ? 2 : 1;
   return (
-    <ol aria-label={`Progress: ${dismissed ? "dismissed" : TRACK[current].label}`} className={`mt-2 flex items-center text-xs font-medium ${dismissed ? "text-muted opacity-60" : ""}`}>
+    <ol aria-label={`Progress: ${dismissed ? "dismissed" : TRACK[current].label}`} className={`mt-2 flex items-center text-xs font-medium ${dismissed ? "text-muted" : ""}`}>
       {TRACK.map((step, i) => {
         const done = !dismissed && (i < current || (i === current && status === "completed"));
         const here = !dismissed && !done && i === current;
