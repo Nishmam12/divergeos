@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { createContext, useContext, type ReactNode } from "react";
 import { EmptyState, buttonClass } from "@/components/ui";
 import { sessionHref, type SessionView } from "@/lib/routes";
+import { activeIdeas } from "@/lib/metrics";
 import { canView } from "@/lib/session";
 import { useAppStore } from "@/store";
 import type { ThinkingSession } from "@/types";
@@ -60,6 +61,17 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
   const path = pathname.replace(/\/$/, "");
   const activeView = VIEWS.find((v) => v.view && path.endsWith(`/${v.view}`))?.view ?? "";
   const submitted = session.participants.filter((p) => p.participationStatus === "submitted").length;
+  // Counts on the dock. Left off while ideas are still private.
+  const open = session.currentStage !== "independent";
+  const counts: Partial<Record<SessionView, number>> = open
+    ? { "": activeIdeas(session, session.snapshotStage).length, interventions: session.interventions.length }
+    : {};
+  const people = session.participants.length;
+  const kicker = [
+    session.isDemo ? "Demo session" : "Your session",
+    `${people} ${people === 1 ? "person" : "people"}`,
+    session.duration,
+  ].filter(Boolean).join(" · ");
 
   return (
     <SessionContext.Provider
@@ -70,10 +82,11 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
         update: (change) => update(id, change),
       }}
     >
-      <header className="mb-5">
-        <h1 className="text-[1.625rem] sm:text-[2.5rem] sm:leading-tight print:text-2xl">{session.title}</h1>
-        <p className="mt-1 max-w-3xl text-muted">{session.problemStatement}</p>
-        <nav aria-label="Session" className="no-print mt-4 flex flex-wrap gap-x-5 border-b-2 border-line">
+      <header className="mb-6">
+        <p className="kicker">{kicker}</p>
+        <h1 className="mt-2 text-[1.8rem] leading-tight sm:text-[2.6rem] print:text-2xl">{session.title}</h1>
+        <p className="mt-2 max-w-3xl text-prose">{session.problemStatement}</p>
+        <nav aria-label="Session" className="no-print panel-surface mx-auto mt-6 flex w-fit max-w-full flex-wrap justify-center gap-1 p-1.5">
           {VIEWS.map(({ view, label, Icon }) => {
             const current = view === activeView;
             const locked = view !== "" && session.currentStage === "independent";
@@ -83,10 +96,13 @@ export function SessionFrame({ routeId, children }: { routeId: string; children:
                 href={sessionHref(session, view)}
                 aria-current={current ? "page" : undefined}
                 title={locked ? "Opens when independent thinking ends" : undefined}
-                className={`-mb-0.5 inline-flex items-center gap-1.5 border-b-4 py-2 text-sm font-semibold ${current ? "border-ink text-ink" : locked ? "border-transparent text-muted hover:text-ink" : "border-transparent text-muted hover:text-ink"}`}
+                className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[10px] px-2.5 text-sm focus-visible:-outline-offset-2 sm:px-3 ${current ? "lit" : "text-muted hover:bg-overlay-hover hover:text-ink"}`}
               >
                 <Icon aria-hidden className="size-4" />
                 {label}
+                {counts[view] ? (
+                  <span aria-hidden className="rounded-pill border border-current/30 px-1.5 text-[10.5px] opacity-80">{counts[view]}</span>
+                ) : null}
                 {locked && <Lock aria-hidden className="size-4" />}
               </Link>
             );

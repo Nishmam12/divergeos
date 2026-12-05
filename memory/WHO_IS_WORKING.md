@@ -15,12 +15,12 @@ GPU matters only for local inference or video rendering.
 One section per member. **Edit only your own section** to avoid merge conflicts. Times are UTC.
 
 ### Nishmam (lead)
-- **Status:** REVIEW
-- **Task ID:** DV-26 Sylva design language (full prototype match)
-- **Branch:** nishmam/DV-26-sylva-6 (stacked on -5)
-- **Claimed areas (paths):** src/app/**, src/components/**, public/sylva/**, tests/**, eslint.config.mjs, docs/design/sylva/**, docs/plans/SYLVA.md
-- **Started / last update (UTC):** 2026-12-05 07:32
-- **Notes / blockers:** PR #48 draft, awaiting the lead; nothing merged or published.
+- **Status:** DONE
+- **Task ID:** DV-26 merged to main (PR #48)
+- **Branch:**
+- **Claimed areas (paths):**
+- **Started / last update (UTC):** 2026-12-05 07:38
+- **Notes / blockers:** not published yet; video, deck screenshots and pitch render to be redone.
 
 ### Daniel (Member 2)
 - **Status:** DONE

@@ -1,37 +1,135 @@
 @import "tailwindcss";
 
-/* Colour values live here so dark mode can swap them; @theme below points the utilities at them. */
+/* Colour values live here so the theme can swap them; @theme below points the utilities at them.
+   This block is Paper (light, and always used for print). Keep it the only bare root block:
+   tokens.test.ts reads the palette from it. */
 :root {
   color-scheme: light;
-  --surface: #ffffff;
-  --paper: #ffffff;
-  --ink: #101114;
-  --muted: #4c5058;
-  --wash: #f3f4f6;
-  --line: #c9ccd2;
-  --coral: #a32d1f;
-  --desk: #2d4740;
-  --tray: #21352f;
-  --desk-line: #8fb0a5;
-  --desk-ink: #f3f6f2;
+  --surface: #f2f3ef;
+  --paper: #fbfcf8;
+  --ink: #23261f;
+  --muted: #5a5f54;
+  --wash: #e7e9e2;
+  --line: #c9cdc0;
+  --coral: #9b4a2e;
+  --desk: #383b34;
+  --tray: #2a2f26;
+  --desk-line: #90918d;
+  --desk-ink: #f2f3ef;
+
+  --ink-bright: #1b1e18;
+  --prose: #4d5247;
+  --faint: #8b8f86;
+  --header: #fbfcf8;
+  --panel: #fbfcf8;
+  --panel-border: #dfe2d8;
+  --overlay: rgba(35, 38, 31, 0.04);
+  --overlay-hover: rgba(35, 38, 31, 0.07);
+  --inset: #e7e9e2;
+  --line-soft: rgba(35, 38, 31, 0.1);
+  --line-strong: rgba(35, 38, 31, 0.18);
+  --focus: #23261f;
+
+  --card: #ffffff;
+  --card-ink: #23261f;
+  --card-label: #666b61;
+  --card-field: #eef0ea;
+  --card-rule: #dfe2d8;
+  --card-track: #e2e5dc;
+
+  --lichen: #535d2c;
+  --mist: #2f6b61;
+  --heather: #5a5590;
+  --fern: #2a6f35;
+  --tint-lichen: rgba(93, 104, 51, 0.1);
+  --edge-lichen: rgba(93, 104, 51, 0.3);
+  --tint-heather: rgba(90, 85, 144, 0.1);
+  --edge-heather: rgba(90, 85, 144, 0.3);
+  --tint-coral: rgba(155, 74, 46, 0.1);
+  --edge-coral: rgba(155, 74, 46, 0.32);
+  --tint-fern: rgba(42, 111, 53, 0.1);
+  --edge-fern: rgba(42, 111, 53, 0.3);
+
+  --panel-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 42%);
+  --primary-fill: linear-gradient(180deg, #2c3027 0%, #23261f 100%);
+  --primary-ink: #f2f3ef;
+  --world-light: radial-gradient(64% 52% at 27% 84%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 72%);
+  --guide-rule: rgba(35, 38, 31, 0.06);
+  --ground-scene: #e7e9e2;
+
+  /* Cluster colours, checked for colour-vision deficiency. Never put text on them,
+  and always name the cluster in text as well. */
+  --cluster-1: #2a78d6;
+  --cluster-2: #d75a22;
+  --cluster-3: #178f64;
   --cluster-4: #4a3aa7;
+  --cluster-other: #6b6f76;
 }
 
-/* Screen only: print always uses the light colours. */
+/* Sylva, the default on screen. */
 @media screen {
   :root.dark {
     color-scheme: dark;
-    --surface: #121417;
-    --paper: #1a1d21;
-    --ink: #eceef1;
-    --muted: #a4a9b2;
-    --wash: #23272c;
-    --line: #444a52;
-    --coral: #f08a78;
-    --desk: #1d302a;
-    --tray: #15241f;
-    --desk-line: #6f9488;
-    --cluster-4: #8577e0;
+    --surface: #383b34;
+    --paper: #282d24;
+    --ink: #e3e4e3;
+    --muted: #c7c9c5;
+    --wash: #2a2f26;
+    --line: #5a5e55;
+    --coral: #e3a58a;
+    --desk: #2f332b;
+    --tray: #23271f;
+    --desk-line: #90918d;
+    --desk-ink: #f2f3ef;
+
+    --ink-bright: #ffffff;
+    --prose: #d3d5d1;
+    --faint: #a0a29d;
+    --header: #2a2f26;
+    --panel: rgba(34, 40, 31, 0.86);
+    --panel-border: rgba(255, 255, 255, 0.11);
+    --overlay: rgba(255, 255, 255, 0.04);
+    --overlay-hover: rgba(255, 255, 255, 0.075);
+    --inset: rgba(20, 24, 17, 0.62);
+    --line-soft: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.14);
+    --focus: rgba(255, 255, 255, 0.55);
+
+    --card: #f2f3ef;
+    --card-ink: #23261f;
+    --card-label: #666b61;
+    --card-field: #e7e9e2;
+    --card-rule: #dfe2d8;
+    --card-track: #e2e5dc;
+
+    --lichen: #c9d3a8;
+    --mist: #a9c9c2;
+    --heather: #bdbbd8;
+    --fern: #9fd1a4;
+    --tint-lichen: rgba(201, 211, 168, 0.12);
+    --edge-lichen: rgba(201, 211, 168, 0.3);
+    --tint-heather: rgba(189, 187, 216, 0.12);
+    --edge-heather: rgba(189, 187, 216, 0.3);
+    --tint-coral: rgba(227, 165, 138, 0.08);
+    --edge-coral: rgba(227, 165, 138, 0.32);
+    --tint-fern: rgba(159, 209, 164, 0.12);
+    --edge-fern: rgba(159, 209, 164, 0.3);
+
+    --panel-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 42%);
+    --primary-fill: linear-gradient(180deg, #ffffff 0%, #e6e9df 100%);
+    --primary-ink: #23261f;
+    --world-light:
+      radial-gradient(64% 52% at 27% 84%, rgba(232, 238, 222, 0.085), rgba(232, 238, 222, 0) 72%),
+      radial-gradient(70% 60% at 92% 8%, rgba(24, 28, 20, 0.16), rgba(24, 28, 20, 0) 68%),
+      radial-gradient(72% 44% at 50% 117%, rgba(238, 243, 231, 0.2), rgba(238, 243, 231, 0.06) 52%, rgba(238, 243, 231, 0) 88%);
+    --ground-scene: #4a4d44;
+    --guide-rule: rgba(255, 255, 255, 0.05);
+
+    --cluster-1: #94c4ee;
+    --cluster-2: #e8915a;
+    --cluster-3: #e4ecb2;
+    --cluster-4: #9a8ae2;
+    --cluster-other: #a3a69e;
   }
 }
 
@@ -41,63 +139,208 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-wash: var(--wash);
+  --color-coral: var(--coral);
+  --color-desk: var(--desk);
+  --color-tray: var(--tray);
+  --color-desk-line: var(--desk-line);
+  --color-desk-ink: var(--desk-ink);
+  --color-ink-bright: var(--ink-bright);
+  --color-prose: var(--prose);
+  --color-faint: var(--faint);
+  --color-header: var(--header);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+  --color-overlay: var(--overlay);
+  --color-overlay-hover: var(--overlay-hover);
+  --color-inset: var(--inset);
+  --color-line-soft: var(--line-soft);
+  --color-line-strong: var(--line-strong);
+  --color-card: var(--card);
+  --color-card-ink: var(--card-ink);
+  --color-card-label: var(--card-label);
+  --color-card-field: var(--card-field);
+  --color-card-rule: var(--card-rule);
+  --color-card-track: var(--card-track);
+  --color-lichen: var(--lichen);
+  --color-mist: var(--mist);
+  --color-heather: var(--heather);
+  --color-fern: var(--fern);
+  --color-tint-lichen: var(--tint-lichen);
+  --color-edge-lichen: var(--edge-lichen);
+  --color-tint-heather: var(--tint-heather);
+  --color-edge-heather: var(--edge-heather);
+  --color-tint-coral: var(--tint-coral);
+  --color-edge-coral: var(--edge-coral);
+  --color-tint-fern: var(--tint-fern);
+  --color-edge-fern: var(--edge-fern);
+  --color-cluster-1: var(--cluster-1);
+  --color-cluster-2: var(--cluster-2);
+  --color-cluster-3: var(--cluster-3);
+  --color-cluster-4: var(--cluster-4);
+  --color-cluster-other: var(--cluster-other);
   --color-rule: var(--line);
   --color-line: var(--line);
   --color-accent: var(--ink);
   --color-accent-soft: var(--wash);
   /* Errors and the "next step" cue. */
-  --color-coral: var(--coral);
   --color-coral-soft: var(--wash);
 
-  /* The workspace desk. */
-  --color-desk: var(--desk);
-  --color-tray: var(--tray);
-  --color-desk-line: var(--desk-line);
-  --color-desk-ink: var(--desk-ink);
+  --font-sans: var(--font-lexend), system-ui, sans-serif;
 
-  /* Cluster colors, validated for color-vision deficiency. Never put text on them,
-     and always name the cluster in text as well. */
-  --color-cluster-1: #2a78d6;
-  --color-cluster-2: #eb6834;
-  --color-cluster-3: #1baf7a;
-  --color-cluster-4: var(--cluster-4);
-  --color-cluster-other: #6b6f76;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-card: 36px;
+  --radius-pill: 999px;
+  --shadow-panel: 0 8px 22px rgb(10 14 8 / 0.3), inset 0 1px rgb(255 255 255 / 0.06);
+  --shadow-card: 0 30px 70px rgb(16 21 13 / 0.3);
+  --ease-sylva: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-sylva-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+/* In layers, so a utility on the same element still wins. */
+@layer components {
+  /* The workspace desk and tray. Screen only: print keeps Paper. */
+  @media screen {
+    .on-desk {
+      --color-cluster-1: var(--cluster-1);
+      --color-cluster-2: var(--cluster-2);
+      --color-cluster-3: var(--cluster-3);
+      --color-cluster-4: var(--cluster-4);
+      --color-cluster-other: var(--cluster-other);
+      color-scheme: dark;
+      --surface: #383b34;
+      --paper: #282d24;
+      --ink: #e3e4e3;
+      --muted: #c7c8c6;
+      --wash: #2a2f26;
+      --line: #5a5e55;
+      --coral: #e3a58a;
+      --ink-bright: #ffffff;
+      --prose: #c7c8c6;
+      --overlay: rgba(255, 255, 255, 0.04);
+      --overlay-hover: rgba(255, 255, 255, 0.075);
+      --inset: rgba(20, 24, 17, 0.62);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --focus: rgba(255, 255, 255, 0.55);
+      --lichen: #c9d3a8;
+      --mist: #a9c9c2;
+      --heather: #bdbbd8;
+      --fern: #9fd1a4;
+      --tint-lichen: rgba(201, 211, 168, 0.12);
+      --edge-lichen: rgba(201, 211, 168, 0.3);
+      --tint-heather: rgba(189, 187, 216, 0.12);
+      --edge-heather: rgba(189, 187, 216, 0.3);
+      --tint-coral: rgba(227, 165, 138, 0.08);
+      --edge-coral: rgba(227, 165, 138, 0.32);
+      --tint-fern: rgba(159, 209, 164, 0.12);
+      --edge-fern: rgba(159, 209, 164, 0.3);
+      --panel-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 42%);
+      --primary-fill: linear-gradient(180deg, #ffffff 0%, #e6e9df 100%);
+      --primary-ink: #23261f;
+      --cluster-1: #94c4ee;
+      --cluster-2: #e8915a;
+      --cluster-3: #e4ecb2;
+      --cluster-4: #9a8ae2;
+      --cluster-other: #a3a69e;
+    }
+  }
 
-  /* Corners stay small. */
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
+  /* A cream surface (dialog, held card, next step): its contents take dark text in both themes. */
+  .on-cream {
+    --cluster-1: #2a78d6;
+    --cluster-2: #d75a22;
+    --cluster-3: #178f64;
+    --cluster-4: #4a3aa7;
+    --cluster-other: #6b6f76;
+    --color-cluster-1: var(--cluster-1);
+    --color-cluster-2: var(--cluster-2);
+    --color-cluster-3: var(--cluster-3);
+    --color-cluster-4: var(--cluster-4);
+    --color-cluster-other: var(--cluster-other);
+    color-scheme: light;
+    --surface: var(--card);
+    --paper: var(--card);
+    --wash: var(--card-field);
+    --ink: var(--card-ink);
+    --ink-bright: var(--card-ink);
+    --muted: #5a5f54;
+    --prose: #4d5247;
+    --line: var(--card-rule);
+    --line-soft: var(--card-rule);
+    --line-strong: rgba(35, 38, 31, 0.18);
+    --overlay: rgba(35, 38, 31, 0.04);
+    --overlay-hover: rgba(35, 38, 31, 0.07);
+    --focus: rgba(28, 34, 22, 0.9);
+    --coral: #9b4a2e;
+    --lichen: #535d2c;
+    --heather: #5a5590;
+    --fern: #2a6f35;
+    --primary-fill: linear-gradient(180deg, #2c3027 0%, #23261f 100%);
+    --primary-ink: #f2f3ef;
+    background-color: var(--card);
+    color: var(--ink);
+  }
+
+  /* Materials. */
+  .panel-surface {
+    background: var(--panel-sheen), var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgb(10 14 8 / 0.3), inset 0 1px rgb(255 255 255 / 0.06);
+  }
+  :root:not(.dark) .panel-surface {
+    box-shadow: 0 2px 10px rgb(35 38 31 / 0.06);
+  }
+  /* The current or main thing: a cream plate on Sylva, an ink one on Paper and on cream. */
+  .lit {
+    background-color: var(--ink);
+    background-image: var(--primary-fill);
+    color: var(--primary-ink);
+  }
+  .lit:focus-visible {
+    outline-color: var(--primary-ink);
+    outline-offset: -4px;
+  }
+}
+
+/* Keeps a focused control out from under the sticky header. */
+html {
+  scroll-padding-top: 4rem;
 }
 
 body {
   background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 300;
 }
 
-h1,
-h2,
-h3 {
-  font-weight: 700;
-  text-wrap: balance;
-}
+/* In the base layer, so utilities and the component classes can still adjust it. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
 
-h1 {
-  font-weight: 800;
-  letter-spacing: -0.015em;
-}
+  h1 {
+    font-weight: 300;
+  }
 
-/* Idea text is the team's own and may be one long word: break it rather than push the page sideways. */
-p,
-li,
-li span,
-dd,
-h1,
-h2,
-h3 {
-  overflow-wrap: anywhere;
+  /* Idea text is the team's own and may be one long word: break it rather than push the page sideways. */
+  p,
+  li,
+  li span,
+  dd,
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+  }
 }
 
 /* Tabular figures in this face also widen the full stop ("1 ."), so markers use the normal ones. */
@@ -105,21 +348,24 @@ h3 {
   font-variant-numeric: normal;
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
+/* In the base layer, so utilities and the component classes can still adjust it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* On the desk the ring is light; cards on it use their own ink. */
+  .on-desk :focus-visible {
+    outline-color: var(--color-desk-ink);
+  }
+
+  .on-desk .on-card :focus-visible {
+    outline-color: var(--focus);
+  }
 }
 
-/* On the desk the ring is white; white cards on it keep the ink ring. */
-.on-desk :focus-visible {
-  outline-color: var(--color-desk-ink);
-}
-
-.on-desk .on-card :focus-visible {
-  outline-color: var(--color-ink);
-}
-
-/* A card being carried: it follows the pointer, tilted, with a hard shadow. */
+/* A card being carried: it follows the pointer, tilted and lifted. */
 .held-card {
   position: relative;
   z-index: 50;
@@ -127,11 +373,7 @@ h3 {
   translate: var(--held-x) var(--held-y);
   rotate: 2deg;
   scale: 1.03;
-  box-shadow: 8px 8px 0 rgb(16 17 20 / 0.45);
-}
-
-:root.dark .held-card {
-  box-shadow: 8px 8px 0 rgb(0 0 0 / 0.7);
+  box-shadow: 0 30px 70px rgb(16 21 13 / 0.36);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -148,6 +390,9 @@ h3 {
 }
 
 @media print {
+  .panel-surface {
+    box-shadow: none;
+  }
   /* Legend dots and tags carry meaning through colour; browsers drop backgrounds by default. */
   * {
     -webkit-print-color-adjust: exact;

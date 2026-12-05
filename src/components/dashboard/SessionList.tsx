@@ -3,7 +3,7 @@
 import { ChartScatter, Lightbulb, Shapes, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Button, EmptyState, STAGE_LABEL, Tag, buttonClass } from "@/components/ui";
+import { Button, EmptyState, MetricTile, STAGE_LABEL, Tag, buttonClass } from "@/components/ui";
 import { Modal } from "@/components/ui/dialog";
 import { sessionHref } from "@/lib/routes";
 import { useAppStore } from "@/store";
@@ -19,14 +19,14 @@ const HOW_STEPS: { icon: LucideIcon; text: string }[] = [
 
 function HowItWorks() {
   return (
-    <section aria-label="How a session works" className="border-2 border-ink bg-surface p-3">
-      <h2 className="text-sm font-semibold">How a session works</h2>
+    <section aria-label="How a session works" className="panel-surface p-4">
+      <h2 className="text-sm font-medium">How a session works</h2>
       <ol className="mt-2 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
         {HOW_STEPS.map(({ icon: Icon, text }, i) => (
           <li key={text} className="flex items-center gap-2">
-            <span aria-hidden className="relative flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-surface">
+            <span aria-hidden className="relative flex size-9 shrink-0 items-center justify-center rounded-full border border-line-strong bg-overlay text-lichen">
               <Icon className="size-4" />
-              <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-coral text-[10px] font-bold">{i + 1}</span>
+              <span className="absolute -right-1 -top-1 flex size-4 items-center justify-center rounded-full bg-coral text-[10px] font-medium text-surface">{i + 1}</span>
             </span>
             {text}
           </li>
@@ -40,9 +40,9 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
   const step = Math.max(1, SESSION_STAGES.indexOf(session.currentStage) + 1);
   const submitted = session.participants.filter((p) => p.participationStatus === "submitted").length;
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-4">
+    <li className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border border-line-soft bg-overlay px-4 py-3.5 hover:bg-overlay-hover">
       <div className="min-w-0 flex-1">
-        <h3 className="break-words text-xl">
+        <h3 className="break-words text-[17px] text-ink-bright">
           <Link href={sessionHref(session)} className="hover:underline">{session.title}</Link>
         </h3>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
@@ -51,7 +51,7 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
             Step {step} of {SESSION_STAGES.length} · {STAGE_LABEL[session.currentStage] ?? "Unknown step"}
             <span aria-hidden className="flex gap-0.5">
               {SESSION_STAGES.map((stage, i) => (
-                <span key={stage} className={`h-1.5 w-4 ${i < step ? "bg-ink" : "bg-line"}`} />
+                <span key={stage} className={`h-1.5 w-4 rounded-pill ${i < step ? "bg-lichen" : "bg-line"}`} />
               ))}
             </span>
           </span>
@@ -75,8 +75,8 @@ function SessionCard({ session, onDelete }: { session: ThinkingSession; onDelete
 function Group({ title, sessions, onDelete }: { title: string; sessions: ThinkingSession[]; onDelete: (session: ThinkingSession) => void }) {
   if (sessions.length === 0) return null;
   return (
-    <section aria-label={title} className="border-t-2 border-ink pt-3">
-      <h2 className="text-lg font-semibold">{title}</h2>
+    <section aria-label={title} className="panel-surface p-4 sm:p-5">
+      <h2 className="text-lg font-medium">{title}</h2>
       <ul>
         {sessions.map((session) => <SessionCard key={session.id} session={session} onDelete={() => onDelete(session)} />)}
       </ul>
@@ -97,8 +97,16 @@ export function SessionList() {
   const recent = sessions.filter((s) => s.status !== "active");
 
   return (
-    <div className="space-y-8">
-      <HowItWorks />
+    <div className="space-y-6">
+      <div className="grid gap-4 sm:grid-cols-3">
+        <MetricTile
+          label="Sessions"
+          value={sessions.length}
+          detail={`${sessions.filter((s) => s.isDemo).length} demo, ${sessions.filter((s) => !s.isDemo).length} of yours`}
+        />
+        <MetricTile label="Ideas recorded" value={sessions.reduce((n, s) => n + s.ideas.length, 0)} detail="Across all sessions" />
+        <MetricTile label="In progress" value={active.length} detail="Not yet finished" />
+      </div>
       {sessions.every((s) => s.isDemo) && (
         <EmptyState
           title="No sessions of your own yet"
@@ -109,6 +117,7 @@ export function SessionList() {
       )}
       <Group title="Active sessions" sessions={active} onDelete={setDeleting} />
       <Group title="Recent sessions" sessions={recent} onDelete={setDeleting} />
+      <HowItWorks />
 
       <Modal open={deleting !== null} onClose={() => setDeleting(null)} title="Delete this session?">
         {deleting && (

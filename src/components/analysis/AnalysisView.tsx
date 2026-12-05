@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useCurrentSession } from "@/components/shell/SessionFrame";
 import {
-  Button, DemoDataBanner, EmptyState, MetricTile, OriginTag, Panel, SNAPSHOT_LABEL, Segmented, buttonClass,
+  Button, DemoDataBanner, EmptyState, MetricTile, OriginTag, Panel, SNAPSHOT_LABEL, Segmented, Tag, buttonClass,
 } from "@/components/ui";
 import { NextStep } from "@/components/ui/NextStep";
 import { Drawer } from "@/components/ui/dialog";
@@ -83,7 +83,7 @@ export function AnalysisView() {
       <DemoDataBanner isDemo={session.isDemo} />
 
       <div className="space-y-3">
-        <h2 aria-live="polite" className="max-w-3xl text-[1.625rem] font-extrabold leading-tight sm:text-[2.5rem]">
+        <h2 aria-live="polite" className="max-w-3xl text-[1.625rem] font-light leading-tight tracking-tight text-ink-bright sm:text-[2.5rem]">
           {headline(session, snapshot)}
         </h2>
         {!snapshot.directions && (
@@ -91,41 +91,13 @@ export function AnalysisView() {
             group ideas into themes in the workspace. Directions, shares and what disappeared are counted from themes.
           </NextStep>
         )}
-        <div className="no-print flex flex-wrap items-center gap-2">
-          {stages.length > 1 ? (
-            <>
-              <Segmented
-                label="Stage"
-                value={stage}
-                onChange={(value) => {
-                  setPlaying(false);
-                  setPicked(value);
-                }}
-                options={stages.map((value) => ({ value, label: SNAPSHOT_LABEL[value] }))}
-              />
-              <Button
-                onClick={() => {
-                  if (!playing) setPicked(stages[0]);
-                  setPlaying(!playing);
-                }}
-              >
-                {playing ? "Stop" : "Step through stages"}
-              </Button>
-            </>
-          ) : (
-            <p className="text-sm text-muted">Only the starting ideas exist so far. Comparisons appear after exploration.</p>
-          )}
-          <Button variant="quiet" onClick={() => setMethodOpen(true)}>
-            How this is computed
-          </Button>
-        </div>
         {snapshot.directions && (
           <div className="no-print text-sm text-muted">
-            <p className="font-semibold text-ink">How to read this</p>
+            <p className="font-medium text-ink">How to read this</p>
             <ol className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
-              {["Start with the headline", "Follow each starting idea in the threads", "Check What disappeared at the bottom"].map((text, i) => (
+              {["Start with the headline", "Compare the map with the directions", "Check What disappeared, then follow the threads below"].map((text, i) => (
                 <li key={text} className="flex items-center gap-2">
-                  <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-surface">{i + 1}</span>
+                  <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-full border border-line-strong text-xs text-lichen">{i + 1}</span>
                   {text}
                 </li>
               ))}
@@ -134,12 +106,41 @@ export function AnalysisView() {
         )}
       </div>
 
-      <Panel title="Where each starting idea went">
-        <Threads session={session} stage={stage} onSelect={setSelectedId} />
-      </Panel>
-
       <div className="grid items-start gap-4 lg:grid-cols-12">
-        <Panel title="Idea map" className="lg:col-span-7">
+        <Panel
+          title="Idea map"
+          className="lg:col-span-8"
+          action={
+            <div className="no-print flex max-w-full flex-wrap items-center gap-2">
+              {stages.length > 1 ? (
+                <>
+                  <Segmented
+                    label="Stage"
+                    value={stage}
+                    onChange={(value) => {
+                      setPlaying(false);
+                      setPicked(value);
+                    }}
+                    options={stages.map((value) => ({ value, label: SNAPSHOT_LABEL[value] }))}
+                  />
+                  <Button
+                    onClick={() => {
+                      if (!playing) setPicked(stages[0]);
+                      setPlaying(!playing);
+                    }}
+                  >
+                    {playing ? "Stop" : "Step through stages"}
+                  </Button>
+                </>
+              ) : (
+                <p className="text-sm text-muted">Only the starting ideas exist so far. Comparisons appear after exploration.</p>
+              )}
+              <Button variant="quiet" onClick={() => setMethodOpen(true)}>
+                How this is computed
+              </Button>
+            </div>
+          }
+        >
           {hasMap ? (
             <IdeaMap session={session} stage={stage} selectedId={shownSelected?.id} onSelect={setSelectedId} />
           ) : (
@@ -163,7 +164,7 @@ export function AnalysisView() {
             )}
           </div>
         </Panel>
-        <Panel title="Directions" className="lg:col-span-5">
+        <Panel title="Directions" className="lg:col-span-4" action={<Tag>{SNAPSHOT_LABEL[stage]}</Tag>}>
           <Directions
             session={session}
             snapshot={snapshot}
@@ -176,22 +177,25 @@ export function AnalysisView() {
       </div>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <MetricTile label="Starting directions represented" value={directions(snapshot)} detail={was(directions(start), diff(snapshot.directions?.represented ?? null, start.directions?.represented ?? null))} />
-        <MetricTile label="Largest direction" value={share(snapshot.topClusterShare)} detail={was(share(start.topClusterShare), diff(snapshot.topClusterShare, start.topClusterShare))} />
+        <MetricTile label="Starting directions represented" value={directions(snapshot)} meter={snapshot.directions && snapshot.directions.represented / snapshot.directions.total} detail={was(directions(start), diff(snapshot.directions?.represented ?? null, start.directions?.represented ?? null))} />
+        <MetricTile label="Largest direction" value={share(snapshot.topClusterShare)} meter={snapshot.topClusterShare} detail={was(share(start.topClusterShare), diff(snapshot.topClusterShare, start.topClusterShare))} />
         <MetricTile
           label="Evenness across remaining directions"
           value={evennessText(snapshot.evenness)}
+          meter={evenVal(snapshot)}
           detail={<>{was(evennessText(start.evenness), diff(evenVal(snapshot), evenVal(start)))} Ignores directions that are gone.</>}
         />
         <MetricTile
           label="Starting ideas retained"
           value={snapshot.retention ? `${snapshot.retention.retained} of ${snapshot.retention.total}` : "—"}
+          meter={snapshot.retention && snapshot.retention.retained / snapshot.retention.total}
           detail="Counts an idea that lives on in a changed form."
         />
         {session.aiZone && (
           <MetricTile
             label="Ideas inside the AI default zone"
             value={share(snapshot.aiOverlap)}
+            meter={snapshot.aiOverlap}
             detail={<>{was(share(start.aiOverlap), diff(snapshot.aiOverlap, start.aiOverlap))} The zone is illustrative.</>}
           />
         )}
@@ -206,8 +210,43 @@ export function AnalysisView() {
 
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <WhatChanged session={session} stage={stage} />
-        <WhatDisappeared session={session} snapshot={snapshot} />
+        <Panel title="Indicators">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-line text-left text-muted">
+                <th scope="col" className="py-1.5 pr-2 font-medium">Indicator</th>
+                <th scope="col" className="py-1.5 pr-2 text-right font-medium">{SNAPSHOT_LABEL.baseline}</th>
+                {compare && <th scope="col" className="py-1.5 text-right font-medium">{SNAPSHOT_LABEL[stage]}</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {(
+                [
+                  ["Directions kept", directions],
+                  ["Share of the largest", (s) => share(s.topClusterShare)],
+                  ["Evenness", (s) => evennessText(s.evenness)],
+                  ["Inside the AI zone", (s) => share(s.aiOverlap)],
+                ] as [string, (s: typeof snapshot) => string][]
+              ).map(([label, value]) => (
+                <tr key={label} className="border-b border-line-soft">
+                  <th scope="row" className="py-1.5 pr-2 text-left font-normal">{label}</th>
+                  <td className="py-1.5 pr-2 text-right tabular-nums">{value(start)}</td>
+                  {compare && <td className="py-1.5 text-right tabular-nums">{value(snapshot)}</td>}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-sm text-muted">
+            Convergence is not always a problem. These indicators show where it happened so the team can decide.
+          </p>
+        </Panel>
       </div>
+
+      <WhatDisappeared session={session} snapshot={snapshot} />
+
+      <Panel title="Where each starting idea went">
+        <Threads session={session} stage={stage} onSelect={setSelectedId} />
+      </Panel>
 
       {snapshot.directions && (
         <NextStep

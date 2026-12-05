@@ -1,0 +1,373 @@
+/* DivergeOS · Sylva — component styles.
+   Lifted from Tessera's globals.css and its hero document, renamed dv-*, and pointed at
+   tokens.css. Values that need an alpha of a token (badge tints, sheens) live here, per theme. */
+
+:root, [data-theme="sylva"] {
+  --panel-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 42%);
+  --primary-fill: linear-gradient(180deg, #ffffff 0%, #e6e9df 100%);
+  --primary-fill-hover: linear-gradient(180deg, #ffffff 0%, #f2f3ef 100%);
+  --tint-lichen: rgba(201, 211, 168, 0.12); --edge-lichen: rgba(201, 211, 168, 0.3);
+  --tint-moss: rgba(238, 242, 227, 0.12);   --edge-moss: rgba(238, 242, 227, 0.32);
+  --tint-mist: rgba(169, 201, 194, 0.12);   --edge-mist: rgba(169, 201, 194, 0.3);
+  --tint-heather: rgba(189, 187, 216, 0.12); --edge-heather: rgba(189, 187, 216, 0.3);
+  --tint-clay: rgba(227, 165, 138, 0.12);   --edge-clay: rgba(227, 165, 138, 0.32);
+  --tint-fern: rgba(159, 209, 164, 0.12);   --edge-fern: rgba(159, 209, 164, 0.3);
+  --world-light:
+    radial-gradient(64% 52% at 27% 84%, rgba(232, 238, 222, 0.085) 0%, rgba(232, 238, 222, 0) 72%),
+    radial-gradient(70% 60% at 92% 8%, rgba(24, 28, 20, 0.16) 0%, rgba(24, 28, 20, 0) 68%),
+    radial-gradient(72% 44% at 50% 117%, rgba(238, 243, 231, 0.3) 0%, rgba(238, 243, 231, 0.08) 52%, rgba(238, 243, 231, 0) 88%);
+  --guide-rule: rgba(255, 255, 255, 0.05);
+}
+[data-theme="paper"] {
+  --panel-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 42%);
+  --primary-fill: linear-gradient(180deg, #2c3027 0%, #23261f 100%);
+  --primary-fill-hover: linear-gradient(180deg, #353a2f 0%, #2c3027 100%);
+  --tint-lichen: rgba(93, 104, 51, 0.1);  --edge-lichen: rgba(93, 104, 51, 0.3);
+  --tint-moss: rgba(60, 68, 53, 0.08);    --edge-moss: rgba(60, 68, 53, 0.28);
+  --tint-mist: rgba(47, 107, 97, 0.1);    --edge-mist: rgba(47, 107, 97, 0.3);
+  --tint-heather: rgba(90, 85, 144, 0.1); --edge-heather: rgba(90, 85, 144, 0.3);
+  --tint-clay: rgba(155, 74, 46, 0.1);    --edge-clay: rgba(155, 74, 46, 0.32);
+  --tint-fern: rgba(42, 111, 53, 0.1);    --edge-fern: rgba(42, 111, 53, 0.3);
+  --world-light:
+    radial-gradient(64% 52% at 27% 84%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(72% 44% at 50% 117%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 88%);
+  --guide-rule: rgba(35, 38, 31, 0.06);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4 { font-weight: 400; letter-spacing: -0.01em; margin: 0; color: var(--ink-bright); }
+p { margin: 0; }
+code, pre { font-family: var(--font-mono); }
+:focus-visible { outline: 2px solid var(--line-focus); outline-offset: 2px; }
+.dv-pad { padding: var(--space-4); }
+.dv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.dv-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.dv-dim { color: var(--dim); }
+.dv-faint-icon { color: var(--faint); }
+.dv-world-bg { background: var(--world-light), var(--ground-scene); }
+.dv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Surfaces ─────────────────────────────────────────────────────────── */
+.dv-panel {
+  background: var(--panel-sheen), var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  padding: 18px 20px;
+}
+.dv-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+.dv-panel-title { font-size: 17px; font-weight: 500; color: var(--ink-bright); display: flex; align-items: center; gap: 8px; }
+.dv-surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.dv-surface:hover { background: var(--surface-hover); border-color: var(--line-strong); }
+.dv-inset { background: var(--inset); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+
+/* ── Buttons (app): Sylva's frosted plate, as a pill ──────────────────── */
+.dv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  min-height: 36px; padding: 0.5rem 1rem;
+  font: 400 12.8px/1.2 var(--font-sans); letter-spacing: 0.01em;
+  border-radius: var(--radius-pill); border: 1px solid var(--line-strong);
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.4s var(--ease-out);
+}
+.dv-btn:active:not(:disabled) { transform: scale(0.97); }
+.dv-btn:disabled { cursor: not-allowed; opacity: 0.55; }
+.dv-btn svg { width: 15px; height: 15px; }
+.dv-btn-primary { color: var(--card-ink); background: var(--primary-fill); border-color: rgba(255, 255, 255, 0.9); box-shadow: var(--shadow-btn-primary); }
+.dv-btn-primary:hover:not(:disabled) { background: var(--primary-fill-hover); box-shadow: 0 8px 24px rgba(10, 14, 8, 0.34), inset 0 -1px rgba(35, 38, 31, 0.12); }
+[data-theme="paper"] .dv-btn-primary { color: var(--card); border-color: var(--card-ink); }
+.dv-btn-secondary { color: var(--ink); background: var(--panel-sheen), var(--surface-hover); }
+.dv-btn-secondary:hover:not(:disabled) { color: var(--ink-bright); border-color: var(--line-focus); }
+.dv-btn-quiet { color: var(--ink); background: transparent; border-color: transparent; }
+.dv-btn-quiet:hover:not(:disabled) { color: var(--ink-bright); background: var(--surface-hover); }
+.dv-btn-danger { color: var(--clay); background: var(--tint-clay); border-color: var(--edge-clay); }
+.dv-btn-danger:hover:not(:disabled) { background: var(--edge-clay); }
+.dv-btn-sm { min-height: 28px; padding: 5px 10px; font-size: 11.5px; }
+
+/* ── Pills (landing): the hero's button family ────────────────────────── */
+.dv-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.8rem 1.45rem; border-radius: var(--radius-pill); border: 1px solid transparent;
+  font: 400 15px/1 var(--font-sans); text-decoration: none; cursor: pointer;
+  transition: transform 0.35s var(--ease-out), background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.35s var(--ease);
+}
+.dv-pill:active { transform: scale(0.97); }
+.dv-pill-cream { background: var(--card); color: var(--card-ink); font-weight: 500; box-shadow: var(--shadow-pill); }
+.dv-pill-cream:hover { background: var(--knob); transform: translateY(-2px); box-shadow: 0 16px 34px rgba(16, 21, 13, 0.36); }
+.dv-pill-ghost { background: rgba(34, 40, 31, 0.5); border-color: rgba(255, 255, 255, 0.14); color: #ffffff; }
+.dv-pill-ghost:hover { background: rgba(34, 40, 31, 0.72); border-color: rgba(255, 255, 255, 0.32); }
+.dv-pill-ink { background: var(--card-ink); color: var(--card); font-weight: 500; }
+.dv-pill-ink:hover { background: #353a2f; }
+.dv-pill-small { padding: 0.5rem 0.95rem; font-size: 12.8px; }
+.dv-pill svg { width: 16px; height: 16px; flex: none; }
+
+/* ── Badges ───────────────────────────────────────────────────────────── */
+.dv-badge {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  padding: 0.14rem 0.55rem; border-radius: var(--radius-pill); border: 1px solid var(--line-strong);
+  font: 400 10.5px/1.5 var(--font-sans); letter-spacing: 0.02em; color: var(--dim); background: var(--surface);
+  white-space: nowrap;
+}
+.dv-badge svg { width: 12px; height: 12px; }
+.dv-badge-lichen { color: var(--lichen); background: var(--tint-lichen); border-color: var(--edge-lichen); }
+.dv-badge-moss { color: var(--moss); background: var(--tint-moss); border-color: var(--edge-moss); }
+.dv-badge-mist { color: var(--mist); background: var(--tint-mist); border-color: var(--edge-mist); }
+.dv-badge-heather { color: var(--heather); background: var(--tint-heather); border-color: var(--edge-heather); }
+.dv-badge-clay { color: var(--clay); background: var(--tint-clay); border-color: var(--edge-clay); }
+.dv-badge-fern { color: var(--fern); background: var(--tint-fern); border-color: var(--edge-fern); }
+.dv-badge-dashed { border-style: dashed; }
+.dv-badge-solid-ai { color: var(--card-ink); background: var(--heather); border-color: var(--heather); }
+
+/* ── Dock: Sylva's floating capsule (session tabs) ────────────────────── */
+.dv-dock {
+  display: inline-flex; gap: 3px; max-width: 100%; padding: 5px; overflow-x: auto; scrollbar-width: none;
+  border-radius: var(--radius-dock); border: 1px solid var(--panel-border);
+  background: var(--panel-sheen), var(--panel); box-shadow: var(--shadow-panel);
+}
+.dv-dock::-webkit-scrollbar { display: none; }
+.dv-dock-tab {
+  display: inline-flex; align-items: center; gap: 0.5rem; height: 36px; padding: 0 0.8rem;
+  font: 300 12.8px/1 var(--font-sans); color: var(--dim);
+  background: var(--surface); border: 1px solid transparent; border-radius: var(--radius-tile);
+  cursor: pointer; white-space: nowrap; text-decoration: none; transform-origin: 50% 0;
+  transition: color 0.3s var(--ease), background 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.45s var(--ease-out);
+}
+.dv-dock-tab svg { width: 14px; height: 14px; opacity: 0.8; }
+.dv-dock-tab:hover { color: var(--ink-bright); background: var(--surface-hover); transform: scale(1.06); }
+.dv-dock-tab[aria-current="page"] { color: var(--card-ink); background: var(--card); border-color: var(--card); box-shadow: var(--shadow-tile-active); font-weight: 400; }
+.dv-dock-tab[aria-current="page"] .dv-badge { color: var(--card-ink); background: rgba(35, 38, 31, 0.08); border-color: rgba(35, 38, 31, 0.18); }
+.dv-dock-tab[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+.dv-dock-mark {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none;
+  border-radius: var(--radius-tile); background: #eef1e7; color: #23261f;
+}
+.dv-dock-mark svg { width: 58%; height: 58%; }
+.dv-dock-hero .dv-dock-tab { font-size: 11px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.dv-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1.75rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 60%), var(--header);
+  box-shadow: var(--shadow-header); border-bottom: 1px solid var(--line);
+}
+.dv-header-brand { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+.dv-header-name { font-size: 16.8px; font-weight: 400; color: var(--ink-bright); }
+.dv-header-sub { font-size: 11.5px; color: var(--dim); }
+.dv-header-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.dv-header-divider { width: 1px; align-self: stretch; background: var(--line-subtle); margin: 0 4px; }
+
+/* ── Stage bar (new: Tessera had no stepper) ──────────────────────────── */
+.dv-stages { display: flex; gap: 3px; padding: 5px; list-style: none; margin: 0; overflow-x: auto;
+  border-radius: var(--radius-dock); border: 1px solid var(--panel-border); background: var(--panel-sheen), var(--panel); box-shadow: var(--shadow-panel); }
+.dv-stage { flex: none; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px 6px 8px;
+  border: 1px solid transparent; border-radius: var(--radius-tile); background: var(--surface); color: var(--dim); font: inherit; text-align: left; cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+.dv-stage:hover { background: var(--surface-hover); color: var(--ink-bright); }
+.dv-stage-num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none;
+  font-size: 11px; font-weight: 400; letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line-strong); color: var(--dim); }
+.dv-stage-num svg { width: 14px; height: 14px; }
+.dv-stage-name { display: block; font-size: 12.8px; font-weight: 400; color: inherit; }
+.dv-stage-hint { display: block; font-size: 11px; color: var(--dim); margin-top: 2px; }
+.dv-stage[data-state="done"] .dv-stage-num { border-color: var(--edge-fern); background: var(--tint-fern); color: var(--fern); }
+.dv-stage[aria-current="step"] { background: var(--card); border-color: var(--card); color: var(--card-ink); box-shadow: var(--shadow-tile-active); }
+.dv-stage[aria-current="step"] .dv-stage-num { background: var(--card-ink); border-color: var(--card-ink); color: var(--card); }
+.dv-stage[aria-current="step"] .dv-stage-hint { color: var(--card-label); }
+
+/* ── Segmented: the sign-in card's lit tile ───────────────────────────── */
+.dv-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--card-track); }
+.dv-seg button { border: 0; background: transparent; padding: 0.5rem 0.95rem; border-radius: var(--radius-pill);
+  font: 400 13.6px/1 var(--font-sans); color: var(--card-label); cursor: pointer; white-space: nowrap;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease); }
+.dv-seg button:hover { color: var(--card-ink); }
+.dv-seg button[aria-pressed="true"] { background: var(--card); color: var(--card-ink); font-weight: 500; box-shadow: 0 2px 8px rgba(16, 21, 13, 0.12); }
+.dv-seg :focus-visible { outline-color: rgba(28, 34, 22, 0.9); }
+.dv-seg-dark { background: var(--inset); border: 1px solid var(--line); }
+.dv-seg-dark button { color: var(--dim); }
+.dv-seg-dark button:hover { color: var(--ink-bright); }
+
+/* ── Fields ───────────────────────────────────────────────────────────── */
+.dv-field { display: flex; flex-direction: column; gap: 6px; font-size: 12.8px; color: var(--dim); }
+.dv-field-hint { font-size: 11.5px; color: var(--dim); }
+.dv-input, .dv-select, .dv-textarea {
+  width: 100%; padding: 10px 12px; border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong); background: var(--inset); color: var(--ink-bright);
+  font: 300 14px/1.4 var(--font-sans);
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.dv-input::placeholder, .dv-textarea::placeholder { color: var(--dim); }
+.dv-input:focus-visible, .dv-select:focus-visible, .dv-textarea:focus-visible { outline: none; border-color: var(--line-focus); }
+.dv-field-error { font-size: 12.8px; color: var(--clay); }
+/* on a cream card */
+.dv-card .dv-field { color: var(--card-label); }
+.dv-card .dv-input, .dv-card .dv-select, .dv-card .dv-textarea { border-color: var(--card-rule); border-radius: var(--radius-dock); background: var(--card-field); color: var(--card-ink); padding: 0.75rem 0.95rem; }
+.dv-card .dv-input:focus-visible, .dv-card .dv-textarea:focus-visible { border-color: #8d9484; background: #eef0ea; }
+.dv-card .dv-field-error { color: #9b4a2e; }
+
+/* ── Cream card (modal, sign-in, hero cards) ──────────────────────────── */
+.dv-card { background: var(--card); color: var(--card-ink); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-8); display: flex; flex-direction: column; gap: 1rem; }
+.dv-card h2, .dv-card h3 { color: var(--card-ink); }
+.dv-card-title { font-size: 25.6px; font-weight: 400; letter-spacing: -0.02em; }
+.dv-card-lede { color: var(--card-label); font-size: 14.7px; line-height: 1.5; }
+.dv-card-label { font-size: 15.5px; font-weight: 300; color: var(--card-label); }
+.dv-card-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+.dv-card :focus-visible { outline-color: rgba(28, 34, 22, 0.9); }
+.dv-knob { display: grid; place-items: center; width: 54px; height: 54px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--knob); color: #3f453a; box-shadow: var(--shadow-knob); transition: transform 0.5s var(--ease-out), background 0.4s var(--ease); }
+.dv-knob svg { width: 19px; height: 19px; }
+.dv-knob:hover { transform: scale(1.1) rotate(8deg); background: #ffffff; }
+.dv-hero-card { position: relative; width: 330px; padding: 14px 14px 26px; border-radius: var(--radius-hero); background: var(--card); box-shadow: var(--shadow-card); transition: box-shadow 0.8s var(--ease); }
+.dv-hero-card:hover { box-shadow: var(--shadow-card-hover); }
+.dv-hero-figure { height: 122px; border-radius: var(--radius-figure); background: #263025; overflow: hidden; margin-bottom: 18px; }
+.dv-hero-card .dv-card-label, .dv-hero-card h3 { padding: 0 24px; }
+.dv-hero-card h3 { color: var(--card-ink); margin-top: 6px; font-size: 26px; line-height: 27px; font-weight: 400; letter-spacing: -0.5px; max-width: 220px; }
+.dv-hero-card .dv-knob { position: absolute; right: 20px; bottom: 20px; }
+
+/* ── Callouts ─────────────────────────────────────────────────────────── */
+.dv-next { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 10px 12px 10px 10px;
+  border-radius: var(--radius-pill); background: var(--card); color: var(--card-ink); box-shadow: var(--shadow-pill); }
+.dv-next-knob { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--card-ink); color: var(--card); }
+.dv-next-knob svg { width: 16px; height: 16px; }
+.dv-next p { flex: 1; min-width: 12rem; font-size: 14px; }
+.dv-next strong { font-weight: 500; }
+.dv-demo-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 10px 14px;
+  border-radius: var(--radius-md); background: var(--inset); border: 1px solid var(--line); font-size: 13px; color: var(--ink); line-height: 1.5; }
+.dv-demo-note strong { font-weight: 500; color: var(--ink-bright); }
+.dv-ok, .dv-error { padding: 10px 12px; border-radius: var(--radius-sm); font-size: 14px; }
+.dv-ok { color: var(--fern); background: var(--tint-fern); border: 1px solid var(--edge-fern); }
+.dv-error { color: var(--clay); background: var(--tint-clay); border: 1px solid var(--edge-clay); }
+
+/* ── Empty state ──────────────────────────────────────────────────────── */
+.dv-empty { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; text-align: center; padding: 2.5rem 1.5rem;
+  border: 1px dashed var(--line-strong); border-radius: var(--radius-dock); }
+.dv-empty-mark { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 0.4rem; border-radius: var(--radius-md);
+  background: var(--card); color: var(--card-ink); box-shadow: 0 10px 26px rgba(16, 21, 13, 0.3); }
+.dv-empty-mark svg { width: 20px; height: 20px; }
+.dv-empty h3 { font-size: 17px; font-weight: 400; }
+.dv-empty p { max-width: 28rem; font-size: 13.6px; color: var(--dim); }
+
+/* ── Metric tile (admin KPI card) ─────────────────────────────────────── */
+.dv-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+.dv-kpi { padding: 1rem 1.2rem; border-radius: var(--radius-md); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-panel);
+  display: flex; flex-direction: column; gap: 0.35rem; transition: transform 0.15s ease, border-color 0.15s ease; }
+.dv-kpi:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.dv-kpi-label { font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px; }
+.dv-kpi-val { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink-bright); font-variant-numeric: tabular-nums; }
+.dv-kpi-detail { font-size: 12.8px; color: var(--dim); }
+.dv-meter { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 4px; }
+.dv-meter > i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--lichen), var(--fern)); }
+
+/* ── Idea card (workspace) ────────────────────────────────────────────── */
+.dv-idea { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; max-width: 300px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); cursor: grab;
+  transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease-out); }
+.dv-idea:hover { background: var(--surface-hover); border-color: var(--line-strong); }
+.dv-idea-text { font-size: 14.4px; line-height: 1.45; color: var(--ink-bright); }
+.dv-idea-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--dim); }
+.dv-idea[data-held="true"] { cursor: grabbing; background: var(--card); color: var(--card-ink); border-color: var(--card); transform: rotate(1.5deg) scale(1.03); box-shadow: var(--shadow-card-hover); }
+.dv-idea[data-held="true"] .dv-idea-text { color: var(--card-ink); }
+.dv-idea[data-held="true"] .dv-idea-meta { color: var(--card-label); }
+.dv-idea[data-held="true"] .dv-badge { color: var(--card-ink); background: rgba(35, 38, 31, 0.06); border-color: rgba(35, 38, 31, 0.2); }
+.dv-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--ground); }
+
+/* ── Idea map stage (graph stage) ─────────────────────────────────────── */
+.dv-stage-map { position: relative; height: 300px; overflow: hidden; border-radius: var(--radius-dock); border: 1px solid var(--line);
+  background:
+    radial-gradient(72% 60% at 50% 115%, rgba(238, 243, 231, 0.06) 0%, rgba(238, 243, 231, 0) 75%),
+    var(--inset);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.05); }
+.dv-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.dv-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.6rem; font: 300 11px/1.6 var(--font-sans);
+  color: var(--ink); border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--surface); }
+button.dv-chip { cursor: pointer; transition: background 0.3s var(--ease), border-color 0.3s var(--ease); }
+button.dv-chip:hover { background: var(--surface-hover); border-color: var(--line-strong); }
+
+/* ── World backdrop (behind every page but print) ─────────────────────── */
+.dv-world { position: relative; overflow: hidden; background: var(--world-light), var(--ground-scene); }
+.dv-world-guides i { position: absolute; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, transparent 0%, var(--guide-rule) 14%, var(--guide-rule) 80%, transparent 100%); }
+.dv-world-guides i:nth-child(1) { left: 25.3%; }
+.dv-world-guides i:nth-child(2) { left: 46.75%; }
+.dv-world-guides i:nth-child(3) { left: 68.2%; }
+.dv-ghost { position: absolute; left: 6px; bottom: -0.2em; font-weight: 400; line-height: 0.78; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.055); white-space: nowrap; user-select: none; pointer-events: none; }
+[data-theme="paper"] .dv-ghost { color: rgba(35, 38, 31, 0.05); }
+
+/* ── Field guide (landing and report prose) ───────────────────────────── */
+.dv-kicker { font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--lichen); }
+.dv-display { margin-top: 0.6rem; font-size: 108px; font-weight: 300; line-height: 0.98; letter-spacing: -0.035em; color: var(--ink-bright); }
+.dv-lead { margin-top: 1.5rem; max-width: 44rem; font-size: 21.6px; line-height: 1.6; color: var(--prose); }
+.dv-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.dv-guide-section { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 40rem); gap: 2.5rem; padding: 2.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.09); }
+[data-theme="paper"] .dv-guide-section { border-top-color: var(--card-rule); }
+.dv-guide-index { display: block; font-size: 12.5px; letter-spacing: 0.2em; color: var(--lichen); font-variant-numeric: tabular-nums; }
+.dv-guide-rail h2 { margin-top: 0.6rem; font-size: 32px; font-weight: 300; line-height: 1.15; letter-spacing: -0.02em; }
+.dv-guide-body > * + * { margin-top: 1.1rem; }
+.dv-guide-body p { color: var(--prose); line-height: 1.7; }
+.dv-guide-body a { color: var(--moss); text-decoration: underline; text-decoration-color: var(--edge-lichen); text-underline-offset: 3px; }
+.dv-guide-body a:hover { text-decoration-color: var(--moss); }
+.dv-guide-body code { padding: 0.1rem 0.35rem; border-radius: 6px; background: var(--inset); color: var(--mist); font-size: 0.88em; }
+.dv-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+.dv-list li { position: relative; padding-left: 1.4rem; color: var(--prose); line-height: 1.6; }
+.dv-list li::before { content: ''; position: absolute; left: 0.2rem; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--lichen); box-shadow: 0 0 10px var(--edge-lichen); }
+.dv-code { padding: 1rem 1.2rem; border-radius: 16px; background: var(--inset); border: 1px solid var(--line); overflow-x: auto; color: var(--lichen); font: 400 14px/1.6 var(--font-mono); }
+
+/* ── Specimen card: one cream sheet holding grouped lists ─────────────── */
+.dv-specimen { columns: 14rem; column-gap: 2.25rem; padding: 2rem 2.2rem; border-radius: 40px; background: var(--card); color: var(--card-ink); box-shadow: var(--shadow-card); }
+.dv-specimen-group { break-inside: avoid; padding-bottom: 1.6rem; }
+.dv-specimen-group h3 { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--card-label); padding-bottom: 0.6rem; border-bottom: 1px solid var(--card-rule); }
+.dv-specimen-group ul { list-style: none; padding: 0; margin: 0.7rem 0 0; display: flex; flex-direction: column; gap: 0.4rem; font-size: 14px; color: #3c4435; }
+
+/* ── Trail: links as a ruled list, not a row of boxes ─────────────────── */
+.dv-trail { list-style: none; padding: 0; margin: 0; max-width: 40rem; border-top: 1px solid var(--line-strong); }
+.dv-trail a { display: grid; grid-template-columns: auto 6.5rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 1.05rem 0.25rem;
+  border-bottom: 1px solid var(--line-strong); color: var(--ink-bright); text-decoration: none;
+  transition: padding 0.35s var(--ease-out), background 0.3s var(--ease); }
+.dv-trail a:hover, .dv-trail a:focus-visible { padding-left: 0.85rem; background: linear-gradient(90deg, var(--tint-lichen), transparent); }
+.dv-trail-icon { color: var(--lichen); width: 18px; height: 18px; }
+.dv-trail-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.dv-trail-detail { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-trail-arrow { color: var(--faint); width: 16px; height: 16px; transition: transform 0.35s var(--ease-out), color 0.25s var(--ease); }
+.dv-trail a:hover .dv-trail-arrow { color: var(--moss); transform: translate(3px, -3px); }
+
+/* ── Table ────────────────────────────────────────────────────────────── */
+.dv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dv-table th { text-align: left; padding: 0.6rem 0.8rem; color: var(--dim); font-weight: 400; border-bottom: 1px solid var(--line-strong); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.dv-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); color: var(--ink); font-variant-numeric: tabular-nums; }
+.dv-table tr:hover td { background: var(--surface); }
+
+/* ── Paper theme: the current thing flips to ink, since white on cream barely shows ── */
+[data-theme="paper"] .dv-pill-ghost { background: transparent; color: var(--card-ink); border-color: var(--line-strong); }
+[data-theme="paper"] .dv-pill-ghost:hover { background: var(--surface-hover); border-color: var(--line-focus); }
+[data-theme="paper"] .dv-dock-tab[aria-current="page"],
+[data-theme="paper"] .dv-stage[aria-current="step"] { background: var(--card-ink); border-color: var(--card-ink); color: var(--card); }
+[data-theme="paper"] .dv-stage[aria-current="step"] .dv-stage-hint { color: #c7c8c6; }
+[data-theme="paper"] .dv-stage[aria-current="step"] .dv-stage-num { background: var(--card); border-color: var(--card); color: var(--card-ink); }
+[data-theme="paper"] .dv-dock-tab[aria-current="page"] .dv-badge { color: var(--card); background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
+[data-theme="paper"] .dv-dock-mark { background: var(--card-ink); color: var(--card); }
+[data-theme="paper"] .dv-badge-solid-ai { color: #ffffff; }
+[data-theme="paper"] .dv-seg button[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--card-rule), 0 2px 8px rgba(16, 21, 13, 0.12); }
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes dv-pulse { 0% { box-shadow: 0 0 0 0 var(--edge-fern); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.dv-live { width: 8px; height: 8px; border-radius: 50%; background: var(--fern); animation: dv-pulse 2s infinite ease-out; display: inline-block; flex: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .dv-dock-tab:hover, .dv-btn:active, .dv-pill:active, .dv-knob:hover, .dv-idea[data-held="true"] { transform: none; }
+}

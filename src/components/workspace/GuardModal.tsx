@@ -46,7 +46,7 @@ export function GuardModal({ session, previewId, error, onAccept, onClose }: {
           </p>
           <section aria-label="Current idea">
             <h3 className="text-sm text-muted">Your idea now</h3>
-            <p className="font-semibold">{current.title}</p>
+            <p className="font-medium">{current.title}</p>
             <p className="mt-1 text-sm text-muted">{current.description}</p>
           </section>
           {current.preserved && (
@@ -59,8 +59,8 @@ export function GuardModal({ session, previewId, error, onAccept, onClose }: {
             const effect = previewGuardChoice(session, preview.id, choice);
             const { idea } = preview[choice];
             return (
-              <section key={choice} aria-label={TITLE[choice]} className="border-t-2 border-ink pt-3">
-                <h3 className="font-semibold">{TITLE[choice]}</h3>
+              <section key={choice} aria-label={TITLE[choice]} className={`rounded-lg border p-4 ${choice === "divergent" ? "border-ink" : "border-line-strong"}`}>
+                <h3 className="font-medium">{TITLE[choice]}</h3>
                 <p className="mt-1 flex flex-wrap items-center gap-1.5">
                   <span className="font-medium">{idea.title}</span>
                   <OriginTag origin={idea.originType} />

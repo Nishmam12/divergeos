@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="sylva">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New session | DivergeOS</title>
+<link rel="icon" href="assets/divergeos-mark-sylva.svg">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/components.css"><link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<div class="world-fixed" aria-hidden="true"><div class="dv-world"><div class="dv-world-guides"><i></i><i></i><i></i></div><div class="world-floor"></div></div></div>
+<div class="shell">
+  <div data-app-header="new"></div>
+  <main class="page" style="max-width:1120px">
+    <div class="grid-12" style="align-items:center;min-height:70vh">
+      <div class="span-7">
+        <p class="dv-kicker">New session</p>
+        <h1 class="page-title" style="margin-top:.6rem;max-width:11ch">Start with what people think alone.</h1>
+        <p class="page-lead">Everyone writes ideas on their own first. Nobody sees anyone else's until independent thinking ends.</p>
+      </div>
+      <div class="span-5">
+        <form class="dv-card" id="f" novalidate>
+          <h2 class="dv-card-title">Set up the session</h2>
+          <p class="dv-card-lede">You can change everything except the problem once ideas arrive.</p>
+          <div class="dv-seg" role="group" aria-label="Session type"><button type="button" aria-pressed="true">Live team</button><button type="button" aria-pressed="false">Try alone</button></div>
+          <label class="dv-field">Session name<input class="dv-input" id="name" placeholder="Campus food waste"><span class="dv-field-error" id="err" hidden>Give the session a name.</span></label>
+          <label class="dv-field">Problem statement<textarea class="dv-textarea" rows="3" placeholder="How might we…"></textarea></label>
+          <label class="dv-field">Team size<select class="dv-select"><option>3 people</option><option selected>5 people</option><option>8 people</option></select><span class="dv-field-hint">1 to 12. You are added first.</span></label>
+          <button class="dv-pill dv-pill-ink" type="submit" style="width:100%;margin-top:4px">Create session</button>
+          <p class="dv-ok" id="ok" hidden></p>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+<script>
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('name').value.trim();
+    document.getElementById('err').hidden = !!v;
+    var ok = document.getElementById('ok');
+    ok.hidden = !v;
+    if (v) ok.textContent = 'Preview only: “' + v + '” would be created and opened here.';
+  });
+</script>
+</body>
+</html>

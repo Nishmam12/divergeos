@@ -34,6 +34,7 @@ describe.each(Object.entries(themes))('%s colour tokens', (_, theme) => {
   it.each([
     ['ink', 'surface'], ['muted', 'surface'], ['muted', 'wash'], ['coral', 'surface'],
     ['surface', 'ink'], ['desk-ink', 'tray'], ['desk-ink', 'desk'],
+    ['card-ink', 'card'], ['card-label', 'card'], ['prose', 'surface'], ['muted', 'paper'], ['coral', 'paper'],
   ])('%s on %s is readable text', (text, background) => {
     expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);
   });

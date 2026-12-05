@@ -67,12 +67,12 @@ export function IdeaDetail({ session, visible, ideaId, onSelect, onClose }: {
           </dl>
 
           <section aria-label="Lineage">
-            <h3 className="text-base font-semibold">Lineage</h3>
+            <h3 className="text-base font-medium">Lineage</h3>
             {cameFrom.length === 0 && became.length === 0 && (
               <p className="mt-1 text-sm text-muted">No changes yet. This idea is as it was first written.</p>
             )}
             {cameFrom.map((e) => (
-              <div key={e.id} className="mt-3 border-l-4 border-line pl-3 text-sm">
+              <div key={e.id} className="mt-3 border-l-2 border-line-strong pl-3 text-sm">
                 <p className="font-medium">{e.changeType === "revive" ? "Brought back from" : "Came from"}</p>
                 <ul className="mt-1 space-y-1">
                   {e.sourceIdeaIds.map((id) => <li key={id}>{link(id)}</li>)}
@@ -83,7 +83,7 @@ export function IdeaDetail({ session, visible, ideaId, onSelect, onClose }: {
               </div>
             ))}
             {became.map((e) => (
-              <div key={e.id} className="mt-3 border-l-4 border-line pl-3 text-sm">
+              <div key={e.id} className="mt-3 border-l-2 border-line-strong pl-3 text-sm">
                 <p className="font-medium">{e.resultingIdeaId === null ? "Set aside" : e.changeType === "revive" ? "Brought back as" : "Became"}</p>
                 {e.resultingIdeaId !== null && <p className="mt-1">{link(e.resultingIdeaId)}</p>}
                 <p className="mt-2 text-muted">

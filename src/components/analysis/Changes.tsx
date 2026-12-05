@@ -100,7 +100,7 @@ export function WhatDisappeared({ session, snapshot }: { session: ThinkingSessio
         <div className="space-y-4 text-sm">
           {gapIdeaIds.length > 0 && (
             <div>
-              <h3 className="flex items-center gap-1.5 font-semibold">
+              <h3 className="flex items-center gap-1.5 font-medium">
                 <CircleOff aria-hidden className="size-4 text-coral" />
                 No longer represented
               </h3>
@@ -123,7 +123,7 @@ export function WhatDisappeared({ session, snapshot }: { session: ThinkingSessio
           )}
           {absorbedIdeaIds.length > 0 && (
             <div>
-              <h3 className="flex items-center gap-1.5 font-semibold">
+              <h3 className="flex items-center gap-1.5 font-medium">
                 <GitMerge aria-hidden className="size-4" />
                 Survives only inside another direction
               </h3>

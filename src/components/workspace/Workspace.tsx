@@ -57,7 +57,7 @@ import {
 
 type Editing = { mode: "add" } | { mode: "edit"; idea: Idea } | { mode: "merge" } | null;
 
-const selectClass = "mt-1 block min-h-10 rounded-md border-2 border-line bg-surface px-3 text-base sm:text-sm";
+const selectClass = "mt-1 block min-h-10 rounded-md border border-line-strong bg-wash px-3 text-base text-ink sm:text-sm";
 
 export function Workspace() {
   const { session, viewerId, setViewer, update } = useCurrentSession();
@@ -235,7 +235,7 @@ export function Workspace() {
 
   function nextStep(): { text: string; action?: React.ReactNode } {
     const open = (view: "analysis" | "interventions" | "report", label: string) => (
-      <Link href={sessionHref(session, view)} className={buttonClass("secondary")}>{label}</Link>
+      <Link href={sessionHref(session, view)} className={buttonClass("primary")}>{label}</Link>
     );
     switch (session.currentStage) {
       case "independent":
@@ -274,7 +274,6 @@ export function Workspace() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0 max-w-full space-y-2">
-          <p className="text-sm font-medium">Session step</p>
           <StageBar current={session.currentStage} onSelect={moveTo} locked={session.currentStage === "independent" ? [] : ["independent"]} />
           <p aria-live="polite" className="text-sm text-muted">{notice}</p>
         </div>
@@ -296,8 +295,8 @@ export function Workspace() {
       <NextStep action={next.action}>{next.text}</NextStep>
 
       {independent && (
-        <section aria-label="Independent thinking" className="border-t-2 border-ink pt-3">
-          <h2 className="text-lg font-semibold">Independent thinking</h2>
+        <section aria-label="Independent thinking" className="panel-surface p-4 sm:p-5">
+          <h2 className="text-lg font-medium">Independent thinking</h2>
           <p className="mt-1 text-muted">
             Write your own ideas first. Teammates&apos; ideas stay hidden until this step ends, so nobody anchors on them.
             In this prototype the teammates are simulated: use &ldquo;Viewing as&rdquo; to write for them.
@@ -309,7 +308,7 @@ export function Workspace() {
               return (
                 <li
                   key={p.id}
-                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border-2 px-3 text-sm font-semibold ${done ? "border-ink bg-ink text-surface" : "border-line bg-surface text-ink"} ${p.id === viewerId ? "outline-2 outline-offset-2 outline-coral" : ""}`}
+                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-sm ${done ? "border-edge-fern bg-tint-fern text-fern" : "border-line-strong bg-overlay text-ink"} ${p.id === viewerId ? "outline-2 outline-offset-2 outline-coral" : ""}`}
                 >
                   {done ? <CheckCircle2 aria-hidden className="size-4" /> : <Clock aria-hidden className="size-4" />}
                   {p.name}: {done ? "Submitted" : "Writing"}
@@ -331,11 +330,16 @@ export function Workspace() {
         </section>
       )}
 
-      <section aria-label="Ideas">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">
-            {independent ? `Ideas by ${viewer?.name ?? "you"}` : "Ideas"} ({ideas.length})
-          </h2>
+      <section aria-label="Ideas" className="panel-surface p-4 sm:p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg text-ink-bright">
+              {independent ? `Ideas by ${viewer?.name ?? "you"}` : "Ideas"} ({ideas.length})
+            </h2>
+            {!independent && (
+              <p className="text-[13px] text-muted">Select ideas to merge. Drag a card by its strip to move it to another theme.</p>
+            )}
+          </div>
           <div className="flex flex-wrap gap-3">
             {!independent && (
               <>
@@ -357,13 +361,6 @@ export function Workspace() {
             as a human edit.
           </p>
         )}
-        {!independent && (
-          <p className="mb-3 text-sm text-muted">
-            Diversity Guard previews an AI rewrite before you accept it. This prototype has one pre-written sample, on an idea
-            in the demo session; live Guard arrives in the build phase.
-          </p>
-        )}
-
         {ideas.length > 0 && (
           <div role="search" aria-label="Search and filter ideas" className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <label className="text-sm font-medium sm:col-span-2 lg:col-span-1">
@@ -429,6 +426,12 @@ export function Workspace() {
       </section>
 
       {!independent && <Tray session={session} ideas={aside} onBringBack={returnIdea} />}
+      {!independent && (
+        <p className="text-[13px] text-muted">
+          Diversity Guard previews an AI rewrite before you accept it. This prototype has one pre-written sample, on an idea in
+          the demo session; live Guard arrives in the build phase.
+        </p>
+      )}
 
       {held && <DropBar over={held.target?.kind === "tray"} hint={dropHint()} />}
 

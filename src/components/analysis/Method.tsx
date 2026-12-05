@@ -24,13 +24,13 @@ export function Method({ session }: { session: ThinkingSession }) {
       <dl className="space-y-3">
         {TERMS.map(([term, meaning]) => (
           <div key={term}>
-            <dt className="font-semibold">{term}</dt>
+            <dt className="font-medium">{term}</dt>
             <dd className="text-muted">{meaning}</dd>
           </div>
         ))}
         {zone && (
           <div>
-            <dt className="font-semibold">AI default zone</dt>
+            <dt className="font-medium">AI default zone</dt>
             <dd className="text-muted">
               Meant to show where generic AI answers to the same problem fall. The circle and these samples were written by hand to
               illustrate it:

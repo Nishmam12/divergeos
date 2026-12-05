@@ -1,8 +1,8 @@
 import { expect, test } from './fixtures';
 
-test('landing opens on the demo threads and can play them', async ({ page }) => {
+test('landing opens on the hero and can play the demo threads', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Eight ideas went in. Where did they go?');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Think together.Don’t think alike.');
   const stage = page.getByRole('group', { name: 'Stage' });
   await expect(stage.getByRole('button', { name: 'Final' })).toHaveAttribute('aria-pressed', 'true');
   // Visible at both widths: the narrow and wide pictures share the name.

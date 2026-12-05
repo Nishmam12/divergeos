@@ -7,7 +7,7 @@ import { DEMO, expect, test } from './fixtures';
 
 test('landing: sections, demo preview and its banner', async ({ page }) => {
   await page.goto('/');
-  for (const name of ['How a session works', 'What it gives a team', "Who it's for"]) {
+  for (const name of ['How a session runs', 'What it gives a team', "Who it's for"]) {
     await expect(page.getByRole('heading', { name })).toBeVisible();
   }
   await expect(page.getByText('Illustrative demo data.').first()).toBeVisible();
@@ -25,7 +25,7 @@ test('dashboard: lists the demo session and links to a new one', async ({ page }
 
 test('new session: the form fields are there', async ({ page }) => {
   await page.goto('/app/new/');
-  await expect(page.getByRole('heading', { level: 1, name: 'New session' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Start with what people think alone.' })).toBeVisible();
   for (const label of ['Title', 'Problem statement', 'Team size']) {
     await expect(page.getByLabel(label, { exact: false }).first()).toBeVisible();
   }

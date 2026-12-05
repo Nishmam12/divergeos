@@ -28,12 +28,12 @@ function Dialog({ open, onClose, title, children, className }: {
       onClose={onClose}
       // The content fills the dialog, so only a backdrop click targets the dialog itself.
       onClick={(event) => event.target === ref.current && ref.current.close()}
-      className={`border-2 border-ink bg-surface p-0 text-ink backdrop:bg-ink/50 ${className}`}
+      className={`on-cream border-0 p-0 shadow-card backdrop:bg-[rgb(16_21_13/0.55)] ${className}`}
     >
       {open && (
-        <div className="min-h-full p-5">
+        <div className="min-h-full p-5 sm:p-7">
           <header className="mb-4 flex items-start justify-between gap-3">
-            <h2 id={titleId} className="text-xl font-semibold">{title}</h2>
+            <h2 id={titleId} className="text-2xl">{title}</h2>
             <Button variant="quiet" onClick={() => ref.current?.close()}>Close</Button>
           </header>
           {children}
@@ -46,9 +46,9 @@ function Dialog({ open, onClose, title, children, className }: {
 type Props = { open: boolean; onClose: () => void; title: string; children: ReactNode };
 
 export const Modal = (props: Props) => (
-  <Dialog {...props} className="m-auto w-[min(36rem,calc(100vw-2rem))] max-h-[85vh] rounded-lg" />
+  <Dialog {...props} className="m-auto w-[min(36rem,calc(100vw-2rem))] max-h-[85vh] rounded-card" />
 );
 
 export const Drawer = (props: Props) => (
-  <Dialog {...props} className="my-0 mr-0 ml-auto h-dvh max-h-none w-[min(28rem,100vw)] border-y-0 border-r-0" />
+  <Dialog {...props} className="my-0 mr-0 ml-auto h-dvh max-h-none w-[min(28rem,100vw)] max-w-none rounded-l-card" />
 );

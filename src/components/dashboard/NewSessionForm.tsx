@@ -57,7 +57,8 @@ export function NewSessionForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="max-w-2xl space-y-5">
+    <form onSubmit={submit} noValidate className="on-cream space-y-4 rounded-card p-5 shadow-card sm:p-8">
+      <h2 className="text-[1.6rem]">Set up the session</h2>
       <div>
         <Field label="Title">
           <input type="text" required maxLength={LIMITS.title} className={inputClass} {...bind("title")} />

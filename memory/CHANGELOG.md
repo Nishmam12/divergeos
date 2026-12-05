@@ -1,7 +1,10 @@
 # Changelog
 
+- 2026-12-05 DV-26: Sylva prototype match on branch `nishmam/DV-26-sylva-6` (PR #48, merged to `main`, not published): film hero, pollen, forest backdrop, field guide, prototype layout on all app screens. No new dependencies.
+
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-05 · nishmam · DV-26 Sylva restyle on branches, PRs #42 to #47 (draft, stacked, not merged, not published). npm ci; test 170/170; typecheck, lint, rule gate, build OK; e2e 69 passed, 5 skipped. Screens scanned for contrast and overflow in both themes at 1366, 390 and 375 px; Opus review: layered-style, contrast, drawer-width and held-card strip findings fixed; held-card selection ring left. Independent stage scanned too; reduced motion removes the held-card tilt.
 - 2026-12-04 · afnan · DV-10 deck checked against https://divergeos.vercel.app (e8ad2a3): screenshots retaken, identical to the deck's (only 4 anti-aliased pixels differ); slide 10 now says 69 browser tests (e2e 69 passed, 5 skipped); claims.md synced. PDF text differs from the old one only on that line; slide 10 rendered and checked.
 - 2026-12-04 · afnan · Silent demo take committed as `docs/video/divergeos-demo-dv11.mp4` at Afnan's request.
 - 2026-12-04 · afnan · DV-11 take re-recorded from https://divergeos.vercel.app (e8ad2a3): recorder passed; H.264 1366x768, 83.96 s; contact sheet checked. Recorder default URL now Vercel. Voiceover still to record.
