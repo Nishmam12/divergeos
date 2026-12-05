@@ -31,12 +31,12 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 - **Notes / blockers:** Tests must run from PowerShell on Windows; Git Bash gives "no tests".
 
 ### Afnan (Member 3)
-- **Status:** ACTIVE
-- **Task ID:** DV-28 webpage fixes from the 2026-12-05 audit (two-tab save, dialog close/scroll, saved-data checks, accessibility, minor UI). No protected paths.
+- **Status:** REVIEW
+- **Task ID:** DV-28 webpage fixes, PR #51 (6fcc7e9), waiting for the lead's review and merge
 - **Branch:** afnan/DV-28-web-fixes
-- **Claimed areas (paths):** src/store/**, src/components/ui/**, src/components/sylva/**, src/components/landing/**, src/components/shell/**, src/components/dashboard/**, src/components/workspace/Workspace.tsx, src/app/globals.css, src/app/sylva.css, tests/e2e/**
-- **Started / last update (UTC):** 2026-12-05 10:15
-- **Notes / blockers:** protected-path findings (stale park reason, author drop, edited originals and coverage) left for Nishmam.
+- **Claimed areas (paths):**
+- **Started / last update (UTC):** 2026-12-05 10:40
+- **Notes / blockers:** protected-path findings for the lead in docs/handover/DV-28_PROTECTED_FINDINGS.md (on the PR branch).
 
 Status values: `ACTIVE`, `PAUSED` (claim kept), `IDLE` (no claim), `REVIEW` (waiting on review/merge), `DONE` (merged; note the sha and the next task).
 
