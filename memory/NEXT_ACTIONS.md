@@ -1,6 +1,6 @@
 # Next Actions
 
-**DV-32 (2026-12-05):** Sylva-styled deck and video on `afnan/DV-32-sylva-pitch` (stacked on DV-31 / PR #56; merge #56 first). Submission steps from DV-31 apply to these files.
+**DV-32 (2026-12-05):** Sylva-styled deck and video on `afnan/DV-32-sylva-pitch` (merged to main via PRs #56 and #57, 60f365a). Submission steps from DV-31 apply to these files.
 
 **DV-31 (2026-12-05):** deck and video now say SDG 4.4 and team men-in-the-middle. **[Team, due Dec 5]** record the voiceover from `docs/video/PITCH_SCRIPT.md` (human voice, or an AI voice with a visible label) and mux it onto `docs/video/divergeos-pitch-silent.mp4`; upload unlisted to YouTube; upload `docs/deck/DivergeOS-pitch.pdf` to Google Drive with "anyone with the link can view".
 
