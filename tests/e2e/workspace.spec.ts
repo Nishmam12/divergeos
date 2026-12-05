@@ -134,6 +134,14 @@ test.describe('dragging a card by its strip', () => {
     await expect(page.getByRole('region', { name: 'Ideas' })).toContainText(PLATFORM);
   });
 
+  test('losing window focus puts it back', async ({ page }) => {
+    await carry(page, MICRO, () => column(page, 'Faculty access'));
+    await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+    await expect(bar(page)).toBeHidden();
+    await page.mouse.up();
+    await expect(column(page, 'New project formats')).toContainText(MICRO);
+  });
+
   test('Escape puts it back', async ({ page }) => {
     await carry(page, MICRO, () => column(page, 'Faculty access'));
     await page.keyboard.press('Escape');
@@ -183,4 +191,22 @@ test('a text selection released on the backdrop keeps the dialog and its draft',
   await page.mouse.up();
   await expect(dialog).toBeVisible();
   await expect(title).toHaveValue('A draft worth keeping');
+});
+
+test('an idea set aside, brought back and set aside again in one stage shows its return in the picture', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-1366', 'the wide picture holds the line controls');
+  const setAside = async () => {
+    await page.getByRole('button', { name: `Set aside ${MICRO}`, exact: true }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Set aside', exact: true }).click();
+  };
+  await setAside();
+  await page.getByRole('button', { name: `Bring back ${MICRO}`, exact: true }).click();
+  await setAside();
+  await page.goto(`${DEMO}/analysis/`);
+  const line = page
+    .getByRole('group', { name: 'Where each starting idea went' })
+    .filter({ visible: true })
+    .getByRole('button', { name: /set aside, brought back and set aside again/ });
+  await expect(line).toHaveCount(1);
+  await expect(line.locator('path[stroke-dasharray]')).toHaveCount(1);
 });

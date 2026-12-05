@@ -41,6 +41,7 @@ import {
   EMPTY_IDEA,
   NO_FILTER,
   REASON_LIMIT,
+  deleteDraft,
   deskColumns,
   editIdea,
   filterIdeas,
@@ -181,9 +182,20 @@ export function Workspace() {
 
   function returnIdea(idea: Idea) {
     const id = newId("i");
+    const next = bringBack(session, idea.id, { id, evolutionId: newId("e"), timestamp: now() });
+    if (next === session) return setNotice(`"${idea.title}" can't be brought back any more.`);
     refocus.current = `[data-card="${CSS.escape(id)}"] button`;
-    update((s) => bringBack(s, idea.id, { id, evolutionId: newId("e"), timestamp: now() }));
+    update(() => next);
     setNotice(`Brought back "${idea.title}".`);
+  }
+
+  function removeDraft(idea: Idea) {
+    const next = deleteDraft(session, idea.id);
+    if (next === session) return setFormError("This idea can no longer be deleted.");
+    refocus.current = "[data-add-idea]";
+    update(() => next);
+    close();
+    setNotice(`Deleted "${idea.title}".`);
   }
 
   // Dragging only repeats what the buttons and selects already do.
@@ -259,7 +271,7 @@ export function Workspace() {
           return {
             text:
               "Group ideas into themes. The analysis compares themes, so ungrouped ideas don't count as a direction yet." +
-              (session.clusters.length > 0 ? " Use Move or mark on a card, or drag it by its coloured strip, to put it in a theme." : ""),
+              (session.clusters.length > 0 ? " Use the tag button on a card, or drag it by its coloured strip, to put it in a theme." : ""),
             action: session.clusters.length > 0 ? undefined : <Button variant="primary" onClick={() => setThemeOpen(true)}>Create a theme</Button>,
           };
         }
@@ -358,7 +370,7 @@ export function Workspace() {
                 </Button>
               </>
             )}
-            <Button variant="primary" disabled={locked} onClick={() => { setFormError(undefined); setEditing({ mode: "add" }); }}>
+            <Button data-add-idea variant="primary" disabled={locked} onClick={() => { setFormError(undefined); setEditing({ mode: "add" }); }}>
               <Plus aria-hidden className="size-4" />Add an idea
             </Button>
           </div>
@@ -471,6 +483,14 @@ export function Workspace() {
               onSubmit={save}
               onCancel={close}
             />
+            {editing.mode === "edit" && independent && (
+              <div className="mt-4 border-t border-line-soft pt-3">
+                <Button variant="quiet" className="text-coral!" onClick={() => removeDraft(editing.idea)}>
+                  Delete this draft
+                </Button>
+                <p className="mt-1 text-sm text-muted">Drafts can be deleted until independent thinking ends. Later, set an idea aside instead.</p>
+              </div>
+            )}
           </>
         )}
       </Modal>

@@ -71,6 +71,21 @@ export function editIdea(session: ThinkingSession, idea: Idea, fields: IdeaField
   return next === session ? { kind: "refused" } : { kind: "changed", session: next };
 }
 
+/**
+ * Deletes a first draft outright. Only during independent thinking, and only while nothing refers to the idea:
+ * after that, ideas leave through "set aside" so the history keeps them.
+ */
+export function deleteDraft(session: ThinkingSession, ideaId: string): ThinkingSession {
+  if (session.currentStage !== "independent" || session.snapshotStage !== "baseline") return session;
+  if (!session.ideas.some((i) => i.id === ideaId)) return session;
+  const referenced =
+    session.evolutions.some((e) => e.sourceIdeaIds.includes(ideaId) || e.resultingIdeaId === ideaId) ||
+    session.comments.some((c) => c.ideaId === ideaId) ||
+    session.guardPreviews.some((p) => p.ideaId === ideaId) ||
+    session.interventions.some((i) => i.relatedIdeaIds.includes(ideaId));
+  return referenced ? session : { ...session, ideas: session.ideas.filter((i) => i.id !== ideaId) };
+}
+
 export const REASON_LIMIT = 200;
 export const KEPT_REASON = "Stop keeping this idea first.";
 

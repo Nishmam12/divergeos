@@ -383,7 +383,8 @@ body {
   translate: var(--held-x) var(--held-y);
   rotate: 2deg;
   scale: 1.03;
-  box-shadow: 0 30px 70px rgb(16 21 13 / 0.36);
+  /* Keeps a selected card's ring (Tailwind draws rings as a box-shadow too). */
+  box-shadow: var(--tw-ring-shadow, 0 0 #0000), 0 30px 70px rgb(16 21 13 / 0.36);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -443,4 +444,10 @@ body {
 }
 .draw-line {
   animation: draw-line 600ms ease-out;
+}
+
+/* A field's edge must stand 3:1 against what is behind it (WCAG 1.4.11); --line-strong is too faint for that.
+   Mixed from the scope's own ink, so it holds on the dark page, on cards and in print. Unlayered, so it beats utilities; focus keeps its own border. */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"]), select, textarea):not(:focus) {
+  border-color: color-mix(in srgb, var(--ink) 55%, transparent);
 }
