@@ -314,6 +314,7 @@ body {
   background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-weight: 300;
 }
 
 /* In the base layer, so utilities and the component classes can still adjust it. */

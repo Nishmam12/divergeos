@@ -49,6 +49,7 @@
   .hero-stat > svg { width: calc(30 * var(--u)); height: calc(30 * var(--u)); color: var(--faint); flex: none; }
   .hero-stat-a { left: calc(1250 * var(--u)); top: calc(216 * var(--u)); }
   .hero-stat-b { left: calc(1346 * var(--u)); top: calc(326 * var(--u)); }
+  .hero-sample { position: absolute; left: calc(1250 * var(--u)); top: calc(400 * var(--u)); padding: 2px 10px; border-radius: 999px; background: rgb(20 24 17 / 0.72); color: #f2f3ef; font-size: max(11px, calc(12 * var(--u))); }
 
   .hero-card { position: absolute; padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(30 * var(--u)); border-radius: calc(46 * var(--u)); background: var(--card); box-shadow: var(--shadow-card); }
   .hero-card-a { left: calc(890 * var(--u)); top: calc(200 * var(--u)); width: calc(330 * var(--u)); }
@@ -68,6 +69,7 @@
   .hero-play span { display: grid; place-items: center; width: calc(78 * var(--u)); height: calc(78 * var(--u)); min-width: 40px; min-height: 40px; border-radius: 50%; color: #fff; background: rgba(10, 12, 10, 0.5); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.13); }
   .hero-play svg { width: 40%; height: 40%; fill: currentColor; }
   .hero-scroll { position: absolute; left: calc(846 * var(--u)); top: calc(690 * var(--u)); display: flex; align-items: center; gap: 12px; writing-mode: vertical-rl; font-size: 11px; letter-spacing: 4.4px; text-transform: uppercase; color: var(--prose); }
+  :root.dark .hero-scroll { padding: 10px 3px; border-radius: 999px; background: rgb(16 20 13 / 0.72); color: #f2f3ef; }
   .hero-scroll i { width: 1px; height: 56px; background: var(--line-strong); }
 
   .understory { position: relative; height: clamp(260px, 38vw, 560px); margin-bottom: calc(-1 * clamp(170px, 24vw, 360px)); background: url("/sylva/film/understory.webp") center top / cover no-repeat; filter: brightness(0.62) saturate(0.92); mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.75) 35%, transparent 100%); }
@@ -84,7 +86,7 @@
     .hero-card h2 { max-width: 250px; font-size: 24px; line-height: 26px; padding: 0 20px; }
     .hero-card-b p { padding-top: 12px; }
     .hero-figure, .hero-card-b .hero-figure { height: 130px; border-radius: 30px; }
-    .hero-play, .hero-scroll, .hero-stat, .hero-guide, .hero-ghost, .hero-nav a:not(.hero-mark) svg { display: none; }
+    .hero-play, .hero-scroll, .hero-stat, .hero-guide, .hero-ghost, .hero-nav a:not(.hero-mark) svg, .hero-sample { display: none; }
     .hero-nav a:not(.hero-mark) { padding: 0 0.55rem; letter-spacing: 0.6px; }
   }
 

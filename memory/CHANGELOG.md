@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-05 DV-26: Sylva prototype match on branch `nishmam/DV-26-sylva-6` (PR #48, draft, not merged or published): film hero, pollen, forest backdrop, field guide, prototype layout on all app screens. No new dependencies.
+
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
 - 2026-12-05 · nishmam · DV-26 Sylva restyle on branches, PRs #42 to #47 (draft, stacked, not merged, not published). npm ci; test 170/170; typecheck, lint, rule gate, build OK; e2e 69 passed, 5 skipped. Screens scanned for contrast and overflow in both themes at 1366, 390 and 375 px; Opus review: layered-style, contrast, drawer-width and held-card strip findings fixed; held-card selection ring left. Independent stage scanned too; reduced motion removes the held-card tilt.

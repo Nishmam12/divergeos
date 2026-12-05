@@ -72,4 +72,6 @@ The lead found that the first pass recoloured the old screens instead of matchin
 - Control names were mostly kept, so the browser tests and the DV-11 recorder selectors still apply. Test changes: landing h1, new-session h1, "How a session runs". The recorder itself was not re-run.
 - The take, deck screenshots and pitch render show the old look and need re-shooting.
 - Merge: retarget the PR for `-6` to `main` and merge once; it holds the whole stack.
-- Not done: scroll reveal; contrast over the film and backdrop was not measured.
+- Contrast measured against rendered pixels at 1440 px, both themes, seven screens, first viewport only: nothing under 4.5:1 (3:1 for large text) after two fixes.
+- Still different from the prototype: workspace keeps "Viewing as", the search and filter row, card action icons and status tags; the analysis keeps five tiles, its own headline, a square map, and the threads and "What disappeared" panels; scroll reveal is not ported.
+- DV-11 recorder: beat 1 clicks "Play the session", which is now far below the hero, so the take would jump-scroll. `scripts/video/**` is claimed by Afnan.

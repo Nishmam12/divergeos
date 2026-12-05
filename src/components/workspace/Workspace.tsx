@@ -274,7 +274,6 @@ export function Workspace() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0 max-w-full space-y-2">
-          <p className="text-sm font-medium">Session step</p>
           <StageBar current={session.currentStage} onSelect={moveTo} locked={session.currentStage === "independent" ? [] : ["independent"]} />
           <p aria-live="polite" className="text-sm text-muted">{notice}</p>
         </div>

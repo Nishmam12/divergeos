@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { headline } from "@/components/analysis/model";
 import { Threads } from "@/components/threads/Threads";
-import { Button, SNAPSHOT_LABEL, Segmented, buttonClass } from "@/components/ui";
+import { Button, DemoDataBanner, SNAPSHOT_LABEL, Segmented, buttonClass } from "@/components/ui";
 import { demoSession } from "@/data/demo";
 import { analyze, availableStages } from "@/lib/metrics";
 import { sessionHref } from "@/lib/routes";
@@ -35,6 +35,7 @@ export function ThreadsHero() {
       </div>
 
       <div className="mt-6 space-y-4">
+        <DemoDataBanner isDemo={demoSession.isDemo} />
         <div className="flex flex-wrap items-center gap-2">
           <Segmented
             label="Stage"

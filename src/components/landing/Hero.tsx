@@ -54,6 +54,7 @@ export function Hero() {
               <div><dt>Directions kept</dt><dd>{end.represented} of {end.total}</dd></div>
             </dl>
           )}
+          <p className="hero-sample">Sample session · illustrative demo data</p>
           <article className="hero-card hero-card-a">
             <div className="hero-figure">
               <svg viewBox="0 0 300 122" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
