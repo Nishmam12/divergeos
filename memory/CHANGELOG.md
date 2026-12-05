@@ -4,6 +4,7 @@
 
 Newest first. One line per meaningful change: date (UTC), who, what, evidence.
 
+- 2026-12-05 · nishmam · DV-27 smooth scroll (Lenis wheel glide, in-page links glide, off under reduced motion) and light mode removed (always dark on screen; light palette kept for print), on `nishmam/DV-27-smooth-scroll`, not merged or published. npm ci; typecheck, lint, rule gate, build OK; test 170/170; e2e 77 passed, 5 skipped.
 - 2026-12-05 · nishmam · DV-26 Sylva restyle on branches, PRs #42 to #47 (draft, stacked, not merged, not published). npm ci; test 170/170; typecheck, lint, rule gate, build OK; e2e 69 passed, 5 skipped. Screens scanned for contrast and overflow in both themes at 1366, 390 and 375 px; Opus review: layered-style, contrast, drawer-width and held-card strip findings fixed; held-card selection ring left. Independent stage scanned too; reduced motion removes the held-card tilt.
 - 2026-12-04 · afnan · DV-10 deck checked against https://divergeos.vercel.app (e8ad2a3): screenshots retaken, identical to the deck's (only 4 anti-aliased pixels differ); slide 10 now says 69 browser tests (e2e 69 passed, 5 skipped); claims.md synced. PDF text differs from the old one only on that line; slide 10 rendered and checked.
 - 2026-12-04 · afnan · Silent demo take committed as `docs/video/divergeos-demo-dv11.mp4` at Afnan's request.

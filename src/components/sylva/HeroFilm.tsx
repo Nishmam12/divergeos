@@ -1,7 +1,7 @@
 "use client";
 
 // The pre-rendered film of the three.js moss scene: the intro once, then the loop.
-// Nothing is downloaded in Paper; under reduced motion only the still poster loads.
+// Under reduced motion only the still poster loads.
 import { useEffect, useRef } from "react";
 
 export function HeroFilm() {
@@ -33,20 +33,16 @@ export function HeroFilm() {
     };
 
     const sync = () => {
-      const on = document.documentElement.classList.contains("dark");
-      if (!on || document.hidden) return current?.pause();
+      if (document.hidden) return current?.pause();
       if (!poster.getAttribute("src")) poster.src = `${base}-poster.webp`;
       if (calm) return;
       if (current) return play(current);
       intro.src = `${base}-intro.h264.mp4`;
       play(intro);
     };
-    const theme = new MutationObserver(sync);
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("visibilitychange", sync);
     sync();
     return () => {
-      theme.disconnect();
       document.removeEventListener("visibilitychange", sync);
       current?.pause();
     };

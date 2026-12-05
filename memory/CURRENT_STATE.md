@@ -14,3 +14,6 @@ Short, verified snapshot. Detail lives in linked notes. Last updated: 2026-12-04
 
 ## DV-26 Sylva (2026-12-05)
 Merged to `main` (PR #48). The live site is unchanged until published.
+
+## DV-27 (2026-12-05)
+- DV-27 smooth scroll (Lenis wheel glide, in-page links glide, off under reduced motion) and light mode removed (always dark on screen; light palette kept for print). On branch `nishmam/DV-27-smooth-scroll`, in review; `main` and the live site are unchanged.
