@@ -5,7 +5,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { percent } from "@/components/analysis/model";
 import { BrandMark } from "@/components/shell/BrandMark";
-import { ThemeToggle } from "@/components/shell/ThemeToggle";
 import { DemoDataBanner, buttonClass } from "@/components/ui";
 import { demoSession } from "@/data/demo";
 import { analyze } from "@/lib/metrics";
@@ -182,7 +181,6 @@ export function FieldGuide() {
           DivergeOS
         </span>
         <p className="text-sm text-muted">Round 1 prototype · all data on this site is illustrative</p>
-        <ThemeToggle />
       </footer>
     </div>
   );

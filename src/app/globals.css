@@ -310,6 +310,11 @@ html {
   scroll-padding-top: 4rem;
 }
 
+/* A section focused by an in-page link gets no ring, as with an ordinary jump. */
+[data-glide-target]:focus-visible {
+  outline: none;
+}
+
 body {
   background: var(--color-surface);
   color: var(--color-ink);

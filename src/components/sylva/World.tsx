@@ -18,7 +18,7 @@ export function World() {
   );
 }
 
-/** A few dozen motes on a canvas, about 30 frames a second. Sylva only; off under reduced motion. */
+/** A few dozen motes on a canvas, about 30 frames a second. Off under reduced motion. */
 function Motes() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -54,7 +54,6 @@ function Motes() {
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
       ctx.clearRect(0, 0, width, height);
-      if (!document.documentElement.classList.contains("dark")) return;
       const t = now / 1000;
       motes.forEach((old, i) => {
         let m = old;

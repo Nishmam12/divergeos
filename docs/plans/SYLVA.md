@@ -76,3 +76,4 @@ The lead found that the first pass recoloured the old screens instead of matchin
 - Still different from the prototype: workspace keeps "Viewing as", the search and filter row, card action icons and status tags; the analysis keeps five tiles, its own headline, a square map, and the threads and "What disappeared" panels; scroll reveal is not ported.
 - DV-11 recorder: beat 1 clicks "Play the session", which is now far below the hero, so the take would jump-scroll. `scripts/video/**` is claimed by Afnan.
 - Merged to `main` on 2026-12-05 at the lead's request. Not published.
+- DV-27 (2026-12-05): light mode removed on screen (print unchanged); Lenis wheel glide added.

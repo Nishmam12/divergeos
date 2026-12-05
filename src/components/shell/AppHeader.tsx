@@ -8,7 +8,6 @@ import { demoSession } from "@/data/demo";
 import { sessionHref } from "@/lib/routes";
 import { useAppStore } from "@/store";
 import { BrandMark } from "./BrandMark";
-import { ThemeToggle } from "./ThemeToggle";
 
 export function AppHeader() {
   const pathname = usePathname() ?? "";
@@ -45,7 +44,6 @@ export function AppHeader() {
               Reset demo
             </Button>
           )}
-          <ThemeToggle iconOnly />
         </div>
       </nav>
     </header>

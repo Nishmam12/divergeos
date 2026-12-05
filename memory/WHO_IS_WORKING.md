@@ -16,10 +16,10 @@ One section per member. **Edit only your own section** to avoid merge conflicts.
 
 ### Nishmam (lead)
 - **Status:** DONE
-- **Task ID:** DV-26 merged to main (PR #48)
+- **Task ID:** DV-27 merged to main (PR #50)
 - **Branch:**
 - **Claimed areas (paths):**
-- **Started / last update (UTC):** 2026-12-05 07:38
+- **Started / last update (UTC):** 2026-12-05 08:26
 - **Notes / blockers:** not published yet; video, deck screenshots and pitch render to be redone.
 
 ### Daniel (Member 2)
