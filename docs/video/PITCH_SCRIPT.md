@@ -1,17 +1,10 @@
 # 3-minute pitch video: recording script
 
-Rulebook 3.3 time plan. The visuals are a silent Remotion render, `docs/video/divergeos-pitch-silent.mp4` (1920×1080, 30 fps, 179.5 s, composition `Pitch`). Its source is `scripts/video/pitch/`. The on-screen captions use this same text, from `docs/video/narration.json`.
+Rulebook 3.3 time plan. The final video is `docs/video/divergeos-pitch.mp4` (1920×1080, 30 fps, 192.5 s, composition `Pitch`, re-timed to the recorded voiceover; see `scripts/video/pitch/README.md`). Its source is `scripts/video/pitch/`. The on-screen captions use this same text, from `docs/video/narration.json`.
 
-## Record the voiceover
-1. Play the silent render and read each line when its caption appears. Aim for about 2.5 words a second. Keep the whole take under 3:00.
-2. Save it as one file, for example `voice.wav`.
-3. Mux it in:
-
-```bash
-ffmpeg -i docs/video/divergeos-pitch-silent.mp4 -i voice.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest docs/video/divergeos-pitch.mp4
-```
-
-4. Upload to YouTube as unlisted or public. Check that it is 3:00 or shorter.
+## Voiceover
+1. Recorded: `docs/video/divergeos-voiceover.aac` (192.5 s). The composition is timed to it and the render already carries it, so no mux step is needed. To re-render, see `scripts/video/pitch/README.md`.
+2. Upload to YouTube as unlisted or public. Check that it is 3:00 or shorter.
 
 The voice is a team member, not AI, so rule 7.2 asks for no label. If an AI voice is used instead, add a visible label and list the tool in README.md.
 

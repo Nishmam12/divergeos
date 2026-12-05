@@ -1,49 +1,53 @@
 {
   "fps": 30,
-  "totalSeconds": 179.5,
+  "totalSeconds": 192.5,
+  "audio": "divergeos-voiceover.aac",
+  "note": "Times are seconds in the recorded voiceover (divergeos-voiceover.aac, 192.04 s), from a word-level transcript. Lines are that transcript, lightly cleaned; they are not shown on screen.",
   "scenes": [
-    { "id": "title", "section": "Introduction", "start": 0, "end": 8,
+    { "id": "title", "section": "Introduction", "start": 0, "end": 6.6,
       "lines": [
-        { "at": 0, "text": "We are team men-in-the-middle: Nabil Ishmam, Quazi Unjurn Daniel and Afnan Mojumder." },
-        { "at": 4.5, "text": "Our product is DivergeOS. Think together. Don't think alike." }
+        { "at": 0, "text": "Hi, we are team men-in-the-middle, and our project is DivergeOS, where we think together but don't think alike." }
       ] },
-    { "id": "problem", "section": "Introduction", "start": 8, "end": 30,
+    { "id": "problem", "section": "Introduction", "start": 6.6, "end": 28.5,
       "lines": [
-        { "at": 8, "text": "Bangladesh has 4.8 million university-level students, and more than 900,000 unemployed graduates." },
-        { "at": 14, "text": "Group projects are where students learn to solve problems together. Now those groups brainstorm with AI." },
-        { "at": 21, "text": "Studies find AI pulls a team's ideas toward the same answer, and nobody records the directions that quietly disappear." }
+        { "at": 6.8, "text": "Bangladesh has 4.8 million university students and more than 900,000 unemployed graduates." },
+        { "at": 13.0, "text": "Group projects are where students learn to solve problems together, but nowadays group brainstorming is mostly done with AI." },
+        { "at": 20.4, "text": "Studies find AI pulls the team's ideas towards the same answer, and nobody really records the directions that quietly disappear over time." }
       ] },
-    { "id": "demo", "section": "How it works", "start": 30, "end": 114, "video": "divergeos-demo-dv11.mp4",
+    { "id": "demo", "section": "How it works", "start": 28.5, "end": 107.5, "video": "divergeos-demo-dv11.mp4",
+      "beatsNote": "[take second, pitch second] pairs: the demo take is re-timed so each recorder beat (SHOTLIST.md) lands on the line that describes it.",
+      "beats": [[0, 28.5], [6.1, 36.9], [15.1, 44.6], [24.4, 55.2], [29.5, 60.6], [37.5, 66.4], [45.7, 73.2], [54.9, 84.7], [60.2, 89.0], [62.2, 92.6], [65.3, 97.3], [71.3, 101.6], [82.2, 107.5]],
       "lines": [
-        { "at": 30, "text": "Eight ideas went in. Where did they go? Everything you'll see is illustrative demo data." },
-        { "at": 36.2, "text": "DivergeOS follows a team's ideas from the moment each person writes them alone, through AI-assisted rewrites, to the final concepts." },
-        { "at": 45.1, "text": "This is a fictional student team. Their ideas sit in themes, and two are set aside: research shadowing, and open dataset challenges." },
-        { "at": 54.4, "text": "The analysis replays the session. The team started with four directions. By the end, only two are still represented, and 80% of the grouped ideas sit in one of them." },
-        { "at": 67.6, "text": "On the map, the final ideas cluster inside the AI default zone, marked by hand-written samples of generic AI answers." },
-        { "at": 75.8, "text": "Here is what disappeared, and where. Not represented isn't the same as rejected. It's a prompt to check the choice." },
-        { "at": 85, "text": "DivergeOS suggests ways back. The team accepts one: revisit research shadowing." },
-        { "at": 90.3, "text": "Completing it adds a new idea, cross-department shadowing weeks." },
-        { "at": 95.4, "text": "The analysis updates. Three of the four starting directions are represented again." },
-        { "at": 101.4, "text": "The report records it: where the team started, where it ended, and what changed after the intervention." }
+        { "at": 28.6, "text": "In our example, we provided eight ideas here. But where did they go? Everything you see in this demo is based on demo data." },
+        { "at": 36.9, "text": "DivergeOS follows the team's ideas from the moment each person writes them alone, through AI-assisted rewrites, to the final concepts." },
+        { "at": 44.6, "text": "In our example there is a fictional student team, and their ideas sit in their respective themes. Two ideas are set aside: research shadowing and open dataset challenges." },
+        { "at": 55.2, "text": "Then the analysis replays the session, and the team starts with four directions." },
+        { "at": 60.6, "text": "By the end, only two directions are represented, and 80% of the grouped ideas sit in one of them." },
+        { "at": 66.4, "text": "On the map, the final ideas cluster inside the AI default zone, marked by handwritten samples of generic AI answers." },
+        { "at": 73.2, "text": "This points to what disappeared, and where. What is not represented here doesn't mean the same as being rejected. It's a prompt to check the choice." },
+        { "at": 84.7, "text": "DivergeOS suggests a way back. The team accepts one and revisits research shadowing." },
+        { "at": 92.6, "text": "Completing it adds a new idea: cross-department shadowing weeks." },
+        { "at": 97.3, "text": "After the analysis update, three of the four starting directions are represented again." },
+        { "at": 101.6, "text": "Lastly, the report shows where the team started, where it ended, and what changed after the intervention." }
       ] },
-    { "id": "architecture", "section": "Architecture and tech", "start": 114, "end": 145,
+    { "id": "architecture", "section": "Architecture and tech", "start": 107.5, "end": 147.3,
       "lines": [
-        { "at": 114, "text": "What you saw is our Round 1 prototype: a static Next.js web app on demo data, checked by more than 200 automated tests." },
-        { "at": 121.5, "text": "In the ten-day build phase we add three parts. Supabase, with Postgres and pgvector, keeps sessions in sync across devices." },
-        { "at": 129, "text": "A Python service embeds each idea with small CPU models and clusters them. Several language models sample the AI default zone." },
-        { "at": 137.5, "text": "The numbers stay deterministic. Language models only write explanations and divergent rewrites." }
+        { "at": 107.6, "text": "What you saw is our Round 1 prototype: a static Next.js website with demo data, verified by more than 200 automated tests." },
+        { "at": 117.0, "text": "In our 10-day build phase we will add three parts: a serverless database with Postgres and pgvector, which keeps sessions in sync across devices," },
+        { "at": 129.6, "text": "and a Python service that embeds each idea with small CPU models and clusters them, plus several language models that sample the AI default zone." },
+        { "at": 140.9, "text": "The numbers stay deterministic; the language models only write the explanations and divergent rewrites." }
       ] },
-    { "id": "sdg", "section": "UN SDG Target 4.4", "start": 145, "end": 165,
+    { "id": "sdg", "section": "UN SDG Target 4.4", "start": 147.3, "end": 172.4,
       "lines": [
-        { "at": 145, "text": "DivergeOS supports UN SDG Target 4.4: more young people with relevant skills for employment, decent jobs and entrepreneurship." },
-        { "at": 152.5, "text": "Graduates learn to use AI in teamwork without losing the options only they thought of." },
-        { "at": 158, "text": "Per course, we report directions kept, ideas in the AI default zone, and lost directions revisited." }
+        { "at": 147.4, "text": "DivergeOS supports UN SDG Target 4.4: more young people with relevant skills for employment, decent jobs and entrepreneurship." },
+        { "at": 158.0, "text": "Graduates learn to use AI in teamwork without losing the options they thought of." },
+        { "at": 162.8, "text": "Per course, we report the directions kept, ideas in the AI default zone, and lost directions that were revisited." }
       ] },
-    { "id": "future", "section": "Future plan", "start": 165, "end": 179.5,
+    { "id": "future", "section": "Future plan", "start": 172.4, "end": 192.5,
       "lines": [
-        { "at": 165, "text": "Students use DivergeOS free. Universities pay per course or per department." },
-        { "at": 169.5, "text": "We start with free pilots in three courses in 2027, then private universities in Dhaka, then across Bangladesh." },
-        { "at": 176, "text": "Think together. Don't think alike." }
+        { "at": 172.6, "text": "Students use DivergeOS for free. Universities pay per course or per department." },
+        { "at": 179.4, "text": "We will start with free pilots in three courses in 2027, then private universities in Dhaka, then across Bangladesh." },
+        { "at": 187.1, "text": "So this is DivergeOS, and our motto is: think together, don't think alike." }
       ] }
   ]
 }
