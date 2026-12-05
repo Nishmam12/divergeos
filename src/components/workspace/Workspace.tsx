@@ -57,7 +57,7 @@ import {
 
 type Editing = { mode: "add" } | { mode: "edit"; idea: Idea } | { mode: "merge" } | null;
 
-const selectClass = "mt-1 block min-h-10 rounded-md border-2 border-line bg-surface px-3 text-base sm:text-sm";
+const selectClass = "mt-1 block min-h-10 rounded-md border border-line-strong bg-wash px-3 text-base text-ink sm:text-sm";
 
 export function Workspace() {
   const { session, viewerId, setViewer, update } = useCurrentSession();
@@ -296,8 +296,8 @@ export function Workspace() {
       <NextStep action={next.action}>{next.text}</NextStep>
 
       {independent && (
-        <section aria-label="Independent thinking" className="border-t-2 border-ink pt-3">
-          <h2 className="text-lg font-semibold">Independent thinking</h2>
+        <section aria-label="Independent thinking" className="panel-surface p-4 sm:p-5">
+          <h2 className="text-lg font-medium">Independent thinking</h2>
           <p className="mt-1 text-muted">
             Write your own ideas first. Teammates&apos; ideas stay hidden until this step ends, so nobody anchors on them.
             In this prototype the teammates are simulated: use &ldquo;Viewing as&rdquo; to write for them.
@@ -309,7 +309,7 @@ export function Workspace() {
               return (
                 <li
                   key={p.id}
-                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border-2 px-3 text-sm font-semibold ${done ? "border-ink bg-ink text-surface" : "border-line bg-surface text-ink"} ${p.id === viewerId ? "outline-2 outline-offset-2 outline-coral" : ""}`}
+                  className={`inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 text-sm ${done ? "border-edge-fern bg-tint-fern text-fern" : "border-line-strong bg-overlay text-ink"} ${p.id === viewerId ? "outline-2 outline-offset-2 outline-coral" : ""}`}
                 >
                   {done ? <CheckCircle2 aria-hidden className="size-4" /> : <Clock aria-hidden className="size-4" />}
                   {p.name}: {done ? "Submitted" : "Writing"}
@@ -333,7 +333,7 @@ export function Workspace() {
 
       <section aria-label="Ideas">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">
+          <h2 className="text-lg font-medium">
             {independent ? `Ideas by ${viewer?.name ?? "you"}` : "Ideas"} ({ideas.length})
           </h2>
           <div className="flex flex-wrap gap-3">

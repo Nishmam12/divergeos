@@ -7,14 +7,14 @@ import type { Idea, IdeaStatus, ThinkingSession } from "@/types";
 import { STATUS_LABEL } from "./labels";
 import { MARKABLE } from "./rules";
 
-const selectClass = "mt-1 block min-h-9 w-full rounded-md border-2 border-line bg-surface px-2 text-base sm:text-sm";
+const selectClass = "mt-1 block min-h-9 w-full rounded-md border border-line-strong bg-wash px-2 text-ink text-base sm:text-sm";
 
 /** A small text action on a card. A pressed one is filled, so the state is not colour alone. */
 function Action(props: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type="button"
-      className="inline-flex min-h-9 items-center gap-1 rounded-md border-2 border-line px-2 text-sm font-semibold hover:bg-wash aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface aria-expanded:border-ink aria-expanded:bg-wash disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex min-h-9 items-center gap-1 rounded-pill border border-line-strong px-2.5 text-sm hover:bg-overlay-hover aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-surface aria-expanded:border-ink aria-expanded:bg-overlay-hover disabled:cursor-not-allowed disabled:opacity-50"
       {...props}
     />
   );
@@ -56,21 +56,19 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
   return (
     <li
       data-card={idea.id}
-      className={`on-card min-w-0 overflow-hidden rounded-md border-2 border-ink bg-surface text-ink ${carried ? "held-card" : ""} ${aimedAt ? "outline-4 outline-offset-2 outline-white outline-dashed" : ""}`}
+      className={`on-card min-w-0 overflow-hidden rounded-md border text-ink ${carried ? "held-card on-cream" : "bg-overlay"} ${selected ? "border-lichen ring-1 ring-lichen" : "border-line-strong"} ${aimedAt ? "outline-4 outline-offset-2 outline-white outline-dashed" : ""}`}
       style={carried ? ({ "--held-x": `${carried.dx}px`, "--held-y": `${carried.dy}px` } as CSSProperties) : undefined}
     >
-      {/* No text on the strip: white fails contrast on two of the cluster colours.
-          Only the strip stops touch scrolling, so a swipe on the card still scrolls the page. */}
+      {/* The strip carries the cluster colour and no text. Only the strip stops touch scrolling, so a swipe on the card still scrolls the page. */}
       <div
         aria-hidden
         data-grip
         onPointerDown={onGrab}
-        className={`flex items-center justify-center ${onGrab ? "h-7 cursor-grab touch-none select-none" : "h-2"}`}
-        style={{ background: clusterColor(session.clusters, idea.clusterId) }}
+        className={`flex items-center justify-center ${onGrab ? "h-7 cursor-grab touch-none select-none" : "h-3"}`}
       >
-        {onGrab && <span className="h-1 w-8 bg-surface" />}
+        <span className="h-1.5 w-10 rounded-pill" style={{ background: clusterColor(session.clusters, idea.clusterId) }} />
       </div>
-      <div className="p-3">
+      <div className="px-3 pb-3">
         <div className="flex items-start gap-2">
           {shared && (
             <input
@@ -81,7 +79,7 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
               className="mt-0.5 size-5 shrink-0 accent-ink"
             />
           )}
-          <h3 className="min-w-0 flex-1 text-base leading-snug">{idea.title}</h3>
+          <h3 className="min-w-0 flex-1 text-base leading-snug text-ink-bright">{idea.title}</h3>
         </div>
         <p className="mt-2 flex flex-wrap items-center gap-1.5">
           <OriginTag origin={idea.originType} />
@@ -109,7 +107,7 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
 
         {shared && moving && (
           <div id={movePanel} className="mt-2 grid gap-2">
-            <label className="text-sm font-semibold">
+            <label className="text-sm font-medium">
               Theme
               <select
                 data-theme-select
@@ -122,7 +120,7 @@ export function IdeaCard({ idea, session, authorName, canEdit, shared, selected,
                 {session.clusters.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </label>
-            <label className="text-sm font-semibold">
+            <label className="text-sm font-medium">
               Mark
               <select
                 value={marked}

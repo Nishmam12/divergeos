@@ -7,7 +7,7 @@ import { clusterColor } from "@/components/ui";
 import type { Idea, ThinkingSession } from "@/types";
 import type { DeskColumn } from "./rules";
 
-const surface = "on-desk rounded-md bg-desk p-3 text-desk-ink sm:p-4 print:bg-white print:p-0 print:text-ink";
+const surface = "on-desk rounded-lg bg-desk p-3 text-desk-ink sm:p-4 print:bg-white print:p-0 print:text-ink";
 
 function emptyText(column: DeskColumn): string {
   if (column.total > 0) return "No matches here.";
@@ -27,13 +27,13 @@ export function Desk({ session, columns, aimedColumn, renderCard }: {
       {/* Columns stretch, so the green space under a short one still takes a drop. */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {columns.map((column) => (
-          <div key={column.clusterId ?? "loose"} role="group" aria-label={`${column.name} column`} data-column={column.clusterId ?? ""} className={`min-w-0 rounded-md ${aimedColumn === (column.clusterId ?? null) ? "outline-4 outline-offset-2 outline-white outline-dashed" : ""}`}>
-            {/* Cluster colours only ever sit against white: they vanish into the desk. */}
-            <h3
-              className={`mb-2 flex items-center gap-1.5 rounded-sm border-t-[6px] bg-surface px-2 py-1.5 text-sm text-ink ${column.clusterId ? "" : "border-coral"}`}
-              style={column.clusterId ? { borderTopColor: clusterColor(session.clusters, column.clusterId) } : undefined}
-            >
-              {!column.clusterId && <TriangleAlert aria-hidden className="size-4 shrink-0 text-coral" />}
+          <div key={column.clusterId ?? "loose"} role="group" aria-label={`${column.name} column`} data-column={column.clusterId ?? ""} className={`min-w-0 rounded-lg border border-dashed border-line-strong bg-[rgb(20_24_17/0.25)] p-2 print:bg-white ${aimedColumn === (column.clusterId ?? null) ? "outline-4 outline-offset-2 outline-white outline-dashed" : ""}`}>
+            <h3 className="mb-2 flex items-center gap-2 px-1 py-1 text-sm text-ink-bright">
+              {column.clusterId ? (
+                <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: clusterColor(session.clusters, column.clusterId) }} />
+              ) : (
+                <TriangleAlert aria-hidden className="size-4 shrink-0 text-coral" />
+              )}
               {column.name} ({column.ideas.length})
             </h3>
             {!column.clusterId && column.ideas.length > 0 && (
@@ -42,7 +42,7 @@ export function Desk({ session, columns, aimedColumn, renderCard }: {
             {column.ideas.length > 0 ? (
               <ul className="space-y-3">{column.ideas.map(renderCard)}</ul>
             ) : (
-              <p className="rounded-md border-2 border-dashed border-desk-line px-3 py-6 text-center text-sm">{emptyText(column)}</p>
+              <p className="rounded-md border border-dashed border-desk-line px-3 py-6 text-center text-sm">{emptyText(column)}</p>
             )}
           </div>
         ))}

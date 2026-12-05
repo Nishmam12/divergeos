@@ -203,7 +203,7 @@
       --surface: #383b34;
       --paper: #282d24;
       --ink: #e3e4e3;
-      --muted: #b3b5b2;
+      --muted: #c7c8c6;
       --wash: #2a2f26;
       --line: #5a5e55;
       --coral: #e3a58a;
@@ -352,7 +352,7 @@ h3 {
 }
 
 .on-desk .on-card :focus-visible {
-  outline-color: var(--color-ink);
+  outline-color: var(--focus);
 }
 
 /* A card being carried: it follows the pointer, tilted and lifted. */
